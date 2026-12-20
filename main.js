@@ -310,86 +310,318 @@ function setupScroll(){
   ScrollTrigger.refresh();
 }
 
-/* ---------- quiz ---------- */
-const QUESTIONS = [
-  { q: "How do you usually sleep?", opts: [
-    { t: "On my side", s: "Shoulder width matters most", v: "side", ico: "side" },
-    { t: "On my back", s: "Neck curve matters most", v: "back", ico: "back" },
-    { t: "I switch positions", s: "A balanced profile", v: "mix", ico: "mix" } ] },
-  { q: "How firm is your mattress?", opts: [
-    { t: "Soft", s: "You sink in a little", v: "soft", ico: "soft" },
-    { t: "Medium", s: "Somewhere in between", v: "med", ico: "med" },
-    { t: "Firm", s: "Very little sink", v: "firm", ico: "firm" } ] },
-  { q: "What feel do you prefer?", opts: [
-    { t: "Soft & cushioned", s: "Gentle, cloud-like", v: "plush", ico: "plush" },
-    { t: "Balanced", s: "Support with a soft top", v: "bal", ico: "bal" },
-    { t: "Firm & supportive", s: "Holds its shape", v: "firmfeel", ico: "firmfeel" } ] }
-];
-const ICONS = {
-  side: '<svg viewBox="0 0 24 24"><circle cx="6" cy="9" r="2.2"/><path d="M9 11h6l3 4h3M4 16h16"/></svg>',
-  back: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.2"/><path d="M12 8v8M8 11h8M9 20l3-4 3 4"/></svg>',
-  mix: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8.5M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.5 5.8L4 15.5M4 20v-4.5h4.5"/></svg>',
-  soft: '<svg viewBox="0 0 24 24"><path d="M3 14c3-5 6-5 9 0s6 5 9 0"/><path d="M3 18h18"/></svg>',
-  med: '<svg viewBox="0 0 24 24"><path d="M3 13c3-3 6-3 9 0s6 3 9 0"/><path d="M3 18h18"/></svg>',
-  firm: '<svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M3 18h18"/></svg>',
-  plush: '<svg viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 .5 9z"/></svg>',
-  bal: '<svg viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M7 8l-3 6h6zM17 8l-3 6h6z"/></svg>',
-  firmfeel: '<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="3"/><path d="M8 7v10M16 7v10"/></svg>'
-};
-const quizBody = document.getElementById("quizBody");
-const quizCount = document.getElementById("quizCount");
-const stepBars = [...document.querySelectorAll(".qs")];
-let answers = [];
-let step = 0;
 
-function animateIn(el){
-  if (hasGsap && !reduce) gsap.fromTo(el, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .55, ease: "power3.out" });
-}
-function renderStep(){
-  const Q = QUESTIONS[step];
-  quizCount.textContent = "Question " + (step + 1) + " of 3";
-  stepBars.forEach((b, i) => b.classList.toggle("active", i <= step));
-  quizBody.innerHTML = '<h3 class="q-title">' + Q.q + '</h3><div class="opts">' +
-    Q.opts.map((o, i) => '<button class="opt' + (answers[step] === o.v ? " sel" : "") + '" data-i="' + i + '"><span class="opt-ico">' + ICONS[o.ico] + '</span><span><strong>' + o.t + '</strong><small>' + o.s + '</small></span></button>').join("") +
-    '</div>' + (step > 0 ? '<button class="quiz-back">← Back</button>' : "");
-  quizBody.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
-    const o = Q.opts[+b.dataset.i];
-    answers[step] = o.v;
-    b.classList.add("sel");
-    setTimeout(() => { step++; if (step < 3) renderStep(); else renderResult(); }, reduce ? 0 : 260);
+/* ---------- IQCradle Biometric Fit Builder ---------- */
+(function(){
+  const root = document.getElementById("fitBuilder");
+  if (!root) return;
+  const stepsEl = document.getElementById("fbSteps");
+  const diagram = document.getElementById("fbDiagram");
+  const liveSpecs = document.getElementById("fbLiveSpecs");
+  const liveHint = document.getElementById("fbLiveHint");
+  const liveCode = document.getElementById("fbLiveCode");
+  const countEl = document.getElementById("fbCount");
+  const revealBtn = document.getElementById("fbReveal");
+  const resultEl = document.getElementById("fbResult");
+  const dots = [...root.querySelectorAll(".fb-dots i")];
+  const tabs = [...root.querySelectorAll(".fb-tab")];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const ic = {
+    side:'<svg viewBox="0 0 48 32"><path d="M4 26h40"/><circle cx="11" cy="17" r="4"/><path d="M15 19c6 1 9-3 15-2 5 1 8 4 14 4"/><path d="M20 22c3 3 8 3 11 0"/></svg>',
+    back:'<svg viewBox="0 0 48 32"><path d="M4 26h40"/><circle cx="10" cy="18" r="4"/><path d="M14 21h24l6-3"/></svg>',
+    mix:'<svg viewBox="0 0 48 32"><path d="M14 9a12 12 0 0 1 20 0"/><path d="M34 4v5h-5"/><path d="M34 23a12 12 0 0 1-20 0"/><path d="M14 28v-5h5"/></svg>',
+    narrow:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M19 29v-9c0-4 2-6.5 5-6.5s5 2.5 5 6.5v9"/><path d="M13 18h22M13 15.5v5M35 15.5v5" stroke="#107FA6"/></svg>',
+    avg:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M15.5 29v-9c0-4 3.8-6.5 8.5-6.5s8.5 2.5 8.5 6.5v9"/><path d="M8 18h32M8 15.5v5M40 15.5v5" stroke="#107FA6"/></svg>',
+    broad:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M12 29v-9c0-4 5.4-6.5 12-6.5s12 2.5 12 6.5v9"/><path d="M3 18h42M3 15.5v5M45 15.5v5" stroke="#107FA6"/></svg>',
+    soft:'<svg viewBox="0 0 48 32"><path d="M6 22c6-12 12-12 18 0s12 12 18 0"/></svg>',
+    firm:'<svg viewBox="0 0 48 32"><path d="M6 20c6-5 12-5 18 0s12 5 18 0"/><path d="M6 26h36"/></svg>',
+    low:'<svg viewBox="0 0 48 32"><path d="M4 22c10 0 14-2 22-2s12 2 18 2"/><path d="M4 27h40" stroke-dasharray="2 3"/></svg>',
+    neutral:'<svg viewBox="0 0 48 32"><path d="M4 24c8 0 10-10 20-10s12 10 20 10"/></svg>',
+    high:'<svg viewBox="0 0 48 32"><path d="M4 26c8 0 10-20 20-20s12 20 20 20"/></svg>',
+    walk:'<svg viewBox="0 0 48 32"><circle cx="25" cy="5" r="3"/><path d="M25 9l-3 9 6 5 1 7M22 18l-6 5-2 7M24 12l7 4"/></svg>',
+    stand:'<svg viewBox="0 0 48 32"><circle cx="24" cy="5" r="3"/><path d="M24 9v12M24 21l-4 9M24 21l4 9M18 13h12"/></svg>',
+    sport:'<svg viewBox="0 0 48 32"><circle cx="29" cy="5" r="3"/><path d="M27 9l-6 7 7 4-2 9M21 16l-8 3M26 12l8 3 5-2"/></svg>',
+    archpain:'<svg viewBox="0 0 48 32"><path d="M16 3c6 0 8 4 8 9 0 4-2 7-2 11s-2 6-6 6-7-3-7-7 2-6 2-10-1-9 5-9z"/><circle cx="17" cy="16" r="3" class="mk"/></svg>',
+    heelpain:'<svg viewBox="0 0 48 32"><path d="M16 3c6 0 8 4 8 9 0 4-2 7-2 11s-2 6-6 6-7-3-7-7 2-6 2-10-1-9 5-9z"/><circle cx="16" cy="25" r="3" class="mk"/></svg>',
+    forepain:'<svg viewBox="0 0 48 32"><path d="M16 3c6 0 8 4 8 9 0 4-2 7-2 11s-2 6-6 6-7-3-7-7 2-6 2-10-1-9 5-9z"/><circle cx="17" cy="7" r="3" class="mk"/></svg>',
+    allpain:'<svg viewBox="0 0 48 32"><path d="M16 3c6 0 8 4 8 9 0 4-2 7-2 11s-2 6-6 6-7-3-7-7 2-6 2-10-1-9 5-9z"/><path d="M16 7v18" stroke-dasharray="2 3"/></svg>'
+  };
+
+  const DATA = {
+    pillow: {
+      label: "Contour Pillow",
+      steps: [
+        { key:"posture", title:"Sleep posture", opts:[
+          {v:"side", t:"Side sleeper", s:"Shoulder-to-neck gap", ico:"side"},
+          {v:"back", t:"Back sleeper", s:"Natural neck curve", ico:"back"},
+          {v:"mix", t:"I switch", s:"Back & side modes", ico:"mix"}]},
+        { key:"build", title:"Shoulder build", opts:[
+          {v:"narrow", t:"Narrow", s:"Lower neck zone", ico:"narrow"},
+          {v:"average", t:"Average", s:"Balanced neck zone", ico:"avg"},
+          {v:"broad", t:"Broad", s:"Higher neck zone", ico:"broad"}]},
+        { key:"feel", title:"Comfort preference", opts:[
+          {v:"soft", t:"Soft", s:"Gentle, enveloping", ico:"soft"},
+          {v:"firm", t:"Firm", s:"Holds its shape", ico:"firm"}]}
+      ]
+    },
+    insole: {
+      label: "Custom 3D Insoles",
+      steps: [
+        { key:"arch", title:"Arch profile", opts:[
+          {v:"low", t:"Low / flat", s:"Needs firm arch hold", ico:"low"},
+          {v:"neutral", t:"Neutral", s:"Balanced arch", ico:"neutral"},
+          {v:"high", t:"High arch", s:"Needs cradled arch", ico:"high"}]},
+        { key:"activity", title:"Main activity", opts:[
+          {v:"walk", t:"Everyday walking", s:"Daily shoes", ico:"walk"},
+          {v:"stand", t:"Long hours standing", s:"Work & travel", ico:"stand"},
+          {v:"sport", t:"Sport & running", s:"Higher impact", ico:"sport"}]},
+        { key:"focus", title:"Foot comfort focus", opts:[
+          {v:"arch", t:"Arch fatigue", s:"Arch support", ico:"archpain"},
+          {v:"heel", t:"Heel impact", s:"Shock absorption", ico:"heelpain"},
+          {v:"fore", t:"Forefoot pressure", s:"Decompression", ico:"forepain"},
+          {v:"all", t:"General comfort", s:"Balanced zones", ico:"allpain"}]}
+      ]
+    }
+  };
+
+  let product = "pillow";
+  const answers = { pillow:{}, insole:{} };
+
+  function chosen(){ const A = answers[product]; return DATA[product].steps.filter(s => A[s.key]).length; }
+
+  function renderSteps(){
+    const D = DATA[product], A = answers[product];
+    stepsEl.innerHTML = D.steps.map((st, i) =>
+      '<fieldset class="fb-step' + (A[st.key] ? " done" : "") + '"><legend><span>0' + (i+1) + '</span>' + st.title + '<i class="fb-check" aria-hidden="true">✓</i></legend>' +
+      '<div class="fb-opts fb-opts-' + st.opts.length + '" role="radiogroup" aria-label="' + st.title + '">' +
+      st.opts.map(o => '<button type="button" class="fb-opt' + (A[st.key] === o.v ? " sel" : "") + '" role="radio" aria-checked="' + (A[st.key] === o.v) + '" data-key="' + st.key + '" data-v="' + o.v + '">' +
+        '<span class="fb-ico">' + ic[o.ico] + '</span><strong>' + o.t + '</strong><small>' + o.s + '</small></button>').join("") +
+      '</div></fieldset>').join("");
+    stepsEl.querySelectorAll(".fb-opt").forEach(b => b.addEventListener("click", () => {
+      A[b.dataset.key] = b.dataset.v;
+      const fs = b.closest(".fb-step");
+      fs.querySelectorAll(".fb-opt").forEach(x => { const on = x === b; x.classList.toggle("sel", on); x.setAttribute("aria-checked", on); });
+      fs.classList.add("done");
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      updateLive();
+      if (chosen() === 3) {
+        revealBtn.classList.add("ready");
+        if (window.innerWidth <= 900) setTimeout(() => document.getElementById("fbLive").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"}), 250);
+      }
+    }));
+  }
+
+  /* ---- live diagram ---- */
+  function lattice(x, y, w, h, cols, rows, densityFn, color){
+    let out = "";
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const cx = x + (c + .5) * w / cols, cy = y + (r + .5) * h / rows;
+      const d = densityFn(c / (cols - 1), r / (rows - 1));
+      const rad = Math.max(1.2, (w / cols) * (0.42 - d * 0.22));
+      out += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + color + '" fill-opacity="' + (0.25 + d * 0.7).toFixed(2) + '"/>';
+    }
+    return out;
+  }
+  function pillowDiagram(){
+    const A = answers.pillow;
+    const loftMap = { side: 1, back: -1, mix: 0 };
+    const buildMap = { narrow: -1, average: 0, broad: 1 };
+    const loft = (A.posture ? loftMap[A.posture] : 0) + (A.build ? buildMap[A.build] : 0);
+    const neck = 62 - Math.max(-2, Math.min(2, loft)) * 9; // smaller y = higher
+    const firm = A.feel === "firm" ? 1 : A.feel === "soft" ? 0 : .5;
+    const sideMode = A.posture === "side" || A.posture === "mix";
+    const headDip = A.feel === "soft" ? 84 : 78;
+    const path = 'M30 150 C30 118, 40 ' + (neck + 40) + ', 62 ' + neck + ' C 86 ' + (neck - 10) + ', 104 ' + (neck + 6) + ', 128 ' + (neck + 18) +
+      ' C 170 ' + (headDip + 10) + ', 230 ' + (headDip + 12) + ', 290 ' + (headDip + 4) + ' C 340 ' + (headDip - 4) + ', 372 110, 372 150 L 372 176 L 30 176 Z';
+    const dens = (u) => { const neckZone = u < .38 ? 1 - u / .38 : 0; return Math.min(1, neckZone * .8 + firm * .35); };
+    return '<svg viewBox="0 0 400 230" class="dg">' +
+      '<defs><clipPath id="pilClip"><path d="' + path + '"/></clipPath></defs>' +
+      '<line x1="20" y1="178" x2="380" y2="178" stroke="#102B43" stroke-opacity=".18"/>' +
+      '<path d="' + path + '" fill="#fff" stroke="#102B43" stroke-width="2"/>' +
+      '<g clip-path="url(#pilClip)">' + lattice(30, 40, 342, 138, 22, 8, dens, "#107FA6") + '</g>' +
+      '<path d="' + path + '" fill="none" stroke="#102B43" stroke-width="2" class="dg-contour"/>' +
+      (A.posture ? '<g class="dg-body" fill="none" stroke="#102B43" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">' +
+        (sideMode ? '<circle cx="206" cy="' + (headDip - 30) + '" r="20"/><path d="M186 ' + (headDip - 22) + ' C 170 ' + (neck + 10) + ', 150 ' + (neck - 2) + ', 134 ' + (neck + 10) + ' L 60 ' + (neck + 34) + '"/>'
+                  : '<circle cx="206" cy="' + (headDip - 26) + '" r="20"/><path d="M186 ' + (headDip - 22) + ' C 160 ' + (neck + 16) + ', 140 ' + (neck + 4) + ', 120 ' + (neck + 8) + ' L 40 ' + (neck + 22) + '" transform="translate(0,-6)"/>') + '</g>' : '') +
+      '<g class="dg-lbl"><text x="92" y="206">Neck zone · ' + (loft > 0 ? "higher" : loft < 0 ? "lower" : "balanced") + '</text><text x="262" y="206">Head cradle · ' + (A.feel ? A.feel : "—") + '</text></g>' +
+      '<path d="M92 ' + (neck - 16) + ' v-' + (loft > 0 ? 0 : 0) + '" />' +
+      '</svg>';
+  }
+  function insoleDiagram(){
+    const A = answers.insole;
+    const archShift = { low: 10, neutral: 0, high: -12 }[A.arch] || 0;
+    const focus = A.focus;
+    const impact = A.activity === "sport" ? 1 : A.activity === "stand" ? .6 : .3;
+    const outline = 'M120 18 C 168 18, 184 52, 180 92 C 176 130, 166 150, 160 184 C 154 222, 150 262, 132 272 C 110 284, 86 270, 84 240 C 82 206, 92 180, 90 150 C 88 116, 70 96, 72 62 C 74 32, 92 18, 120 18 Z';
+    const archEdge = 'M92 150 C 100 ' + (120 + archShift) + ', 104 ' + (100 + archShift) + ', 100 ' + (80 + archShift) + '';
+    const zone = (cx, cy, rx, ry, on, col) => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + col + '" fill-opacity="' + (on ? .55 : .16) + '" class="dg-zone"/>';
+    return '<svg viewBox="0 0 250 300" class="dg dg-insole">' +
+      '<defs><clipPath id="insClip"><path d="' + outline + '"/></clipPath></defs>' +
+      '<path d="' + outline + '" fill="#fff" stroke="#102B43" stroke-width="2"/>' +
+      '<g clip-path="url(#insClip)">' + lattice(66, 16, 122, 262, 9, 18, (u, v) => (v > .3 && v < .62 && u < .5 ? .9 : .35), "#2f9a55") +
+      zone(126, 62, 50, 34, focus === "fore" || focus === "all", "#107FA6") +
+      zone(98, 128 + archShift / 2, 26, 52, focus === "arch" || focus === "all" || A.arch === "low", "#107FA6") +
+      zone(120, 236, 40, 32, focus === "heel" || focus === "all" || impact === 1, "#107FA6") + '</g>' +
+      '<path d="' + archEdge + '" fill="none" stroke="#102B43" stroke-width="3" stroke-linecap="round" class="dg-contour"/>' +
+      '<path d="' + outline + '" fill="none" stroke="#102B43" stroke-width="2"/>' +
+      '<g class="dg-lbl"><text x="196" y="66">Forefoot</text><text x="4" y="132">Arch</text><text x="176" y="244">Heel</text></g>' +
+      '<g stroke="#102B43" stroke-opacity=".3"><line x1="192" y1="62" x2="172" y2="62"/><line x1="30" y1="128" x2="84" y2="128"/><line x1="172" y1="240" x2="156" y2="238"/></g>' +
+      '</svg>';
+  }
+
+  function pillowProfile(){
+    const A = answers.pillow;
+    const l = (A.posture ? {side:1, back:-1, mix:0}[A.posture] : 0) + (A.build ? {narrow:-1, average:0, broad:1}[A.build] : 0);
+    const loft = l >= 2 ? "High" : l <= -2 ? "Low" : l === 1 ? "Mid-high" : l === -1 ? "Mid-low" : "Mid";
+    const feel = A.feel ? (A.feel === "soft" ? "Soft" : "Firm") : "—";
+    const mode = { side:"Side-sleep", back:"Back-sleep", mix:"Dual back & side" }[A.posture] || "—";
+    const code = "IQC-P" + ({High:"H","Mid-high":"MH",Mid:"M","Mid-low":"ML",Low:"L"}[loft]) + "-" + (A.feel ? A.feel[0].toUpperCase() : "·") + ({side:"S", back:"B", mix:"D"}[A.posture] || "·");
+    return { loft, feel, mode, code, l };
+  }
+  function insoleProfile(){
+    const A = answers.insole;
+    const arch = { low:"Firm structural arch", neutral:"Balanced arch support", high:"Cradled high-arch support" }[A.arch] || "—";
+    const heel = { sport:"Maximum heel shock absorption", stand:"Sustained heel cushioning", walk:"Everyday heel cushioning" }[A.activity] || "—";
+    const fore = { fore:"Extra forefoot decompression", all:"Balanced forefoot rebound", arch:"Forefoot rebound", heel:"Forefoot rebound" }[A.focus] || "—";
+    const code = "IQC-I" + ({low:"L", neutral:"N", high:"H"}[A.arch] || "·") + "-" + ({walk:"W", stand:"S", sport:"R"}[A.activity] || "·") + ({arch:"A", heel:"H", fore:"F", all:"B"}[A.focus] || "·");
+    return { arch, heel, fore, code };
+  }
+
+  function updateLive(){
+    const n = chosen();
+    countEl.textContent = n + " of 3 chosen";
+    dots.forEach((d, i) => d.classList.toggle("on", i < n));
+    if (product === "pillow") {
+      const p = pillowProfile(), A = answers.pillow;
+      diagram.innerHTML = pillowDiagram();
+      liveCode.textContent = p.code;
+      liveSpecs.innerHTML =
+        '<div><dt>Cervical loft</dt><dd>' + (A.posture || A.build ? p.loft : "—") + '</dd></div>' +
+        '<div><dt>Contour mode</dt><dd>' + p.mode + '</dd></div>' +
+        '<div><dt>Lattice feel</dt><dd>' + p.feel + '</dd></div>';
+    } else {
+      const p = insoleProfile();
+      diagram.innerHTML = insoleDiagram();
+      liveCode.textContent = p.code;
+      liveSpecs.innerHTML =
+        '<div><dt>Arch zone</dt><dd>' + p.arch + '</dd></div>' +
+        '<div><dt>Heel zone</dt><dd>' + p.heel + '</dd></div>' +
+        '<div><dt>Forefoot zone</dt><dd>' + p.fore + '</dd></div>';
+    }
+    revealBtn.disabled = n < 3;
+    liveHint.textContent = n < 3 ? (n === 0 ? "Tap the cards — your profile updates instantly." : (3 - n) + " more tap" + (3 - n > 1 ? "s" : "") + " to unlock your Fit Blueprint.") : "Your profile is ready.";
+    if (n < 3) revealBtn.classList.remove("ready");
+    if (!resultEl.hidden && n === 3) renderResult(false);
+    if (n < 3 && !resultEl.hidden) { resultEl.hidden = true; }
+  }
+
+  function specRows(rows){ return '<dl class="bp-specs">' + rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join("") + '</dl>'; }
+  function zoneBars(rows){ return '<div class="bp-zones">' + rows.map(r => '<div class="bp-zone"><span>' + r[0] + '</span><i><b style="width:' + r[2] + '%"></b></i><em>' + r[1] + '</em></div>').join("") + '</div>'; }
+
+  function renderResult(scroll){
+    const A = answers[product];
+    let html = "";
+    if (product === "pillow") {
+      const p = pillowProfile();
+      const neckStiff = p.feel === "Firm" ? 88 : 70, headSoft = p.feel === "Soft" ? 28 : 46;
+      html = '<div class="bp" data-code="' + p.code + '">' +
+        '<div class="bp-top"><div><p class="eyebrow">IQCradle Fit Blueprint</p><h3>' + p.loft + ' cervical loft · ' + p.feel + ' lattice</h3>' +
+        '<p class="bp-sub">Personalized for ' + {side:"side sleepers", back:"back sleepers", mix:"combination sleepers"}[A.posture] + ' with a ' + A.build + ' shoulder build.</p></div>' +
+        '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
+        '<div class="bp-grid"><div class="bp-visual">' + pillowDiagram() + '</div><div class="bp-detail">' +
+        zoneBars([["Neck zone", p.feel === "Firm" ? "Firm support" : "Supportive", neckStiff], ["Head cradle", p.feel === "Soft" ? "Soft cradle" : "Balanced cradle", headSoft], ["Airflow", "Open lattice", 80]]) +
+        specRows([["Contour mode", p.mode + " profile · high &amp; low zones"], ["Firmness", p.feel + " (Soft / Firm options)"], ["Size", "600 × 400 × 150 mm"], ["Weight", "2.2 kg"], ["Care", "Cover zips off · lattice rinses clean"], ["Included", "Matching pillowcase"]]) +
+        '</div></div>';
+    } else {
+      const p = insoleProfile();
+      html = '<div class="bp" data-code="' + p.code + '">' +
+        '<div class="bp-top"><div><p class="eyebrow">IQCradle Fit Blueprint</p><h3>' + p.arch + '</h3>' +
+        '<p class="bp-sub">Personalized for a ' + {low:"low / flat", neutral:"neutral", high:"high"}[A.arch] + ' arch, ' + {walk:"everyday walking", stand:"long hours standing", sport:"sport &amp; running"}[A.activity] + '.</p></div>' +
+        '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
+        '<div class="bp-grid"><div class="bp-visual bp-visual-insole">' + insoleDiagram() + '</div><div class="bp-detail">' +
+        zoneBars([["Arch", p.arch.replace(" support",""), A.arch === "low" ? 90 : A.arch === "high" ? 70 : 76], ["Heel", p.heel, A.activity === "sport" ? 62 : 50], ["Forefoot", p.fore, A.focus === "fore" ? 30 : 42]]) +
+        specRows([["Zoning", "Firm arch · cushioned heel · decompressed forefoot"], ["Structure", "Elastic open lattice · rebounds, resists collapse"], ["Material", "TPU soft rubber · hardness options"], ["Skin safety", "Irritation · sensitization · cytotoxicity tested"], ["Fit", "Custom-designed to your 3D plantar scan"], ["Size &amp; weight", "Made to your foot scan"]]) +
+        '</div></div>';
+    }
+    html += '<div class="bp-convert">' +
+      '<div class="bp-path bp-path-personal"><span class="bp-k">Personal · For you</span><h4>Make this fit yours.</h4>' +
+        '<form class="bp-form" novalidate><label class="sr-only" for="bpEmail">Email</label><input id="bpEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>' +
+        '<div class="bp-actions"><button type="submit" class="btn btn-dark" data-intent="reserve">Reserve my custom build</button><button type="button" class="btn btn-ghost" data-intent="save">Save my Fit Blueprint</button><button type="button" class="btn btn-ghost" data-intent="guide">Request 1-on-1 fitting guidance</button></div>' +
+        '<p class="bp-msg" role="status"></p></form></div>' +
+      '<div class="bp-path bp-path-b2b"><span class="bp-k">Clinic · Retail · Brand partner</span><h4>Bring IQCradle fitting to your clients.</h4>' +
+        '<div class="bp-actions"><button type="button" class="btn btn-light" data-partner="clinic">Request clinic scanner &amp; sample kit</button><button type="button" class="btn btn-outline-light" data-partner="wholesale">Wholesale inquiry</button></div></div>' +
+      '</div>' +
+      '<div class="bp-foot"><button type="button" class="bp-retake" id="bpRetake">↺ Start over</button><span>Interactive preview · nothing is sent or stored.</span></div>' +
+      '</div>';
+    resultEl.innerHTML = html;
+    resultEl.hidden = false;
+    bindResult();
+    if (scroll !== false) setTimeout(() => resultEl.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}), 60);
+  }
+
+  function bindResult(){
+    const form = resultEl.querySelector(".bp-form");
+    const msg = resultEl.querySelector(".bp-msg");
+    const input = form.querySelector("input");
+    const code = resultEl.querySelector(".bp").dataset.code;
+    const ok = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
+    const need = () => { msg.textContent = "Please enter a valid email so we can reach you."; msg.className = "bp-msg err"; input.focus(); };
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!ok()) return need();
+      msg.className = "bp-msg ok";
+      msg.innerHTML = "✓ Reservation request confirmed for <b>" + code + "</b>. We'll contact " + input.value.trim().replace(/[<>&]/g, "") + " when custom builds open.";
+    });
+    form.querySelector('[data-intent="guide"]').addEventListener("click", () => {
+      if (!ok()) return need();
+      msg.className = "bp-msg ok";
+      msg.innerHTML = "✓ 1-on-1 fitting guidance requested for <b>" + code + "</b>. A fitting specialist will follow up by email.";
+    });
+    form.querySelector('[data-intent="save"]').addEventListener("click", () => {
+      const lines = ["IQCradle Fit Blueprint", "Product: " + DATA[product].label, "Blueprint code: " + code];
+      resultEl.querySelectorAll(".bp-specs div").forEach(d => lines.push(d.querySelector("dt").textContent + ": " + d.querySelector("dd").textContent));
+      lines.push("", "The intelligence is in the fit.");
+      try {
+        const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "IQCradle-Fit-Blueprint-" + code + ".txt";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      } catch (e) {}
+      msg.className = "bp-msg ok";
+      msg.innerHTML = "✓ Blueprint <b>" + code + "</b> saved to your device.";
+    });
+    resultEl.querySelector("#bpRetake").addEventListener("click", () => {
+      answers[product] = {};
+      resultEl.hidden = true;
+      renderSteps(); updateLive();
+      root.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+    });
+  }
+
+  revealBtn.addEventListener("click", () => { if (chosen() === 3) renderResult(true); });
+
+  function setProduct(p, scroll){
+    if (!DATA[p]) return;
+    product = p;
+    root.dataset.product = p;
+    tabs.forEach(t => { const on = t.dataset.fbProduct === p; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
+    resultEl.hidden = true;
+    renderSteps(); updateLive();
+    if (scroll) document.getElementById("fit").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  }
+  tabs.forEach(t => t.addEventListener("click", () => setProduct(t.dataset.fbProduct, false)));
+
+  document.querySelectorAll("[data-fit]").forEach(el => el.addEventListener("click", e => {
+    e.preventDefault();
+    const menu = document.getElementById("menu");
+    setProduct(el.dataset.fit, true);
   }));
-  const back = quizBody.querySelector(".quiz-back");
-  if (back) back.addEventListener("click", () => { step--; renderStep(); });
-  animateIn(quizBody);
-}
-function profile(){
-  const [pos, mat, feel] = answers;
-  let h = { side: 2, mix: 1, back: 0 }[pos] + { soft: -1, med: 0, firm: 1 }[mat];
-  h = Math.max(0, Math.min(2, h));
-  const height = ["Low", "Mid", "High"][h];
-  const firmness = { plush: "Soft", bal: "Medium", firmfeel: "Firm" }[feel];
-  const code = "FIT-" + ["L", "M", "H"][h] + { plush: "S", bal: "M", firmfeel: "F" }[feel];
-  const hPct = [38, 62, 86][h], fPct = { plush: 32, bal: 58, firmfeel: 84 }[feel];
-  const posName = { side: "side sleepers", back: "back sleepers", mix: "combination sleepers" }[pos];
-  return { height, firmness, code, hPct, fPct, posName };
-}
-function renderResult(){
-  const p = profile();
-  quizCount.textContent = "Your result";
-  stepBars.forEach(b => b.classList.add("active"));
-  quizBody.innerHTML = '<div class="result">' +
-    '<div class="result-code"><div class="code-badge">' + p.code + '</div><div><h3>' + p.height + ' profile · ' + p.firmness + '</h3><div class="sub">Your pillow code, matched for ' + p.posName + '</div></div></div>' +
-    '<p class="desc">A ' + p.height.toLowerCase() + ' neck zone keeps your spine aligned in your usual position, with a ' + p.firmness.toLowerCase() + ' lattice feel throughout.</p>' +
-    '<div class="bars"><div class="bar"><span>Height</span><i><b data-w="' + p.hPct + '"></b></i><span>' + p.height + '</span></div>' +
-    '<div class="bar"><span>Firmness</span><i><b data-w="' + p.fPct + '"></b></i><span>' + p.firmness + '</span></div></div>' +
-    '<div class="result-cta"><button class="btn btn-dark" data-preview="shop">Shop my fit</button><button class="btn btn-ghost" id="retake">Retake</button></div>' +
-    '</div>';
-  requestAnimationFrame(() => quizBody.querySelectorAll(".bar b").forEach(b => b.style.width = b.dataset.w + "%"));
-  quizBody.querySelector('[data-preview]').addEventListener("click", () => showToast("Preview only — checkout isn't connected yet. Your code: " + p.code));
-  quizBody.querySelector("#retake").addEventListener("click", () => { answers = []; step = 0; renderStep(); });
-  animateIn(quizBody);
-}
-renderStep();
+
+  setProduct("pillow", false);
+  window.__iqFit = { setProduct, answers, renderResult };
+})();
 
 /* ---------- wash: flowing water drawn on canvas ---------- */
 (function(){
@@ -765,4 +997,126 @@ renderStep();
       }, true);
     }
   });
+})();
+
+
+/* ---------- Insole zone explorer ---------- */
+(function(){
+  const zx = document.getElementById("zoneExplorer");
+  if (!zx) return;
+  const Z = {
+    fore: { h:"Forefoot decompression & rebound", p:"A softer forefoot zone cushions push-off and springs back with every step.", m:32 },
+    arch: { h:"Arch structural support", p:"A firmer arch zone holds the arch and balances pressure across the foot — ideal for low or flat arches.", m:88 },
+    heel: { h:"Heel shock absorption", p:"The heel zone is tuned to absorb landing impact, step after step.", m:55 },
+    lattice: { h:"Breathable open-cell TPU lattice", p:"Hollow lattice cells ventilate and wick sweat, cutting stuffiness, odor and slipping — elastic, lightweight and slow to collapse.", m:45 }
+  };
+  const detail = document.getElementById("zxDetail");
+  const meter = document.getElementById("zxMeter");
+  function set(z){
+    zx.dataset.zone = z;
+    zx.querySelectorAll("[data-zone]").forEach(b => { if (b.matches("button.zx-tab,button.zx-hot")) { const on = b.dataset.zone === z; b.classList.toggle("active", on); if (b.classList.contains("zx-tab")) b.setAttribute("aria-selected", on); } });
+    detail.innerHTML = "<h4>" + Z[z].h + "</h4><p>" + Z[z].p + "</p>";
+    meter.style.width = Z[z].m + "%";
+  }
+  zx.querySelectorAll("button[data-zone]").forEach(b => b.addEventListener("click", () => set(b.dataset.zone)));
+  set("fore");
+  // gentle auto-cycle until first interaction
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    const order = ["fore","arch","heel","lattice"]; let i = 0, timer = null, stopped = false;
+    zx.addEventListener("pointerdown", () => { stopped = true; clearInterval(timer); });
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !stopped && !timer) timer = setInterval(() => { if (stopped) return clearInterval(timer); i = (i + 1) % 4; set(order[i]); }, 3200);
+      if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }), { threshold: .4 }).observe(zx);
+  }
+})();
+
+/* ---------- Partner / inquiry dialog ---------- */
+(function(){
+  const dlg = document.getElementById("inqDialog");
+  if (!dlg) return;
+  const form = document.getElementById("inqForm");
+  const done = document.getElementById("inqDone");
+  const err = document.getElementById("inqErr");
+  const typeSel = document.getElementById("inqType");
+  const titles = {
+    distributor: ["Global Partner Program", "Regional distribution inquiry"],
+    retail: ["Global Partner Program", "Retail studio partnership"],
+    clinic: ["Clinical & Rehab Partners", "Clinic scanner & sample kit request"],
+    oem: ["Brand Partners · OEM / ODM", "OEM / ODM partnership inquiry"],
+    wholesale: ["Wholesale", "Wholesale inquiry"]
+  };
+  function open(kind){
+    kind = titles[kind] ? kind : "distributor";
+    form.hidden = false; done.hidden = true; err.textContent = "";
+    typeSel.value = kind;
+    document.getElementById("inqEyebrow").textContent = titles[kind][0];
+    document.getElementById("inqTitle").textContent = titles[kind][1];
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    document.documentElement.classList.add("dlg-open");
+  }
+  function close(){ if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); document.documentElement.classList.remove("dlg-open"); }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-partner]");
+    if (!b) return;
+    e.preventDefault();
+    open(b.dataset.partner);
+  });
+  dlg.querySelector("#inqClose").addEventListener("click", close);
+  dlg.querySelectorAll("[data-inq-close]").forEach(b => b.addEventListener("click", close));
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => document.documentElement.classList.remove("dlg-open"));
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+    if (!name) { err.textContent = "Please enter your name."; form.elements.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please enter a valid email address."; form.elements.email.focus(); return; }
+    err.textContent = "";
+    const kind = typeSel.value;
+    document.getElementById("inqDoneName").textContent = ", " + name.replace(/[<>&]/g, "");
+    document.getElementById("inqDoneText").textContent = (titles[kind] ? titles[kind][1] : "Inquiry") + " received in this preview. Our partnerships team will follow up at " + email.replace(/[<>&]/g, "") + ".";
+    document.getElementById("inqRef").textContent = "IQC-P-" + String(Math.floor(1000 + Math.random() * 9000));
+    form.hidden = true; done.hidden = false;
+  });
+})();
+
+/* ---------- Scale metrics count-up ---------- */
+(function(){
+  const els = [...document.querySelectorAll("[data-count]")];
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fmt = n => n.toLocaleString("en-US");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el);
+    const target = +el.dataset.count, suf = el.dataset.suffix || "";
+    if (reduce) { el.textContent = fmt(target) + suf; return; }
+    const t0 = performance.now(), dur = 1600;
+    (function tick(t){
+      const k = Math.min(1, (t - t0) / dur), v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      el.textContent = fmt(v) + suf;
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }), { threshold: .5 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ---------- Global architecture map ---------- */
+(function(){
+  const map = document.getElementById("globalMap");
+  if (!map) return;
+  function set(k){
+    map.querySelectorAll("[data-hub]").forEach(el => {
+      const on = el.dataset.hub === k;
+      if (el.classList.contains("gm-node") || el.classList.contains("gm-label")) el.classList.toggle("is-active", on);
+      if (el.matches("button")) { el.classList.toggle("active", on); if (el.classList.contains("gm-hit")) el.setAttribute("aria-pressed", on); }
+    });
+  }
+  map.querySelectorAll("button[data-hub]").forEach(b => {
+    b.addEventListener("click", () => set(b.dataset.hub));
+    b.addEventListener("mouseenter", () => set(b.dataset.hub));
+    b.addEventListener("focus", () => set(b.dataset.hub));
+  });
+  set("sg");
 })();
