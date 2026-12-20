@@ -1,7 +1,4 @@
-/* ===== BRAND NAME: change this one line to rename the whole site ===== */
-const BRAND = "YOUR BRAND";
-document.querySelectorAll("[data-brand]").forEach(el => { el.textContent = BRAND; });
-document.title = BRAND + " — Support, shaped around you.";
+/* Brand: IQCradle wordmark is inline SVG in index.html (header and footer). */
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasGsap = typeof window.gsap !== "undefined";
@@ -50,7 +47,7 @@ document.querySelectorAll('a[href^="#"], [data-go]').forEach(a => {
     setMenu(false);
     setTimeout(() => scrollToEl(sel), 10);
     const n = a.getAttribute("data-nav");
-    if (n === "insoles" || n === "support") highlightCat(n);
+    if (n === "insoles" || n === "braces") highlightCat(n);
   });
 });
 function highlightCat(n){
@@ -68,6 +65,8 @@ function showToast(msg){
 }
 document.querySelectorAll("[data-preview]").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.preview === "shop") showToast("Preview only — checkout isn't connected yet.");
+  else if (b.dataset.preview === "guide") showToast("Preview only — the measurement guide for insoles isn't connected yet.");
+  else if (b.dataset.preview === "fitting") showToast("Preview only — professional fitting appointments aren't connected yet.");
   else showToast("Preview only — we'll let you know when " + (b.dataset.catName || "this") + " launches.");
 }));
 
@@ -104,7 +103,7 @@ function intro(){
   });
   tl.add(() => {
     // gentle continuous float
-    gsap.to("#pillow", { y: -14, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    gsap.to("#pillow", { y: -18, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
     startHeroRotation();
     cards.forEach((c, i) => gsap.to(c, { y: i % 2 ? 8 : -8, duration: 2.6 + i * .4, ease: "sine.inOut", yoyo: true, repeat: -1 }));
     setupScroll();
@@ -139,7 +138,7 @@ function startHeroRotation(){
   gsap.set(spin, { rotationY: -34, rotationX: 8, rotationZ: -13 });
   ROT.auto.to(spin, { rotationY: 36, rotationX: -9, rotationZ: 15 });
   // light sweep that follows the turn
-  gsap.fromTo(".sheen", { backgroundPosition: "130% 0", opacity: .0 }, { backgroundPosition: "-30% 0", opacity: .9, duration: 3.4, ease: "sine.inOut", repeat: -1, yoyo: true });
+  gsap.fromTo(".sheen", { backgroundPosition: "130% 0", opacity: .0 }, { backgroundPosition: "-30% 0", opacity: 1, duration: 3.4, ease: "sine.inOut", repeat: -1, yoyo: true });
   gsap.to(shadow, { scaleX: 1.08, x: 14, duration: 3.4, ease: "sine.inOut", repeat: -1, yoyo: true });
   // once per cycle the cover closes and opens again, so the turn shows both states
   const cover = gsap.timeline({ repeat: -1, repeatDelay: 5.2, delay: 4 });
@@ -472,11 +471,11 @@ renderStep();
 
     // splashes where streams hit the pillow
     spawn += dt;
-    if (spawn > 0.045) {
-      spawn -= 0.045;
+    if (spawn > 0.036) {
+      spawn -= 0.036;
       const [x, y] = impacts[Math.floor(Math.random() * impacts.length)];
       const dir = Math.random() < .5 ? -1 : 1;
-      drop(x + rnd(-4, 4), y, dir * rnd(20, 90), -rnd(40, 130), rnd(1.6, 3.6), rnd(.5, .8), "splash");
+      drop(x + rnd(-4, 4), y, dir * rnd(24, 104), -rnd(46, 146), rnd(1.8, 4.0), rnd(.55, .9), "splash");
     }
     spawnT += dt;
     if (spawnT > 0.22) {
@@ -513,4 +512,219 @@ renderStep();
     }
   }
   requestAnimationFrame(frame);
+})();
+
+
+/* ---------- IQCradle: philosophy and product-line motion ---------- */
+(function(){
+  if (!hasGsap || reduce) { document.body.classList.add("no-motion"); return; }
+
+  // philosophy: a measuring pulse travels from IQ to Cradle, then the ideas light up in turn
+  const philo = document.querySelector(".philo");
+  if (philo && window.ScrollTrigger) {
+    const dot = philo.querySelector(".mj-dot");
+    const scan = philo.querySelector(".mw-scan");
+    const cells = [...philo.querySelectorAll(".iq-grid i")];
+    const glow = philo.querySelector(".mw-curve-glow");
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, paused: true, defaults: { ease: "sine.inOut" } });
+    if (scan) tl.fromTo(scan, { xPercent: -120, opacity: 0 }, { opacity: 1, duration: .3 }, 0)
+                .to(scan, { xPercent: 120, duration: 1.4 }, .3)
+                .to(scan, { opacity: 0, duration: .3 }, 1.4);
+    if (cells.length) tl.fromTo(cells, { opacity: .12, scale: .6 }, { opacity: .9, scale: 1, duration: .5, stagger: { each: .025, from: "random" } }, .2)
+                        .to(cells, { opacity: .28, duration: .9, stagger: { each: .012, from: "random" } }, 1.9);
+    if (dot) tl.fromTo(dot, { attr: { cx: 4 }, opacity: 0 }, { opacity: 1, duration: .3 }, 1.5)
+               .to(dot, { attr: { cx: 116 }, duration: 1.3 }, 1.6)
+               .to(dot, { opacity: 0, duration: .3 }, 2.8);
+    if (glow) tl.fromTo(glow, { strokeDashoffset: 100, opacity: 0 }, { opacity: 1, duration: .2 }, 2.6)
+                .to(glow, { strokeDashoffset: -100, duration: 1.6 }, 2.6)
+                .to(glow, { opacity: 0, duration: .3 }, 4.0);
+    ScrollTrigger.create({ trigger: philo, start: "top 80%", end: "bottom 10%",
+      onToggle: self => self.isActive ? tl.play() : tl.pause() });
+
+    // measurement -> calculation -> 3D print
+    const steps = [...philo.querySelectorAll(".pl-step")];
+    const links = [...philo.querySelectorAll(".pl-link i")];
+    if (steps.length) {
+      const pt = gsap.timeline({ repeat: -1, repeatDelay: .8, paused: true });
+      steps.forEach((st, i) => {
+        pt.to(st, { duration: .01, onStart: () => st.classList.add("lit"), onReverseComplete: () => st.classList.remove("lit") }, i * 1.1);
+        if (links[i]) pt.fromTo(links[i], { scaleX: 0 }, { scaleX: 1, duration: .9, ease: "power1.inOut" }, i * 1.1 + .2);
+      });
+      pt.to({}, { duration: 1.4 });
+      pt.add(() => { steps.forEach(st => st.classList.remove("lit")); });
+      pt.set(links, { scaleX: 0 });
+      ScrollTrigger.create({ trigger: ".pipeline", start: "top 90%", end: "bottom 5%",
+        onToggle: self => self.isActive ? pt.play() : pt.pause() });
+    }
+  }
+
+  // product cards: run their animation only while on screen
+  document.querySelectorAll(".cat-photo .pm-stage").forEach(st => {
+    if (!window.ScrollTrigger) { st.classList.add("run"); return; }
+    ScrollTrigger.create({ trigger: st, start: "top 95%", end: "bottom 5%",
+      onToggle: self => st.classList.toggle("run", self.isActive) });
+  });
+  // gentle pointer parallax on the product photos (desktop only)
+  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".cat-photo .pm-stage").forEach(st => {
+      const img = st.querySelector("img");
+      st.parentElement.addEventListener("pointermove", e => {
+        const r = st.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        gsap.to(img, { x: x * 14, y: y * 10, rotationY: x * 6, rotationX: -y * 5, transformPerspective: 900, duration: .9, ease: "power2.out", overwrite: "auto" });
+      });
+      st.parentElement.addEventListener("pointerleave", () => gsap.to(img, { x: 0, y: 0, rotationY: 0, rotationX: 0, duration: 1.1, ease: "power2.out", overwrite: "auto" }));
+    });
+  }
+})();
+
+
+
+/* ---------- IQCradle Expanded Ecosystem, IQ Lab, Filters & Clinical Motion ---------- */
+(function(){
+  const grid = document.getElementById("iqLattice");
+  const desc = document.getElementById("iqLabDesc");
+  const metA = document.getElementById("iqMetA");
+  const metB = document.getElementById("iqMetB");
+  const metC = document.getElementById("iqMetC");
+  const modes = {
+    sleep: {
+      desc: "A softer open-cell cradle under the head transitions seamlessly into a higher-density neck bolster — printed as one continuous structure with zero glue seams.",
+      a: "35%", b: "78%", c: "94%",
+      density: (c, r) => {
+        if (c >= 7) return 0.92 - Math.abs(r - 2.5) * 0.08;
+        if (c >= 5) return 0.58;
+        return 0.25 + Math.abs(r - 2.5) * 0.05;
+      }
+    },
+    arch: {
+      desc: "Plantar pressure mapping concentrates resilient load-bearing cells beneath the medial arch while keeping heel strike cushioned and forefoot cells flexible.",
+      a: "42%", b: "88%", c: "91%",
+      density: (c, r) => {
+        const distArch = Math.hypot((c - 5.5) / 2.6, (r - 2.5) / 2.0);
+        return Math.max(0.22, Math.min(0.95, 1.0 - distArch * 0.42));
+      }
+    },
+    seat: {
+      desc: "Balanced load rings support the sit bones while a ventilated central relief channel stays ultra-soft and open for continuous thermal airflow.",
+      a: "30%", b: "74%", c: "96%",
+      density: (c, r) => {
+        const edge = Math.abs(c - 5.5) / 5.5;
+        return Math.max(0.18, Math.min(0.9, 0.2 + edge * 0.72));
+      }
+    }
+  };
+  if (grid) {
+    const cells = [];
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 12; c++) {
+        const el = document.createElement("span");
+        el.className = "iq-cell";
+        el.dataset.c = c;
+        el.dataset.r = r;
+        grid.appendChild(el);
+        cells.push(el);
+      }
+    }
+    function applyMode(key) {
+      const m = modes[key] || modes.sleep;
+      if (desc) desc.textContent = m.desc;
+      if (metA) metA.textContent = m.a;
+      if (metB) metB.textContent = m.b;
+      if (metC) metC.textContent = m.c;
+      cells.forEach(el => {
+        const c = +el.dataset.c, r = +el.dataset.r;
+        const d = m.density(c, r);
+        const scale = 0.62 + d * 0.38;
+        const alpha = (0.08 + d * 0.56).toFixed(2);
+        const br = Math.round(10 - d * 6) + "px";
+        el.style.transform = "scale(" + scale.toFixed(2) + ")";
+        el.style.background = "rgba(16,127,166," + alpha + ")";
+        el.style.borderColor = d > 0.68 ? "#102B43" : "rgba(16,127,166,.55)";
+        el.style.borderRadius = br;
+      });
+    }
+    applyMode("sleep");
+    document.querySelectorAll(".iq-mode").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".iq-mode").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        applyMode(btn.dataset.mode);
+      });
+    });
+  }
+
+  const filterBtns = document.querySelectorAll(".cf-btn");
+  const cards = document.querySelectorAll(".cat-grid-expanded .cat");
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      cards.forEach(card => {
+        const match = f === "all" || card.dataset.group === f;
+        card.classList.toggle("is-hidden", !match);
+      });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".clin-card .pm-stage, .cat-photo .pm-stage").forEach(st => {
+      if (!window.ScrollTrigger) { st.classList.add("run"); return; }
+      ScrollTrigger.create({
+        trigger: st, start: "top 95%", end: "bottom 5%",
+        onToggle: self => st.classList.toggle("run", self.isActive)
+      });
+    });
+  }
+
+  const ecoPipe = document.querySelector(".eco-pipeline");
+  if (ecoPipe && window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const steps = [...ecoPipe.querySelectorAll(".pl-step")];
+    const links = [...ecoPipe.querySelectorAll(".pl-link i")];
+    const vertical = () => window.matchMedia("(max-width: 860px)").matches;
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.9, paused: true });
+    steps.forEach((st, i) => {
+      tl.to(st, { duration: 0.01, onStart: () => st.classList.add("lit") }, i * 0.95);
+      if (links[i]) {
+        tl.fromTo(links[i],
+          vertical() ? { scaleY: 0 } : { scaleX: 0 },
+          vertical() ? { scaleY: 1, duration: 0.75, ease: "power1.inOut" } : { scaleX: 1, duration: 0.75, ease: "power1.inOut" },
+          i * 0.95 + 0.18
+        );
+      }
+    });
+    tl.to({}, { duration: 1.5 });
+    tl.add(() => steps.forEach(s => s.classList.remove("lit")));
+    tl.set(links, { scaleX: 0, scaleY: 0 });
+    ScrollTrigger.create({
+      trigger: ecoPipe, start: "top 88%", end: "bottom 8%",
+      onToggle: self => self.isActive ? tl.play() : tl.pause()
+    });
+  }
+
+  const extraMsgs = {
+    "insole-guide": "Preview only — plantar measurement guide for IQCradle Custom 3D Insoles.",
+    "cushion-guide": "Preview only — ergonomic seating fit guide for IQCradle Seat Cushions.",
+    "cushions": "Preview only — IQCradle Zoned Lattice Seat Cushion details.",
+    "clinical": "Preview only — institutional clinical dossier requests will connect at launch."
+  };
+  document.querySelectorAll("[data-preview]").forEach(btn => {
+    const k = btn.dataset.preview;
+    if (extraMsgs[k]) {
+      btn.addEventListener("click", e => {
+        e.stopImmediatePropagation();
+        const t = document.getElementById("toast");
+        if (t) {
+          t.textContent = extraMsgs[k];
+          t.classList.add("show");
+          clearTimeout(window.__iqToast);
+          window.__iqToast = setTimeout(() => t.classList.remove("show"), 3200);
+        }
+      }, true);
+    }
+  });
 })();
