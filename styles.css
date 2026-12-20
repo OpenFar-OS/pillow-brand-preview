@@ -776,3 +776,9 @@ body.reduced .fv-badge{display:none}
   .cat-filters{border-radius:18px;padding:5px;gap:4px}
   .cf-btn{padding:8px 12px;font-size:12.5px}
 }
+
+/* ===== v8: brace contrast, fixation exposure, label legibility ===== */
+#braces .cat-media.pm-studio{background:radial-gradient(circle at 50% 40%,#e4edf4 0%,#d2e0eb 60%,#c1d3e2 100%)!important}
+#braces .pm-stage img.img-contain{filter:drop-shadow(0 20px 26px rgba(16,43,67,.30)) drop-shadow(0 2px 4px rgba(16,43,67,.16))}
+.pm-chip{background:rgba(255,255,255,.96);border-color:rgba(35,58,87,.16);box-shadow:0 6px 18px -8px rgba(16,43,67,.45),0 1px 2px rgba(16,43,67,.12)}
+.pm-fixation .pm-sheen{background:linear-gradient(110deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 62%)}
