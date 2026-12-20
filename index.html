@@ -69,10 +69,14 @@
         <div class="stage-shadow" aria-hidden="true"></div>
         <div class="pillow" id="pillow">
           <div class="pillow-tilt" id="pillowTilt">
-            <img class="p-img p-closed" src="assets/pillow-closed.webp" width="1065" height="768" alt="Contoured lattice pillow with a white knitted cover">
-            <img class="p-img p-open" src="assets/pillow-open.webp" width="1065" height="768" alt="The same pillow with its cover partly unzipped, revealing the open lattice core">
+            <div class="pillow-spin" id="pillowSpin">
+              <img class="p-img p-closed" src="assets/pillow-closed.webp" width="1065" height="768" alt="Contoured lattice pillow with a white knitted cover">
+              <img class="p-img p-open" src="assets/pillow-open.webp" width="1065" height="768" alt="The same pillow with its cover partly unzipped, revealing the open lattice core">
+              <span class="sheen" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
+        <div class="rot-hint" id="rotHint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 19.5v-4h4"/></svg><span>Drag to rotate</span></div>
 
         <div class="fx fx-air" aria-hidden="true">
           <svg viewBox="0 0 200 160" fill="none">
@@ -86,15 +90,15 @@
         </div>
 
         <div class="fcard fc1" data-card>
-          <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path d="M9.2 15.2a2.8 2.8 0 0 0 2.8 2.8"/></svg></span>
+          <span class="ficon fi-wash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path class="fi-shine" d="M9.2 15.2a2.8 2.8 0 0 0 2.8 2.8"/></svg><i class="fi-drop"></i><i class="fi-ripple"></i></span>
           <span class="flabel">Fully<br>Washable</span>
         </div>
         <div class="fcard fc2" data-card>
-          <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5M12 19.5A7.5 7.5 0 0 1 4.5 12M7.2 7.2l2 2M14.8 14.8l2 2M16.8 7.2l-2 2M9.2 14.8l-2 2"/></svg></span>
+          <span class="ficon fi-air"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><g class="fi-fan"><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5M12 19.5A7.5 7.5 0 0 1 4.5 12M7.2 7.2l2 2M14.8 14.8l2 2M16.8 7.2l-2 2M9.2 14.8l-2 2"/></g></svg><i class="fi-wind w-a"></i><i class="fi-wind w-b"></i></span>
           <span class="flabel">Open &amp;<br>Breathable</span>
         </div>
         <div class="fcard fc3" data-card>
-          <span class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3.5 0 4-4 8.5-4S16 14 21 13"/><path d="M3 18h18" stroke-dasharray="1.5 2.5"/></svg></span>
+          <span class="ficon fi-neck"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="fi-head"><circle cx="9" cy="6.2" r="2.6"/><path d="M11.4 7.4c2.4 1 5.2.6 8 .2"/></g><path class="fi-curve" d="M3 16c3 0 3.4-4.2 7.5-4.2S15 16 21 15"/><path d="M3 20h18" stroke-dasharray="1.5 2.5"/></svg></span>
           <span class="flabel">Contoured<br>Neck Support</span>
         </div>
       </div>
@@ -112,28 +116,87 @@
       <div class="features-visual">
         <div class="fv-glow" aria-hidden="true"></div>
         <div class="fv-pillow" id="fvPillow">
-          <img src="assets/pillow-open.webp" width="1065" height="768" alt="Lattice pillow with the cover open">
+          <div class="fv-spin" id="fvSpin">
+            <img class="fv-img fv-closed" src="assets/pillow-closed.webp" width="1065" height="768" alt="">
+            <img class="fv-img fv-open" src="assets/pillow-open.webp" width="1065" height="768" alt="Lattice pillow with the cover open">
+            <span class="wet-film" aria-hidden="true"></span>
+          </div>
         </div>
+
+        <!-- 01 wash -->
         <div class="fv-panel fv-wash" aria-hidden="true">
-          <span class="wd w1"></span><span class="wd w2"></span><span class="wd w3"></span><span class="wd w4"></span><span class="wd w5"></span>
+          <div class="shower">
+            <span class="shower-arm"></span>
+            <span class="shower-head"></span>
+          </div>
+          <canvas class="water-canvas" id="waterCanvas"></canvas>
+          <span class="mist m1"></span><span class="mist m2"></span><span class="mist m3"></span>
+          <span class="splash sp1"></span><span class="splash sp2"></span><span class="splash sp3"></span><span class="splash sp4"></span>
+          <span class="bead b1"></span><span class="bead b2"></span><span class="bead b3"></span><span class="bead b4"></span><span class="bead b5"></span>
+          <span class="wdrop q1"></span><span class="wdrop q2"></span><span class="wdrop q3"></span>
+          <span class="wdrop q4"></span><span class="wdrop q5"></span><span class="wdrop q6"></span>
+          <span class="thru t1"></span><span class="thru t2"></span><span class="thru t3"></span><span class="thru t4"></span>
           <span class="ripple r1"></span><span class="ripple r2"></span>
+          <span class="puddle"></span>
+          <span class="fv-badge"><svg viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></svg>Rinse under running water</span>
         </div>
+
+        <!-- 02 air -->
         <div class="fv-panel fv-air" aria-hidden="true">
-          <svg viewBox="0 0 400 260" fill="none">
-            <path class="flow f1" d="M-10 70 C 90 40, 150 110, 250 70 S 380 40, 420 60"/>
-            <path class="flow f2" d="M-10 130 C 80 160, 170 90, 260 130 S 380 160, 420 130"/>
-            <path class="flow f3" d="M-10 195 C 100 170, 160 220, 250 190 S 370 170, 420 190"/>
+          <svg viewBox="0 0 400 300" fill="none" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="airGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#3f8aa6" stop-opacity="0"/>
+                <stop offset=".35" stop-color="#3f8aa6" stop-opacity=".85"/>
+                <stop offset=".7" stop-color="#5aa6c4" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#5aa6c4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="flow fl1" pathLength="100" d="M-20 78 C 70 60, 130 104, 205 82 S 330 52, 420 74"/>
+            <path class="flow fl2" pathLength="100" d="M-20 124 C 60 146, 130 100, 210 124 S 330 150, 420 124"/>
+            <path class="flow fl3" pathLength="100" d="M-20 170 C 80 150, 140 196, 220 170 S 340 146, 420 170"/>
+            <path class="flow fl4" pathLength="100" d="M-20 212 C 70 226, 140 192, 220 212 S 340 230, 420 206"/>
+            <path class="flow fl5" pathLength="100" d="M-20 100 C 90 92, 150 70, 230 98 S 340 112, 420 94"/>
           </svg>
+          <span class="breeze br1"></span><span class="breeze br2"></span><span class="breeze br3"></span><span class="breeze br4"></span><span class="breeze br5"></span><span class="breeze br6"></span>
+          <span class="fv-badge"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/></svg>Air moves through every cell</span>
         </div>
+
+        <!-- 03 neck -->
         <div class="fv-panel fv-neck" aria-hidden="true">
-          <svg viewBox="0 0 400 300" fill="none">
-            <path class="contour c-out" d="M30 200 C 90 200, 110 120, 180 120 C 250 120, 260 190, 370 180"/>
-            <path class="contour c-in" d="M60 215 C 110 215, 130 150, 185 150 C 240 150, 255 205, 340 200"/>
-            <g class="arrows">
-              <path d="M150 262 v-34 M150 228 l-8 10 M150 228 l8 10"/>
-              <path d="M215 262 v-34 M215 228 l-8 10 M215 228 l8 10"/>
+          <svg class="nk-svg" viewBox="0 0 400 300" fill="none">
+            <defs>
+              <linearGradient id="personFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#d3e3f1" stop-opacity=".9"/></linearGradient>
+              <linearGradient id="bodyFade" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="392" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="fadeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="300"><rect x="0" y="0" width="400" height="300" fill="url(#bodyFade)"/></mask>
+              <linearGradient id="glowGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f8aa6" stop-opacity="0"/><stop offset=".3" stop-color="#3f8aa6" stop-opacity=".9"/><stop offset=".75" stop-color="#3f8aa6" stop-opacity=".9"/><stop offset="1" stop-color="#3f8aa6" stop-opacity="0"/></linearGradient>
+            </defs>
+            <!-- support glow along the contour under the neck and shoulders -->
+            <path class="nk-glow" d="M120 190 C 150 192, 170 184, 190 178 C 214 172, 232 190, 260 200 C 290 210, 340 206, 392 201"/>
+            <g class="nk-person" mask="url(#fadeMask)">
+              <!-- sleeper lying on the back, seen from the side: head resting in the cradle, neck held by the raised zone -->
+              <path class="nk-shape" d="M118 128
+                C 112 100, 134 80, 160 82
+                C 186 84, 200 102, 197 122
+                C 196 134, 202 142, 214 147
+                C 232 155, 262 152, 292 150
+                C 330 148, 366 152, 404 156
+                L 404 204
+                C 366 203, 330 204, 296 202
+                C 262 200, 236 198, 218 190
+                C 206 184, 198 176, 186 174
+                C 150 182, 124 162, 118 128 Z"/>
+              <path class="nk-hair" d="M121 120 C 118 98, 138 82, 160 83 C 174 84, 185 90, 192 100 C 178 95, 164 96, 152 104 C 140 111, 131 116, 121 120 Z"/>
+              <path class="nk-ear" d="M154 124 c -6 2 -7 13 -1 17 c 6 4 12 -1 11 -8"/>
+              <path class="nk-eye" d="M137 118 c 4 3 9 3 12 0"/>
+              <path class="nk-spine" d="M214 176 C 250 186, 310 186, 402 186"/>
+            </g>
+            <g class="nk-support">
+              <path class="nk-arrow" d="M170 272 v-34 M170 238 l-9 11 M170 238 l9 11"/>
+              <path class="nk-arrow" d="M236 276 v-34 M236 242 l-9 11 M236 242 l9 11"/>
             </g>
           </svg>
+          <span class="fv-badge"><svg viewBox="0 0 24 24"><path d="M3 14c3.5 0 4-4 8.5-4S16 14 21 13"/></svg>Follows the curve of your neck</span>
         </div>
       </div>
       <div class="features-list">

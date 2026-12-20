@@ -105,7 +105,7 @@ function intro(){
   tl.add(() => {
     // gentle continuous float
     gsap.to("#pillow", { y: -14, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    gsap.to("#pillowTilt", { rotationZ: 1.6, rotationY: 4, duration: 4.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    startHeroRotation();
     cards.forEach((c, i) => gsap.to(c, { y: i % 2 ? 8 : -8, duration: 2.6 + i * .4, ease: "sine.inOut", yoyo: true, repeat: -1 }));
     setupScroll();
   });
@@ -123,12 +123,82 @@ if (!reduce && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
   stage.addEventListener("pointerleave", () => gsap.to(tilt, { x: 0, rotateX: 0, duration: 1, ease: "power2.out" }));
 }
 
+
+/* ---------- larger rotation of the approved pillow (perspective turn + swing) ---------- */
+const ROT = { auto: null, drag: 0, dragging: false, idle: null };
+function startHeroRotation(){
+  if (!hasGsap || reduce) return;
+  const stage = document.getElementById("stage");
+  const spin = document.getElementById("pillowSpin");
+  const shadow = document.querySelector(".stage-shadow");
+  const hint = document.getElementById("rotHint");
+  gsap.set(spin, { transformPerspective: 900, transformOrigin: "50% 55%" });
+  stage.classList.add("rot-on");
+  // a wide, clearly visible turn: swings from one side to the other and rocks in the picture plane
+  ROT.auto = gsap.timeline({ repeat: -1, yoyo: true, defaults: { ease: "sine.inOut", duration: 3.4 } });
+  gsap.set(spin, { rotationY: -34, rotationX: 8, rotationZ: -13 });
+  ROT.auto.to(spin, { rotationY: 36, rotationX: -9, rotationZ: 15 });
+  // light sweep that follows the turn
+  gsap.fromTo(".sheen", { backgroundPosition: "130% 0", opacity: .0 }, { backgroundPosition: "-30% 0", opacity: .9, duration: 3.4, ease: "sine.inOut", repeat: -1, yoyo: true });
+  gsap.to(shadow, { scaleX: 1.08, x: 14, duration: 3.4, ease: "sine.inOut", repeat: -1, yoyo: true });
+  // once per cycle the cover closes and opens again, so the turn shows both states
+  const cover = gsap.timeline({ repeat: -1, repeatDelay: 5.2, delay: 4 });
+  cover.to(".p-closed", { opacity: 1, duration: 1.1, ease: "power2.inOut" })
+       .to(".p-open", { opacity: 0, duration: 1.1, ease: "power2.inOut" }, "<")
+       .to({}, { duration: 1.6 })
+       .to(".p-open", { opacity: 1, duration: 1.2, ease: "power2.inOut" })
+       .to(".p-closed", { opacity: 0, duration: 1.2, ease: "power2.inOut" }, "<");
+  ROT.cover = cover;
+  setTimeout(() => hint.classList.add("show"), 600);
+
+  // drag to rotate
+  let sx = 0, sy = 0, base = 0, moved = false, pid = null;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  spin.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    pid = e.pointerId; sx = e.clientX; sy = e.clientY; moved = false;
+    base = gsap.getProperty(spin, "rotationY");
+  });
+  spin.addEventListener("pointermove", e => {
+    if (pid !== e.pointerId) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return; // keep vertical swipes for scrolling
+      moved = true; ROT.dragging = true; stage.classList.add("dragging");
+      try { spin.setPointerCapture(pid); } catch (_) {}
+      ROT.auto.pause(); cover.pause();
+      hint.classList.remove("show");
+    }
+    const ry = clamp(base + dx * 0.32, -62, 62);
+    gsap.set(spin, { rotationY: ry, rotationZ: ry * 0.36, rotationX: -ry * 0.18 });
+  });
+  const end = e => {
+    if (pid !== e.pointerId) return;
+    pid = null;
+    if (!moved) return;
+    ROT.dragging = false; stage.classList.remove("dragging");
+    clearTimeout(ROT.idle);
+    ROT.idle = setTimeout(() => {
+      // glide back to the nearest point of the automatic swing, then continue
+      const ry = gsap.getProperty(spin, "rotationY");
+      const pr = Math.max(0, Math.min(1, (ry + 34) / 70));
+      const k = pr * pr * (3 - 2 * pr); // sine.inOut easing of the swing
+      gsap.to(spin, { rotationY: -34 + 70 * k, rotationZ: -13 + 28 * k, rotationX: 8 - 17 * k, duration: .9, ease: "power2.inOut",
+        onComplete: () => { ROT.auto.pause(); ROT.auto.progress(pr); ROT.auto.play(); cover.play(); } });
+    }, 1800);
+  };
+  spin.addEventListener("pointerup", end);
+  spin.addEventListener("pointercancel", end);
+}
+
 /* ---------- scroll animations ---------- */
 function setupScroll(){
   if (!hasGsap || !window.ScrollTrigger || reduce) {
     document.querySelectorAll(".reveal").forEach(r => { r.style.opacity = 1; r.style.transform = "none"; });
     document.querySelectorAll(".feat").forEach(f => f.classList.add("active"));
-    document.querySelectorAll(".fv-panel").forEach(p => p.style.opacity = 1);
+    document.body.classList.add("reduced");
+    // static view: keep the airflow lines, hide the shower and the sleeper overlays
+    const air = document.querySelector(".fv-air"); air.style.opacity = 1; air.classList.add("on");
     return;
   }
   const mm = gsap.matchMedia();
@@ -156,18 +226,44 @@ function setupScroll(){
     if (i === current) return; current = i;
     feats.forEach((f, k) => f.classList.toggle("active", k === i));
     bars.forEach((b, k) => b.classList.toggle("on", k <= i));
-    gsap.to(panels.wash, { opacity: i === 0 ? 1 : 0, duration: .6 });
-    gsap.to(panels.air, { opacity: i === 1 ? 1 : 0, duration: .6 });
-    gsap.to(panels.neck, { opacity: i === 2 ? 1 : 0, duration: .6 });
+    [panels.wash, panels.air, panels.neck].forEach((pn, k) => {
+      pn.classList.toggle("on", k === i);
+      gsap.to(pn, { opacity: k === i ? 1 : 0, duration: .6 });
+    });
+    // each feature turns the pillow to a clearly different angle
+    gsap.set("#fvSpin", { transformPerspective: 900, transformOrigin: "50% 55%" });
     const poses = [
-      { rotation: 0, scale: 1, y: 0 },
-      { rotation: 3, scale: 1.04, y: -6 },
-      { rotation: -4, scale: 1.02, y: 4 }
+      { rotationY: -16, rotationX: 6, rotationZ: -7, scale: 1.0, y: 0 },
+      { rotationY: 32, rotationX: -8, rotationZ: 12, scale: 1.04, y: -6 },
+      { rotationY: -6, rotationX: 2, rotationZ: -3, scale: 1.0, y: 6 }
     ];
-    gsap.to("#fvPillow", { ...poses[i], duration: 1, ease: "power3.out" });
+    gsap.to("#fvSpin", { ...poses[i], duration: 1.5, ease: "power3.inOut", overwrite: "auto" });
+    if (i === 0) {
+      // cover zips off for rinsing: show the closed cover briefly, then open to the lattice being rinsed
+      gsap.killTweensOf([".fv-closed", ".fv-open", ".wet-film"]);
+      gsap.timeline()
+        .to(".fv-closed", { opacity: 1, duration: .7, ease: "power2.inOut" })
+        .to(".fv-open", { opacity: 0, duration: .7, ease: "power2.inOut" }, "<")
+        .to({}, { duration: .9 })
+        .to(".fv-open", { opacity: 1, duration: 1.0, ease: "power2.inOut" })
+        .to(".fv-closed", { opacity: 0, duration: 1.0, ease: "power2.inOut" }, "<")
+        .to(".wet-film", { opacity: 1, duration: 1.2 }, "-=.6");
+    } else if (i === 1) {
+      gsap.killTweensOf([".fv-closed", ".fv-open", ".wet-film"]);
+      gsap.to(".fv-open", { opacity: 1, duration: .6 });
+      gsap.to(".fv-closed", { opacity: 0, duration: .6 });
+      gsap.to(".wet-film", { opacity: 0, duration: .6 });
+    } else {
+      // neck support: the contoured cover, so the shape that cradles the neck is visible
+      gsap.killTweensOf([".fv-closed", ".fv-open", ".wet-film"]);
+      gsap.to(".fv-closed", { opacity: 1, duration: .8, ease: "power2.inOut" });
+      gsap.to(".fv-open", { opacity: 0, duration: .8, ease: "power2.inOut" });
+      gsap.to(".wet-film", { opacity: 0, duration: .6 });
+    }
+    // neck support is shown on the closed, contoured pillow; the others show the open lattice
     if (i === 2) {
-      gsap.fromTo(".contour", { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out" });
-      gsap.fromTo(".arrows", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .8, delay: .6 });
+      // the pillow gives a little under the head, then holds
+      gsap.fromTo("#fvPillow", { scaleY: 1 }, { keyframes: [{ scaleY: .95, scaleX: 1.015, duration: 1.4 }, { scaleY: 1.01, duration: .6 }, { scaleY: 1, duration: .5 }], delay: 1.6, ease: "sine.inOut", transformOrigin: "50% 85%" });
     }
   }
   ScrollTrigger.create({
@@ -271,3 +367,150 @@ function renderResult(){
   animateIn(quizBody);
 }
 renderStep();
+
+/* ---------- wash: flowing water drawn on canvas ---------- */
+(function(){
+  const cv = document.getElementById("waterCanvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = 1;
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  // geometry in fractions of the visual box; the shower head sits above
+  const streams = [
+    { x: .30, w: .022, ph: 0.0, sp: 1.00, end: .40 },
+    { x: .365, w: .030, ph: 1.7, sp: 1.15, end: .36 },
+    { x: .435, w: .026, ph: 3.1, sp: 0.95, end: .42 },
+    { x: .50, w: .034, ph: 0.9, sp: 1.10, end: .35 },
+    { x: .565, w: .025, ph: 2.4, sp: 1.05, end: .40 },
+    { x: .625, w: .030, ph: 4.0, sp: 0.90, end: .37 },
+    { x: .685, w: .020, ph: 5.2, sp: 1.20, end: .42 }
+  ];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const drops = [];     // splashes and falling droplets
+  const through = [];   // water running down through the lattice
+  let last = performance.now(), t = 0, spawn = 0, spawnT = 0;
+
+  function drop(x, y, vx, vy, r, life, kind){ drops.push({ x, y, vx, vy, r, life, age: 0, kind }); }
+
+  function drawStream(s, time){
+    const x0 = s.x * W;
+    const y0 = -0.005 * H;
+    const y1 = s.end * H;
+    const w = Math.max(2.2, s.w * W * 0.34);
+    const steps = 40;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const y = y0 + (y1 - y0) * u;
+      const sway = Math.sin(u * 6 - time * 5 * s.sp + s.ph) * w * 0.9 * u;
+      pts.push([x0 + sway, y]);
+    }
+    const path = () => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); };
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    // soft outer glow of the falling stream
+    const gg = ctx.createLinearGradient(0, y0, 0, y1);
+    gg.addColorStop(0, "rgba(120,180,228,.22)");
+    gg.addColorStop(1, "rgba(100,165,220,.30)");
+    path(); ctx.strokeStyle = gg; ctx.lineWidth = w * 2.6; ctx.stroke();
+    // translucent water core
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, "rgba(95,165,220,.55)");
+    g.addColorStop(1, "rgba(80,150,210,.72)");
+    path(); ctx.strokeStyle = g; ctx.lineWidth = w; ctx.stroke();
+    // thin bright highlight
+    ctx.save(); ctx.translate(-w * 0.22, 0);
+    path(); ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = Math.max(0.8, w * 0.28); ctx.stroke();
+    ctx.restore();
+    // beads of water travelling down the stream, which reads as flowing water
+    for (let k = 0; k < 5; k++) {
+      const u = ((time * 0.85 * s.sp + k / 5 + s.ph * 0.13) % 1);
+      const y = y0 + (y1 - y0) * u;
+      const sway = Math.sin(u * 6 - time * 5 * s.sp + s.ph) * w * 0.9 * u;
+      const al = Math.min(1, u * 6) * 0.85;
+      ctx.fillStyle = "rgba(235,246,255," + al + ")";
+      ctx.beginPath(); ctx.ellipse(x0 + sway, y, w * 0.62, w * 1.15, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    return [x0, y1];
+  }
+
+  function drawDrop(d){
+    const a = Math.max(0, 1 - d.age / d.life);
+    const r = d.r;
+    const g = ctx.createRadialGradient(d.x - r * .35, d.y - r * .4, r * .1, d.x, d.y, r * 1.25);
+    g.addColorStop(0, "rgba(255,255,255," + (0.95 * a) + ")");
+    g.addColorStop(.45, "rgba(165,210,240," + (0.8 * a) + ")");
+    g.addColorStop(1, "rgba(70,140,200," + (0.55 * a) + ")");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    if (d.kind === "fall") { ctx.ellipse(d.x, d.y, r * .8, r * 1.25, 0, 0, Math.PI * 2); }
+    else ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const panel = cv.parentElement;
+    const visible = panel.classList.contains("on") && !reduce;
+    if (!visible) { if (cv.dataset.cleared !== "1") { ctx.clearRect(0, 0, W, H); cv.dataset.cleared = "1"; } return; }
+    cv.dataset.cleared = "0";
+    const rr = cv.getBoundingClientRect();
+    if (Math.abs(rr.width - W) > 1 || Math.abs(rr.height - H) > 1) resize();
+    t += dt;
+    ctx.clearRect(0, 0, W, H);
+
+    const impacts = streams.map(s => drawStream(s, t));
+
+    // splashes where streams hit the pillow
+    spawn += dt;
+    if (spawn > 0.045) {
+      spawn -= 0.045;
+      const [x, y] = impacts[Math.floor(Math.random() * impacts.length)];
+      const dir = Math.random() < .5 ? -1 : 1;
+      drop(x + rnd(-4, 4), y, dir * rnd(20, 90), -rnd(40, 130), rnd(1.6, 3.6), rnd(.5, .8), "splash");
+    }
+    spawnT += dt;
+    if (spawnT > 0.22) {
+      spawnT = 0;
+      // water running through the lattice and dripping off the bottom
+      through.push({ x: rnd(.40, .62) * W, y: rnd(.46, .52) * H, v: rnd(70, 120), r: rnd(2.2, 3.6), age: 0 });
+      if (Math.random() < .7) drop(rnd(.30, .68) * W, .80 * H, rnd(-6, 6), rnd(20, 40), rnd(3, 5), 1.1, "fall");
+      // beads running down the cover on the left
+      if (Math.random() < .6) drop(rnd(.20, .32) * W, rnd(.48, .56) * H, rnd(-14, -4), rnd(30, 50), rnd(2.6, 4.2), 1.6, "bead");
+    }
+
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      d.age += dt;
+      if (d.age > d.life) { drops.splice(i, 1); continue; }
+      d.vy += (d.kind === "splash" ? 380 : 160) * dt;
+      d.x += d.vx * dt; d.y += d.vy * dt;
+      drawDrop(d);
+    }
+    for (let i = through.length - 1; i >= 0; i--) {
+      const d = through[i];
+      d.age += dt; d.y += d.v * dt; d.x += Math.sin(d.age * 6 + i) * 6 * dt;
+      if (d.y > .80 * H) { through.splice(i, 1); continue; }
+      const a = Math.min(1, d.age * 4) * Math.min(1, (.80 * H - d.y) / 30 + .2);
+      const g = ctx.createLinearGradient(0, d.y - 16, 0, d.y + 6);
+      g.addColorStop(0, "rgba(120,185,230,0)");
+      g.addColorStop(1, "rgba(80,155,215," + (0.85 * a) + ")");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(d.x, d.y - 5, d.r * .7, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(210,235,250," + (0.8 * a) + ")";
+      ctx.beginPath(); ctx.arc(d.x, d.y + 4, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  requestAnimationFrame(frame);
+})();
