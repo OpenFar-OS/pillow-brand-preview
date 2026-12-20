@@ -599,7 +599,7 @@ body.reduced .fv-badge{display:none}
 .iq-mode:hover{border-color:#107FA6;transform:translateY(-1px)}
 .iq-mode.active{background:#102B43;color:#fff;border-color:#102B43}
 .iq-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(16,43,67,.1)}
-.iq-metrics strong{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:700;color:#107FA6;letter-spacing:-.03em}
+.iq-metrics strong{display:block;font-size:clamp(18px,1.8vw,24px);font-weight:700;color:#107FA6;letter-spacing:-.025em;line-height:1.15}
 .iq-metrics span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .iq-lab-vis{padding:22px;border-radius:22px;background:linear-gradient(145deg,#eef3f8,#f8fafc);border:1px solid rgba(16,43,67,.08)}
 .iq-lattice{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;aspect-ratio:12/6}
@@ -721,12 +721,13 @@ body.reduced .fv-badge{display:none}
 .clin-info p{margin-top:10px;color:rgba(232,241,248,.8);font-size:15.5px;line-height:1.6}
 .clin-note{margin-top:14px!important;font-size:12.5px!important;color:rgba(195,219,236,.65)!important;font-style:italic}
 
-.clin-scanline{stroke:#107FA6;stroke-width:3;stroke-opacity:0}
-.clin-reticle circle,.clin-reticle path{fill:none;stroke:#107FA6;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.clin-media-dark .pm-stage img.img-contain{padding:16px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.38))}
+.clin-scanline{stroke:#67c4e3;stroke-width:3;stroke-opacity:0}
+.clin-reticle circle,.clin-reticle path{fill:none;stroke:#67c4e3;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
 .pm-guide.run img{animation:guideDrift 8s ease-in-out infinite}
 .pm-guide.run .clin-scanline{animation:guideScan 6.2s ease-in-out infinite}
 .pm-guide.run .clin-reticle circle,.pm-guide.run .clin-reticle path{animation:guideReticle 6.2s ease-in-out infinite}
-@keyframes guideDrift{0%,100%{transform:scale(1.03) translateX(0)}50%{transform:scale(1.06) translateX(-8px)}}
+@keyframes guideDrift{0%,100%{transform:perspective(900px) rotateY(-5deg) translateY(0) scale(.96)}50%{transform:perspective(900px) rotateY(5deg) translateY(-9px) scale(1.01)}}
 @keyframes guideScan{0%{transform:translateY(-180px);stroke-opacity:0}18%{stroke-opacity:.8}80%{transform:translateY(180px);stroke-opacity:.8}100%{transform:translateY(200px);stroke-opacity:0}}
 @keyframes guideReticle{0%,20%{opacity:0;transform:scale(.8) rotate(-15deg)}45%,70%{opacity:.85;transform:scale(1) rotate(0deg)}95%,100%{opacity:0;transform:scale(1.1) rotate(15deg)}}
 

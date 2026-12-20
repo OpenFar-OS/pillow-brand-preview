@@ -275,14 +275,38 @@ function setupScroll(){
   gsap.from(".features-head", { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".features", start: "top 70%" } });
   gsap.from(".features-visual", { y: 60, opacity: 0, scale: .94, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: ".features", start: "top 70%" } });
 
-  // generic reveals
-  gsap.utils.toArray(".reveal").forEach((el, i) => {
-    gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 86%" } });
-  });
-  gsap.utils.toArray(".cat").forEach((el, i) => {
-    gsap.from(el.querySelector(".cat-media img"), { y: 40, scale: .9, duration: 1.1, delay: i * .08, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
-  });
-  gsap.from(".about-stats div", { y: 30, opacity: 0, stagger: .12, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".about-stats", start: "top 88%" } });
+  // generic reveals via IntersectionObserver (100% immune to pinned-section scroll offset shifts)
+  const revealEls = [...document.querySelectorAll(".reveal")];
+  const revealEl = el => {
+    if (el.dataset.revealed) return;
+    el.dataset.revealed = "1";
+    gsap.to(el, { opacity: 1, y: 0, duration: .75, ease: "power3.out", overwrite: "auto" });
+  };
+  if ("IntersectionObserver" in window) {
+    const revIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          revealEl(en.target);
+          revIO.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -4% 0px", threshold: 0.01 });
+    revealEls.forEach(el => revIO.observe(el));
+    // Also immediately reveal anything already above or inside the viewport on scroll
+    const checkPassed = () => {
+      const vh = window.innerHeight || 800;
+      revealEls.forEach(el => {
+        if (!el.dataset.revealed && el.getBoundingClientRect().top < vh * 0.98) {
+          revealEl(el);
+          revIO.unobserve(el);
+        }
+      });
+    };
+    window.addEventListener("scroll", checkPassed, { passive: true });
+    checkPassed();
+  } else {
+    revealEls.forEach(revealEl);
+  }
   ScrollTrigger.refresh();
 }
 
@@ -558,12 +582,7 @@ renderStep();
     }
   }
 
-  // product cards: run their animation only while on screen
-  document.querySelectorAll(".cat-photo .pm-stage").forEach(st => {
-    if (!window.ScrollTrigger) { st.classList.add("run"); return; }
-    ScrollTrigger.create({ trigger: st, start: "top 95%", end: "bottom 5%",
-      onToggle: self => st.classList.toggle("run", self.isActive) });
-  });
+  // product cards animation activation handled uniformly below
   // gentle pointer parallax on the product photos (desktop only)
   if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
     document.querySelectorAll(".cat-photo .pm-stage").forEach(st => {
@@ -587,10 +606,15 @@ renderStep();
   const metA = document.getElementById("iqMetA");
   const metB = document.getElementById("iqMetB");
   const metC = document.getElementById("iqMetC");
+  const labA = document.getElementById("iqLabA");
+  const labB = document.getElementById("iqLabB");
+  const labC = document.getElementById("iqLabC");
   const modes = {
     sleep: {
       desc: "A softer open-cell cradle under the head transitions seamlessly into a higher-density neck bolster — printed as one continuous structure with zero glue seams.",
-      a: "35%", b: "78%", c: "94%",
+      a: "Soft", la: "Head cradle zone",
+      b: "Firm", lb: "Cervical bolster",
+      c: "Open", lc: "Breathable lattice",
       density: (c, r) => {
         if (c >= 7) return 0.92 - Math.abs(r - 2.5) * 0.08;
         if (c >= 5) return 0.58;
@@ -599,15 +623,19 @@ renderStep();
     },
     arch: {
       desc: "Plantar pressure mapping concentrates resilient load-bearing cells beneath the medial arch while keeping heel strike cushioned and forefoot cells flexible.",
-      a: "42%", b: "88%", c: "91%",
+      a: "Cushioned", la: "Heel strike zone",
+      b: "Structured", lb: "Medial arch core",
+      c: "Flexible", lc: "Forefoot relief",
       density: (c, r) => {
         const distArch = Math.hypot((c - 5.5) / 2.6, (r - 2.5) / 2.0);
         return Math.max(0.22, Math.min(0.95, 1.0 - distArch * 0.42));
       }
     },
     seat: {
-      desc: "Balanced load rings support the sit bones while a ventilated central relief channel stays ultra-soft and open for continuous thermal airflow.",
-      a: "30%", b: "74%", c: "96%",
+      desc: "Balanced load rings support the sit bones while a ventilated central relief channel stays plush and open for continuous thermal airflow.",
+      a: "Balanced", la: "Sit-bone rings",
+      b: "Plush", lb: "Tailbone channel",
+      c: "Open", lc: "Thermal airflow",
       density: (c, r) => {
         const edge = Math.abs(c - 5.5) / 5.5;
         return Math.max(0.18, Math.min(0.9, 0.2 + edge * 0.72));
@@ -632,6 +660,9 @@ renderStep();
       if (metA) metA.textContent = m.a;
       if (metB) metB.textContent = m.b;
       if (metC) metC.textContent = m.c;
+      if (labA) labA.textContent = m.la;
+      if (labB) labB.textContent = m.lb;
+      if (labC) labC.textContent = m.lc;
       cells.forEach(el => {
         const c = +el.dataset.c, r = +el.dataset.r;
         const d = m.density(c, r);
@@ -666,19 +697,22 @@ renderStep();
       cards.forEach(card => {
         const match = f === "all" || card.dataset.group === f;
         card.classList.toggle("is-hidden", !match);
+        if (match && window.gsap) gsap.to(card, { opacity: 1, y: 0, duration: .4, overwrite: "auto" });
       });
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
   });
 
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll(".clin-card .pm-stage, .cat-photo .pm-stage").forEach(st => {
-      if (!window.ScrollTrigger) { st.classList.add("run"); return; }
-      ScrollTrigger.create({
-        trigger: st, start: "top 95%", end: "bottom 5%",
-        onToggle: self => st.classList.toggle("run", self.isActive)
-      });
-    });
+    const stages = [...document.querySelectorAll(".clin-card .pm-stage, .cat-photo .pm-stage")];
+    if ("IntersectionObserver" in window) {
+      const pmIO = new IntersectionObserver(entries => {
+        entries.forEach(en => en.target.classList.toggle("run", en.isIntersecting));
+      }, { rootMargin: "80px 0px 80px 0px", threshold: 0.01 });
+      stages.forEach(st => pmIO.observe(st));
+    } else {
+      stages.forEach(st => st.classList.add("run"));
+    }
   }
 
   const ecoPipe = document.querySelector(".eco-pipeline");
@@ -700,10 +734,14 @@ renderStep();
     tl.to({}, { duration: 1.5 });
     tl.add(() => steps.forEach(s => s.classList.remove("lit")));
     tl.set(links, { scaleX: 0, scaleY: 0 });
-    ScrollTrigger.create({
-      trigger: ecoPipe, start: "top 88%", end: "bottom 8%",
-      onToggle: self => self.isActive ? tl.play() : tl.pause()
-    });
+    if ("IntersectionObserver" in window) {
+      const ecoIO = new IntersectionObserver(entries => {
+        entries.forEach(en => en.isIntersecting ? tl.play() : tl.pause());
+      }, { threshold: 0.1 });
+      ecoIO.observe(ecoPipe);
+    } else {
+      tl.play();
+    }
   }
 
   const extraMsgs = {
