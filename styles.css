@@ -525,7 +525,7 @@ body.reduced .fv-badge{display:none}
 .pm-insole.run .chip-heel{animation:chipHeel 6.5s ease-in-out infinite}
 .pm-insole.run .chip-arch{animation:chipArch 6.5s ease-in-out infinite}
 .pm-insole.run .chip-fore{animation:chipFore 6.5s ease-in-out infinite}
-@keyframes insoleFloat{0%,100%{transform:translateY(0) rotate(0deg) scale(1.02)}50%{transform:translateY(-10px) rotate(-.8deg) scale(1.045)}}
+@keyframes insoleFloat{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.06) translateY(-5px)}}
 @keyframes zoneHeel{0%,4%{opacity:0;transform:scale(.7)}12%,26%{opacity:1;transform:scale(1)}38%,100%{opacity:0;transform:scale(1.15)}}
 @keyframes zoneArch{0%,26%{opacity:0;transform:scale(.7)}36%,52%{opacity:1;transform:scale(1)}64%,100%{opacity:0;transform:scale(1.15)}}
 @keyframes zoneFore{0%,52%{opacity:0;transform:scale(.7)}62%,78%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1.15)}}
@@ -550,7 +550,7 @@ body.reduced .fv-badge{display:none}
 .pm-brace.run .brace-air circle:nth-child(2n){animation-delay:.6s}
 .pm-brace.run .brace-air circle:nth-child(3n){animation-delay:1.2s}
 .pm-brace.run .pm-sheen{animation:pmSheen 9s ease-in-out infinite}
-@keyframes braceTurn{0%,100%{transform:perspective(1100px) rotateY(-7deg) translateY(0) scale(1.03)}50%{transform:perspective(1100px) rotateY(7deg) translateY(-8px) scale(1.05)}}
+@keyframes braceTurn{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.06) translateY(-5px)}}
 @keyframes braceScan{0%{transform:translateY(-160px);opacity:0}8%{opacity:1}46%{transform:translateY(900px);opacity:1}52%,100%{transform:translateY(960px);opacity:0}}
 @keyframes braceSpine{0%,10%{stroke-dashoffset:100;opacity:0}16%{opacity:.9}48%{stroke-dashoffset:0;opacity:.9}78%{stroke-dashoffset:0;opacity:.55}92%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes braceMeasure{0%,40%{opacity:0;transform:scaleX(.6);transform-origin:center;transform-box:fill-box}52%,74%{opacity:.85;transform:scaleX(1)}88%,100%{opacity:0;transform:scaleX(1)}}
@@ -697,7 +697,7 @@ body.reduced .fv-badge{display:none}
 .chip-pr2{right:6%;top:10%}
 .chip-b1{left:6%;top:10%}
 .chip-b2{right:6%;bottom:10%}
-@keyframes prosGlide{0%,100%{transform:perspective(1000px) rotateY(-5deg) translateY(0) scale(1.01)}50%{transform:perspective(1000px) rotateY(5deg) translateY(-9px) scale(1.04)}}
+@keyframes prosGlide{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.06) translateY(-5px)}}
 @keyframes prosTrace{0%,10%{stroke-dashoffset:380;opacity:0}35%,65%{stroke-dashoffset:0;opacity:.75}90%,100%{stroke-dashoffset:-380;opacity:0}}
 
 @keyframes chipSoftA{0%,8%{opacity:0;transform:translateY(6px)}20%,48%{opacity:1;transform:translateY(0)}60%,100%{opacity:0;transform:translateY(-4px)}}
@@ -735,7 +735,7 @@ body.reduced .fv-badge{display:none}
 .pm-model.run img{animation:modelFloat 8.5s ease-in-out infinite}
 .pm-model.run .o1{animation:orbitSpinA 12s linear infinite}
 .pm-model.run .o2{animation:orbitSpinB 14s linear infinite}
-@keyframes modelFloat{0%,100%{transform:perspective(900px) rotateY(-6deg) translateY(0) scale(.96)}50%{transform:perspective(900px) rotateY(6deg) translateY(-10px) scale(1.01)}}
+@keyframes modelFloat{0%,100%{transform:scale(1.02) translateX(0)}50%{transform:scale(1.06) translateX(6px)}}
 @keyframes orbitSpinA{0%{opacity:.45;transform:rotate(-8deg)}50%{opacity:.7;transform:rotate(8deg)}100%{opacity:.45;transform:rotate(-8deg)}}
 @keyframes orbitSpinB{0%{opacity:.35;transform:rotate(10deg)}50%{opacity:.6;transform:rotate(-10deg)}100%{opacity:.35;transform:rotate(10deg)}}
 
