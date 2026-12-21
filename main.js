@@ -328,6 +328,10 @@ function setupScroll(){
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const ic = {
+    warm:'<svg viewBox="0 0 48 32"><circle cx="24" cy="16" r="7"/><path d="M24 3v4M24 25v4M11 16h4M33 16h4M15 7l3 3M30 22l3 3M33 7l-3 3M18 22l-3 3"/></svg>',
+    cool:'<svg viewBox="0 0 48 32"><path d="M24 3v26M13 9l22 14M35 9L13 23M24 3l-3 3M24 3l3 3M24 29l-3-3M24 29l3-3"/></svg>',
+    screen:'<svg viewBox="0 0 48 32"><rect x="13" y="4" width="22" height="16" rx="2"/><path d="M19 26h10M24 20v6"/></svg>',
+
     side:'<svg viewBox="0 0 48 32"><path d="M4 26h40"/><circle cx="11" cy="17" r="4"/><path d="M15 19c6 1 9-3 15-2 5 1 8 4 14 4"/><path d="M20 22c3 3 8 3 11 0"/></svg>',
     back:'<svg viewBox="0 0 48 32"><path d="M4 26h40"/><circle cx="10" cy="18" r="4"/><path d="M14 21h24l6-3"/></svg>',
     mix:'<svg viewBox="0 0 48 32"><path d="M14 9a12 12 0 0 1 20 0"/><path d="M34 4v5h-5"/><path d="M34 23a12 12 0 0 1-20 0"/><path d="M14 28v-5h5"/></svg>',
@@ -362,7 +366,16 @@ function setupScroll(){
           {v:"broad", t:"Broad", s:"Higher neck zone", ico:"broad"}]},
         { key:"feel", title:"Comfort preference", opts:[
           {v:"soft", t:"Soft", s:"Gentle, enveloping", ico:"soft"},
-          {v:"firm", t:"Firm", s:"Holds its shape", ico:"firm"}]}
+          {v:"firm", t:"Firm", s:"Holds its shape", ico:"firm"}]},
+        { key:"climate", title:"Climate & thermal feel", opts:[
+          {v:"warm", t:"Warm or humid", s:"Prioritize airflow", ico:"warm"},
+          {v:"cool", t:"Cool or dry", s:"Balanced airflow", ico:"cool"},
+          {v:"mild", t:"Mild / varies", s:"Adaptable comfort", ico:"mix"}]},
+        { key:"strain", title:"Daily neck strain & sleep sensitivity", opts:[
+          {v:"screen", t:"Desk & screens", s:"Cervical unloading", ico:"screen"},
+          {v:"light", t:"Light sleeper", s:"Softer head cradle", ico:"soft"},
+          {v:"heat", t:"Sleep warm", s:"Open-cell airflow", ico:"warm"},
+          {v:"steady", t:"Generally settled", s:"Balanced zones", ico:"avg"}]}
       ]
     },
     insole: {
@@ -380,7 +393,16 @@ function setupScroll(){
           {v:"arch", t:"Arch fatigue", s:"Arch support", ico:"archpain"},
           {v:"heel", t:"Heel impact", s:"Shock absorption", ico:"heelpain"},
           {v:"fore", t:"Forefoot pressure", s:"Decompression", ico:"forepain"},
-          {v:"all", t:"General comfort", s:"Balanced zones", ico:"allpain"}]}
+          {v:"all", t:"General comfort", s:"Balanced zones", ico:"allpain"}]},
+        { key:"climate", title:"Climate & thermal feel", opts:[
+          {v:"warm", t:"Warm or humid", s:"Prioritize ventilation", ico:"warm"},
+          {v:"cool", t:"Cool or dry", s:"Balanced ventilation", ico:"cool"},
+          {v:"mild", t:"Mild / varies", s:"Adaptable comfort", ico:"mix"}]},
+        { key:"quality", title:"Daily routine & sensitivity", opts:[
+          {v:"stand", t:"Long hours on feet", s:"Sustained cushioning", ico:"stand"},
+          {v:"heat", t:"Feet run warm", s:"Open lattice airflow", ico:"warm"},
+          {v:"sens", t:"Sensitive feet", s:"Softer surface feel", ico:"soft"},
+          {v:"steady", t:"Generally settled", s:"Balanced zones", ico:"neutral"}]}
       ]
     }
   };
@@ -388,6 +410,7 @@ function setupScroll(){
   let product = "pillow";
   const answers = { pillow:{}, insole:{} };
 
+  function total(){ return DATA[product].steps.length; }
   function chosen(){ const A = answers[product]; return DATA[product].steps.filter(s => A[s.key]).length; }
 
   function renderSteps(){
@@ -405,7 +428,7 @@ function setupScroll(){
       fs.classList.add("done");
       b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
       updateLive();
-      if (chosen() === 3) {
+      if (chosen() === total()) {
         revealBtn.classList.add("ready");
         if (window.innerWidth <= 900) setTimeout(() => document.getElementById("fbLive").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"}), 250);
       }
@@ -490,7 +513,7 @@ function setupScroll(){
 
   function updateLive(){
     const n = chosen();
-    countEl.textContent = n + " of 3 chosen";
+    countEl.textContent = n + " of " + total() + " chosen";
     dots.forEach((d, i) => d.classList.toggle("on", i < n));
     if (product === "pillow") {
       const p = pillowProfile(), A = answers.pillow;
@@ -509,11 +532,11 @@ function setupScroll(){
         '<div><dt>Heel zone</dt><dd>' + p.heel + '</dd></div>' +
         '<div><dt>Forefoot zone</dt><dd>' + p.fore + '</dd></div>';
     }
-    revealBtn.disabled = n < 3;
-    liveHint.textContent = n < 3 ? (n === 0 ? "Tap the cards — your profile updates instantly." : (3 - n) + " more tap" + (3 - n > 1 ? "s" : "") + " to unlock your Fit Blueprint.") : "Your profile is ready.";
-    if (n < 3) revealBtn.classList.remove("ready");
-    if (!resultEl.hidden && n === 3) renderResult(false);
-    if (n < 3 && !resultEl.hidden) { resultEl.hidden = true; }
+    revealBtn.disabled = n < total();
+    liveHint.textContent = n < total() ? (n === 0 ? "Tap the cards — your profile updates instantly." : (total() - n) + " more tap" + (total() - n > 1 ? "s" : "") + " to unlock your Fit Blueprint.") : "Your profile is ready.";
+    if (n < total()) revealBtn.classList.remove("ready");
+    if (!resultEl.hidden && n === total()) renderResult(false);
+    if (n < total() && !resultEl.hidden) { resultEl.hidden = true; }
   }
 
   function specRows(rows){ return '<dl class="bp-specs">' + rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join("") + '</dl>'; }
@@ -531,7 +554,7 @@ function setupScroll(){
         '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
         '<div class="bp-grid"><div class="bp-visual">' + pillowDiagram() + '</div><div class="bp-detail">' +
         zoneBars([["Neck zone", p.feel === "Firm" ? "Firm support" : "Supportive", neckStiff], ["Head cradle", p.feel === "Soft" ? "Soft cradle" : "Balanced cradle", headSoft], ["Airflow", "Open lattice", 80]]) +
-        specRows([["Contour mode", p.mode + " profile · high &amp; low zones"], ["Firmness", p.feel + " (Soft / Firm options)"], ["Size", "600 × 400 × 150 mm"], ["Weight", "2.2 kg"], ["Care", "Cover zips off · lattice rinses clean"], ["Included", "Matching pillowcase"]]) +
+        specRows([["Contour mode", p.mode + " profile · high &amp; low zones"], ["Firmness", p.feel + " (Soft / Firm options)"], ["Size", "600 × 400 × 150 mm"], ["Weight", "2.2 kg"], ["Climate & thermal feel", {warm:"Warm or humid · prioritize open-cell airflow", cool:"Cool or dry · balanced airflow", mild:"Mild / varies · adaptable comfort"}[A.climate] || "—"], ["Daily strain & sensitivity", {screen:"Desk & screens · targeted cervical unloading", light:"Light sleeper · softer head cradle", heat:"Sleeps warm · open-cell airflow", steady:"Generally settled · balanced zones"}[A.strain] || "—"], ["Care", "Cover zips off · lattice rinses clean"], ["Included", "Matching pillowcase"]]) +
         '</div></div>';
     } else {
       const p = insoleProfile();
@@ -541,7 +564,7 @@ function setupScroll(){
         '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
         '<div class="bp-grid"><div class="bp-visual bp-visual-insole">' + insoleDiagram() + '</div><div class="bp-detail">' +
         zoneBars([["Arch", p.arch.replace(" support",""), A.arch === "low" ? 90 : A.arch === "high" ? 70 : 76], ["Heel", p.heel, A.activity === "sport" ? 62 : 50], ["Forefoot", p.fore, A.focus === "fore" ? 30 : 42]]) +
-        specRows([["Zoning", "Firm arch · cushioned heel · decompressed forefoot"], ["Structure", "Elastic open lattice · rebounds, resists collapse"], ["Material", "TPU soft rubber · hardness options"], ["Skin safety", "Irritation · sensitization · cytotoxicity tested"], ["Fit", "Custom-designed to your 3D plantar scan"], ["Size &amp; weight", "Made to your foot scan"]]) +
+        specRows([["Zoning", "Firm arch · cushioned heel · decompressed forefoot"], ["Structure", "Elastic open lattice · rebounds, resists collapse"], ["Material", "TPU soft rubber · hardness options"], ["Skin safety", "Irritation · sensitization · cytotoxicity tested"], ["Fit", "Custom-designed to your 3D plantar scan"], ["Climate & thermal feel", {warm:"Warm or humid · prioritize open-lattice ventilation", cool:"Cool or dry · balanced ventilation", mild:"Mild / varies · adaptable comfort"}[answers.insole.climate] || "—"], ["Daily routine & sensitivity", {stand:"Long hours on feet · sustained cushioning", heat:"Feet run warm · open lattice airflow", sens:"Sensitive feet · softer surface feel", steady:"Generally settled · balanced zones"}[answers.insole.quality] || "—"], ["Size &amp; weight", "Made to your foot scan"]]) +
         '</div></div>';
     }
     html += '<div class="bp-convert">' +
@@ -600,7 +623,7 @@ function setupScroll(){
     });
   }
 
-  revealBtn.addEventListener("click", () => { if (chosen() === 3) renderResult(true); });
+  revealBtn.addEventListener("click", () => { if (chosen() === total()) renderResult(true); });
 
   function setProduct(p, scroll){
     if (!DATA[p]) return;
@@ -834,6 +857,7 @@ function setupScroll(){
 /* ---------- IQCradle Expanded Ecosystem, IQ Lab, Filters & Clinical Motion ---------- */
 (function(){
   const grid = document.getElementById("iqLattice");
+  const macro = document.getElementById("latticeMacro");
   const desc = document.getElementById("iqLabDesc");
   const metA = document.getElementById("iqMetA");
   const metB = document.getElementById("iqMetB");
@@ -907,13 +931,42 @@ function setupScroll(){
         el.style.borderRadius = br;
       });
     }
-    applyMode("sleep");
+  }
+  {
+    const m0 = modes;
+    function applyText(key) {
+      const m = modes[key] || modes.sleep;
+      if (desc) desc.textContent = m.desc;
+      if (metA) metA.textContent = m.a;
+      if (metB) metB.textContent = m.b;
+      if (metC) metC.textContent = m.c;
+      if (labA) labA.textContent = m.la;
+      if (labB) labB.textContent = m.lb;
+      if (labC) labC.textContent = m.lc;
+    }
+    applyText("sleep");
     document.querySelectorAll(".iq-mode").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".iq-mode").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
         btn.classList.add("active");
         btn.setAttribute("aria-selected", "true");
-        applyMode(btn.dataset.mode);
+        applyText(btn.dataset.mode);
+      });
+    });
+  }
+
+  if (macro) {
+    const labels = {
+      sleep: ["Head cradle · soft relief", "Cervical bolster · firm support"],
+      arch: ["Forefoot · flexible relief", "Medial arch · firm support"],
+      seat: ["Tailbone channel · soft relief", "Sit-bone rings · firm support"]
+    };
+    const ls = macro.querySelector(".lm-l-soft"), lf = macro.querySelector(".lm-l-firm");
+    document.querySelectorAll(".iq-mode").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.mode;
+        macro.dataset.mode = k;
+        if (labels[k]) { ls.textContent = labels[k][0]; lf.textContent = labels[k][1]; }
       });
     });
   }
@@ -1119,4 +1172,96 @@ function setupScroll(){
     b.addEventListener("focus", () => set(b.dataset.hub));
   });
   set("sg");
+})();
+
+/* ---------- Specs matrix tabs ---------- */
+(function(){
+  const tabs = [...document.querySelectorAll(".spec-tab")];
+  const panels = [...document.querySelectorAll(".spec-panel")];
+  if (!tabs.length) return;
+  function show(key){
+    tabs.forEach(t => { const on = t.dataset.spec === key; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+    panels.forEach(p => { const on = p.dataset.specPanel === key; p.classList.toggle("active", on); p.hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t.dataset.spec));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); show(n.dataset.spec);
+    });
+  });
+})();
+
+/* ---------- White paper executive summaries ---------- */
+(function(){
+  const dlg = document.getElementById("wpDialog");
+  if (!dlg) return;
+  const fine = '<p class="wpd-fine">Preview edition · IQCradle Research · Singapore. “Zenodo DOI Ready” means this summary is prepared for open-access deposit; no DOI has been assigned yet. Content summarizes engineering documented in IQCradle product literature and is not clinical evidence.</p>';
+  const WP = {
+    wp01: {
+      meta: "WP-01 · Cervical Sleep Architecture",
+      title: "Zoned-Lattice Biomechanics & Micro-Climate Airflow in 3D-Printed Ergonomic Pillows",
+      html: `
+        <section><h4>Abstract</h4><p>The IQCradle Cervical Lattice Pillow combines a softer head-cradle zone with a raised, higher-density cervical zone. Both are printed as one continuous open-cell lattice, so the pillow follows the curve of the neck for side and back sleepers while air moves through the structure.</p></section>
+        <section><h4>Biomechanical methodology</h4><ul><li>Head, neck and shoulder geometry is captured by optical 3D scanning or guided ergonomic measurement.</li><li>Parametric design translates that geometry into contour heights and zone-specific lattice density.</li><li>The lattice is produced by additive manufacturing, then covered, with the profile stored for refinement.</li></ul></section>
+        <section><h4>Key parameters</h4><dl>
+          <div><dt>Dimensions</dt><dd>600 × 400 × 150 mm (L × W × H)</dd></div>
+          <div><dt>Weight</dt><dd>2.2 kg</dd></div>
+          <div><dt>Firmness</dt><dd>Soft / Firm</dd></div>
+          <div><dt>Zones</dt><dd>Soft head cradle · firm cervical bolster · breathable open lattice</dd></div>
+          <div><dt>Care</dt><dd>Cover zips off; lattice core rinses under running water</dd></div>
+          <div><dt>Durability</dt><dd>Long-term compression &amp; rebound tested</dd></div>
+        </dl></section>
+        <section><h4>Key findings</h4><ul><li>A raised neck zone and a softer head cradle follow cervical curvature.</li><li>Thousands of open cells keep micro-climate airflow moving, so heat doesn’t get trapped.</li><li>One continuous structure with zero glue seams.</li></ul></section>` + fine
+    },
+    wp02: {
+      meta: "WP-02 · Plantar & Gait Engineering",
+      title: "3D Foot Contouring and Multi-Density Lattice Modulation for Custom Orthotic Insoles",
+      html: `
+        <section><h4>Abstract</h4><p>Custom 3D insoles use the wearer’s 3D plantar contour to set the exact height and position of the arch. Distinct lattice densities across the forefoot, arch and heel balance flex, structural support and cushioning.</p></section>
+        <section><h4>Biomechanical methodology</h4><ul><li>Foot data capture and 3D plantar scanning.</li><li>Plantar pressure distribution guides where the lattice flexes and where it holds.</li><li>Custom design, 3D printing in TPU soft rubber, post-processing and finishing.</li></ul></section>
+        <section><h4>Key parameters</h4><dl>
+          <div><dt>Sizing</dt><dd>Custom, to the individual foot scan</dd></div>
+          <div><dt>Forefoot</dt><dd>Decompression &amp; rebound</dd></div>
+          <div><dt>Arch</dt><dd>Structural support</dd></div>
+          <div><dt>Heel</dt><dd>Shock absorption</dd></div>
+          <div><dt>Material</dt><dd>TPU soft rubber, multiple hardness grades</dd></div>
+          <div><dt>Skin-safety tests</dt><dd>Skin irritation · skin sensitization · cytotoxicity</dd></div>
+          <div><dt>Durability</dt><dd>Flex fatigue test: no cracking</dd></div>
+        </dl></section>
+        <section><h4>Key findings</h4><ul><li>Arch support where it matters, heel cushioning where impact lands.</li><li>Open lattice cells ventilate and wick sweat.</li><li>Elastic lattice rebounds and resists flattening.</li></ul></section>` + fine
+    },
+    wp03: {
+      meta: "WP-03 · Clinical Additive Orthotics",
+      title: "Digital Torso Scanning, Biocompatible Elastomers, and Traceable Custom Spinal & Fixation Bracing",
+      html: `
+        <section><h4>Abstract</h4><p>Custom spinal bracing starts from the torso’s 3D contour, with every support zone defined point by point. The orthotic shell is modeled to the individual torso with dedicated ventilation ports and strap mounting positions, and is fine-tuned for fit during clinical try-on.</p></section>
+        <section><h4>Biomechanical methodology</h4><ul><li>3D optical scanning with 0.5 mm scan precision.</li><li>Parametric 3D reconstruction and zone-specific support definition.</li><li>Industrial additive manufacturing and post-processing.</li><li>Evaluation by orthotic professionals for support requirements and fit.</li></ul></section>
+        <section><h4>Key parameters</h4><dl>
+          <div><dt>Spinal braces</dt><dd>Patient-specific torso contour · ventilation ports · strap mounts</dd></div>
+          <div><dt>External fixation</dt><dd>Rapid 3D scan · lightweight open-lattice shell · wrist, elbow, lower limb</dd></div>
+          <div><dt>Traceability</dt><dd>Stored client profiles for refinement and reorders</dd></div>
+          <div><dt>Clinical heritage</dt><dd>Surgical guides · 1:1 anatomical models · prosthetic sockets</dd></div>
+        </dl></section>
+        <section><h4>Key findings</h4><ul><li>A lighter, more breathable brace than bulky standard braces.</li><li>Open-lattice fixation shells allow airflow and straightforward cleaning.</li></ul></section>
+        <section><h4>Clinical note</h4><p>Appearance concepts for custom-fit bracing; they do not represent clinical results. Professional clinical assessment and fitting required.</p></section>` + fine
+    }
+  };
+  let last = null;
+  function open(id, btn){
+    const w = WP[id]; if (!w) return;
+    document.getElementById("wpdMeta").textContent = w.meta;
+    document.getElementById("wpdTitle").textContent = w.title;
+    document.getElementById("wpdContent").innerHTML = w.html;
+    last = btn;
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    document.documentElement.classList.add("dlg-open");
+  }
+  function close(){ if (dlg.open) dlg.close(); document.documentElement.classList.remove("dlg-open"); if (last) last.focus(); }
+  document.querySelectorAll(".wp-open").forEach(b => b.addEventListener("click", () => open(b.dataset.wp, b)));
+  document.getElementById("wpdClose").addEventListener("click", close);
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => document.documentElement.classList.remove("dlg-open"));
 })();
