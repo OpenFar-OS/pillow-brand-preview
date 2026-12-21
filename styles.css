@@ -1853,3 +1853,91 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .pmark-mo-press{left:17%;top:66%;width:9%;transform:rotate(-16deg);opacity:.62}
 /* Req 32: restrained standardized mark on white-paper covers */
 .pmark-wp{left:5%;bottom:7%;width:11%;opacity:.78;mix-blend-mode:normal;filter:drop-shadow(0 1px 2px rgba(16,43,67,.45));z-index:2}
+
+/* ===== MULTI-PAGE ARCHITECTURE (requirement 34) ===== */
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{transform:scaleX(1)}
+.menu nav a.active{color:#107FA6}
+.nav-fit.active{box-shadow:0 0 0 2px rgba(16,127,166,.35)}
+
+/* subpage opener */
+.subhero{padding:clamp(128px,13vw,190px) clamp(20px,5vw,72px) clamp(36px,5vw,64px);background:linear-gradient(160deg,#f8f4ec 0%,#f5f1e9 55%,#e6eff6 100%)}
+.subhero-inner{max-width:1296px;margin:0 auto}
+.subhero h1{margin:14px 0 18px;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:650;color:#102B43}
+.subhero .lead{max-width:640px;font-size:clamp(16px,1.3vw,19px);color:var(--ink-2)}
+.subpage main>section:first-child:not(.subhero){padding-top:clamp(120px,12vw,180px)}
+.page-contact .contact-sec{padding-top:clamp(24px,3vw,48px)}
+
+/* homepage editorial gateway */
+.gateway{padding:clamp(80px,9vw,140px) clamp(20px,5vw,72px);background:linear-gradient(180deg,#f6f3ed,#eef3f7)}
+.gateway-inner{max-width:1296px;margin:0 auto}
+.gateway-head{margin-bottom:clamp(32px,4vw,56px)}
+.gateway-head h2{margin-top:12px;font-size:clamp(36px,4.6vw,64px);line-height:1.04;letter-spacing:-.03em;color:#102B43}
+.gateway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px)}
+.gw-card{position:relative;display:flex;flex-direction:column;padding:14px 14px 22px;border-radius:26px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 30px 60px -44px rgba(16,43,67,.45);color:#102B43;text-decoration:none;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.gw-card:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px rgba(16,43,67,.55)}
+.gw-card figure{margin:0 0 18px;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#eef3f7}
+.gw-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.gw-card:hover img{transform:scale(1.04)}
+.gw-n{margin:0 10px;font-size:12px;letter-spacing:.18em;color:#107FA6;font-weight:650}
+.gw-card strong{margin:6px 10px 4px;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.02em;font-weight:650}
+.gw-card em{margin:0 10px;font-style:normal;color:var(--ink-2);font-size:15px}
+.gw-card i{position:absolute;right:24px;bottom:22px;font-style:normal;color:#107FA6;transition:transform .4s var(--ease)}
+.gw-card:hover i{transform:translateX(4px)}
+@media (max-width:980px){.gateway-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.gateway-grid{grid-template-columns:1fr}.gw-card em{padding-right:28px}}
+
+/* next-step links on subpages */
+.nextsteps{padding:clamp(40px,5vw,80px) clamp(20px,5vw,72px) clamp(70px,8vw,120px);background:#f6f3ed}
+.nextsteps-inner{max-width:1296px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,1.6vw,24px)}
+.next-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:clamp(22px,2.6vw,36px);border-radius:24px;background:#fff;border:1px solid rgba(16,43,67,.08);color:#102B43;text-decoration:none;transition:transform .4s var(--ease),border-color .4s}
+.next-card:hover{transform:translateY(-4px);border-color:#107FA6}
+.next-card span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#107FA6;font-weight:650}
+.next-card strong{font-size:clamp(22px,2vw,30px);letter-spacing:-.02em}
+.next-card em{font-style:normal;color:var(--ink-2)}
+.next-card i{position:absolute;right:26px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;color:#107FA6}
+@media (max-width:700px){.nextsteps-inner{grid-template-columns:1fr}}
+
+/* relocated blocks keep their original section styling */
+.iq-lab-sec{padding:clamp(60px,7vw,110px) clamp(20px,5vw,72px)}
+.maker-sec .maker{margin-top:0}
+.horizon-sec{padding-top:0}
+
+/* contact inquiry form */
+.contact{align-items:start}
+.contact-form-wrap{grid-column:1/-1;margin-top:clamp(8px,1.5vw,18px);padding-top:clamp(20px,2.5vw,32px);border-top:1px solid rgba(16,43,67,.08)}
+.contact-form h3{margin:8px 0 18px;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;color:#102B43}
+.cf-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px}
+.cf-fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#102B43}
+.cf-fields label small{font-weight:400;color:var(--ink-2)}
+.cf-fields input,.cf-fields select,.cf-fields textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(16,43,67,.16);background:#F6F3ED;font:inherit;font-size:15px;color:#102B43}
+.cf-fields textarea{resize:vertical}
+.cf-fields .cf-wide{grid-column:1/-1}
+.contact-form .btn{margin-top:18px}
+.cf-err{margin:12px 0 0;color:#b3261e;font-size:14px}
+.cf-err:empty{display:none}
+.cf-fine{margin:12px 0 0;font-size:13px;color:var(--ink-2)}
+.cf-ok{margin:12px 0 0;color:#107FA6;font-weight:600}
+@media (max-width:700px){.cf-fields{grid-template-columns:1fr}}
+
+/* shared dark footer with reverse-white logo */
+.footer-dark{background:#102B43;border-top:0;color:rgba(246,243,237,.82)}
+.footer-dark .footer-sig,.footer-dark .footer-note{color:rgba(246,243,237,.7)}
+.footer-dark .footer nav{color:rgba(246,243,237,.86)}
+.footer-dark .footer-contact a{color:#F6F3ED}
+.footer-dark .footer-contact a span{color:rgba(246,243,237,.62)}
+.footer-dark .footer-base{border-top-color:rgba(246,243,237,.14)}
+.footer-dark a:hover{color:#fff}
+.footer-dark .footer-contact{border-top-color:rgba(246,243,237,.14)}
+
+/* requirement 37: contact strip uses the official v1.1 vector wordmark */
+.contact-head .contact-eyebrow span{margin:0 .35em;color:#107FA6}
+.contact-logo{display:block;width:clamp(170px,17vw,240px);height:auto;margin:clamp(14px,1.4vw,20px) 0 0}
+.who-brand-logo{display:block;width:132px;height:auto;margin:0 0 8px}
+
+/* requirement 36: fine rain replaces streams; tone down the old large CSS droplets */
+.fv-wash .thru,.fv-wash .splash,.fv-wash .mist{display:none}
+.fv-wash .wdrop{transform:scale(.55)}
+.fv-wash .q1,.fv-wash .q2,.fv-wash .q3{width:9px;height:12px}
+.fv-wash .q4,.fv-wash .q5,.fv-wash .q6{width:7px;height:10px}
+.fv-wash .b1,.fv-wash .b2,.fv-wash .b3,.fv-wash .b4,.fv-wash .b5{width:5px;height:5px}

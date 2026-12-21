@@ -6,26 +6,27 @@ if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- loader ---------- */
 const loader = document.getElementById("loader");
-function hideLoader(){ loader.classList.add("done"); }
+function hideLoader(){ if (loader) loader.classList.add("done"); }
 const imgsReady = Promise.all([...document.querySelectorAll(".p-img")].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
 Promise.race([imgsReady, new Promise(r => setTimeout(r, 2500))]).then(() => { hideLoader(); intro(); });
 
 /* ---------- nav ---------- */
 const nav = document.getElementById("nav");
-const onScrollNav = () => nav.classList.toggle("scrolled", window.scrollY > 24);
+const onScrollNav = () => { if (nav) nav.classList.toggle("scrolled", window.scrollY > 24); };
 window.addEventListener("scroll", onScrollNav, { passive: true }); onScrollNav();
 
 const burger = document.getElementById("burger");
 const menu = document.getElementById("menu");
 function setMenu(open){
+  if (!menu || !burger) return;
   menu.classList.toggle("open", open);
   menu.setAttribute("aria-hidden", String(!open));
   burger.setAttribute("aria-expanded", String(open));
   burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   document.body.style.overflow = open ? "hidden" : "";
 }
-burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-menu.querySelectorAll("a,button").forEach(el => el.addEventListener("click", () => setMenu(false)));
+if (burger && menu) burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+(menu ? menu.querySelectorAll("a,button") : []).forEach(el => el.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 /* smooth anchor scrolling that accounts for pinned sections */
@@ -60,6 +61,7 @@ function highlightCat(n){
 const toast = document.getElementById("toast");
 let toastT;
 function showToast(msg){
+  if (!toast) return;
   toast.textContent = msg; toast.classList.add("show");
   clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 3200);
 }
@@ -75,9 +77,14 @@ const cards = gsap.utils ? gsap.utils.toArray("[data-card]") : [...document.quer
 let introDone = false;
 function intro(){
   if (introDone) return; introDone = true;
+  if (!document.querySelector(".hero")) {
+    if (hasGsap && !reduce) gsap.from(".nav", { y: -30, opacity: 0, duration: .8, clearProps: "all" });
+    setupScroll();
+    return;
+  }
   if (!hasGsap || reduce) {
     document.querySelectorAll(".reveal").forEach(r => { r.style.opacity = 1; r.style.transform = "none"; });
-    if (reduce) { document.querySelector(".p-closed").style.opacity = 0; document.querySelector(".p-open").style.opacity = 1; }
+    if (reduce) { const pc = document.querySelector(".p-closed"), po = document.querySelector(".p-open"); if (pc) pc.style.opacity = 0; if (po) po.style.opacity = 1; }
     setupScroll();
     return;
   }
@@ -114,12 +121,14 @@ function intro(){
 if (!reduce && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
   const stage = document.getElementById("stage");
   const tilt = document.getElementById("pillowTilt");
+  if (stage && tilt) {
   stage.addEventListener("pointermove", e => {
     const r = stage.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     gsap.to(tilt, { rotationY: "+=" + 0, x: x * 18, rotateX: -y * 8, duration: .8, ease: "power2.out", overwrite: "auto" });
   });
   stage.addEventListener("pointerleave", () => gsap.to(tilt, { x: 0, rotateX: 0, duration: 1, ease: "power2.out" }));
+  }
 }
 
 
@@ -127,6 +136,7 @@ if (!reduce && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
 const ROT = { auto: null, drag: 0, dragging: false, idle: null };
 function startHeroRotation(){
   if (!hasGsap || reduce) return;
+  if (!document.getElementById("stage") || !document.getElementById("pillowSpin")) return;
   const stage = document.getElementById("stage");
   const spin = document.getElementById("pillowSpin");
   const shadow = document.querySelector(".stage-shadow");
@@ -197,7 +207,7 @@ function setupScroll(){
     document.querySelectorAll(".feat").forEach(f => f.classList.add("active"));
     document.body.classList.add("reduced");
     // static view: keep the airflow lines, hide the shower and the sleeper overlays
-    const air = document.querySelector(".fv-air"); air.style.opacity = 1; air.classList.add("on");
+    const air = document.querySelector(".fv-air"); if (air) { air.style.opacity = 1; air.classList.add("on"); }
     return;
   }
   const mm = gsap.matchMedia();
@@ -217,6 +227,7 @@ function setupScroll(){
   });
 
   // features: pinned, three states driven by scroll
+  if (document.querySelector(".features")) {
   const feats = [...document.querySelectorAll(".feat")];
   const bars = [...document.querySelectorAll(".feat-progress span")];
   const panels = { wash: document.querySelector(".fv-wash"), air: document.querySelector(".fv-air"), neck: document.querySelector(".fv-neck") };
@@ -274,6 +285,7 @@ function setupScroll(){
   });
   gsap.from(".features-head", { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".features", start: "top 70%" } });
   gsap.from(".features-visual", { y: 60, opacity: 0, scale: .94, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: ".features", start: "top 70%" } });
+  }
 
   // generic reveals via IntersectionObserver (100% immune to pinned-section scroll offset shifts)
   const revealEls = [...document.querySelectorAll(".reveal")];
@@ -637,16 +649,18 @@ function setupScroll(){
   tabs.forEach(t => t.addEventListener("click", () => setProduct(t.dataset.fbProduct, false)));
 
   document.querySelectorAll("[data-fit]").forEach(el => el.addEventListener("click", e => {
+    if (!document.getElementById("fitBuilder")) return; // other pages follow the link to fit.html
     e.preventDefault();
     const menu = document.getElementById("menu");
     setProduct(el.dataset.fit, true);
   }));
 
-  setProduct("pillow", false);
+  const fitParam = new URLSearchParams(location.search).get("fit");
+  setProduct(fitParam && DATA[fitParam] ? fitParam : "pillow", false);
   window.__iqFit = { setProduct, answers, renderResult };
 })();
 
-/* ---------- wash: flowing water drawn on canvas ---------- */
+/* ---------- wash: fine rain, wet sheen and micro-droplets drawn on canvas (req 36) ---------- */
 (function(){
   const cv = document.getElementById("waterCanvas");
   if (!cv) return;
@@ -658,92 +672,70 @@ function setupScroll(){
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // upper surface of the pillow, in fractions of the visual box (x, y)
+  const SURF = [[.00,.50],[.08,.44],[.16,.34],[.26,.235],[.36,.175],[.46,.15],[.56,.155],[.66,.19],[.76,.25],[.86,.36],[.93,.46],[1,.56]];
+  function surfY(x){
+    const f = x / W;
+    for (let i = 1; i < SURF.length; i++) {
+      if (f <= SURF[i][0]) { const a = SURF[i-1], b = SURF[i]; const u = (f - a[0]) / (b[0] - a[0]); const s = u*u*(3-2*u); return (a[1] + (b[1]-a[1]) * s) * H; }
+    }
+    return SURF[SURF.length-1][1] * H;
+  }
+  // lower front rim where water beads and drips off
+  const RIM = [[.08,.80],[.18,.86],[.30,.885],[.42,.885],[.54,.86],[.64,.82],[.74,.76],[.84,.68],[.92,.60]];
+  function rimPt(u){
+    const f = RIM[0][0] + (RIM[RIM.length-1][0]-RIM[0][0]) * u;
+    for (let i = 1; i < RIM.length; i++) if (f <= RIM[i][0]) { const a = RIM[i-1], b = RIM[i]; const k = (f-a[0])/(b[0]-a[0]); return [f*W, (a[1]+(b[1]-a[1])*k)*H]; }
+    return [RIM[RIM.length-1][0]*W, RIM[RIM.length-1][1]*H];
+  }
+
+  const TILT = 0.16; // rain falls slightly angled, like real rain in a light breeze
+  let rain = [], beads = [], rimBeads = [], drips = [], splashes = [], ripples = [];
+  function mkRain(initial){
+    const depth = Math.random();
+    const len = rnd(12, 32) * (0.7 + depth * 0.6) * Math.max(.7, W / 640);
+    return { x: rnd(-.05, 1.0) * W, y: initial ? rnd(-.05, .6) * H : rnd(-.12, -.02) * H,
+      v: rnd(420, 720) * (0.75 + depth * 0.45) * Math.max(.7, H / 520), len,
+      a: (0.42 + depth * 0.5), w: (0.8 + depth * 0.9) * Math.max(.8, W / 640) };
+  }
+  function seed(){
+    rain = []; const n = Math.round(Math.max(110, Math.min(230, W / 3.2)));
+    for (let i = 0; i < n; i++) rain.push(mkRain(true));
+    beads = [];
+    // micro-droplet clusters beading on the upper surface and along the contours
+    for (let i = 0; i < 230; i++) {
+      const x = rnd(.12, .86) * W;
+      const top = surfY(x);
+      const y = top + rnd(2, 1) * Math.pow(Math.random(), 1.6) * .30 * H;
+      if (y > .80 * H) continue;
+      beads.push({ x, y, r: rnd(1.2, 3.8) * Math.max(.75, W / 640), tw: rnd(0, 6.28) });
+    }
+    rimBeads = [];
+    for (let i = 0; i < 26; i++) { const [x, y] = rimPt(Math.random()); rimBeads.push({ x: x + rnd(-3, 3), y: y + rnd(-5, 2), r: rnd(1.0, 2.8) * Math.max(.75, W / 640), tw: rnd(0, 6.28) }); }
   }
   resize();
   window.addEventListener("resize", resize);
 
-  // geometry in fractions of the visual box; the shower head sits above
-  const streams = [
-    { x: .30, w: .022, ph: 0.0, sp: 1.00, end: .40 },
-    { x: .365, w: .030, ph: 1.7, sp: 1.15, end: .36 },
-    { x: .435, w: .026, ph: 3.1, sp: 0.95, end: .42 },
-    { x: .50, w: .034, ph: 0.9, sp: 1.10, end: .35 },
-    { x: .565, w: .025, ph: 2.4, sp: 1.05, end: .40 },
-    { x: .625, w: .030, ph: 4.0, sp: 0.90, end: .37 },
-    { x: .685, w: .020, ph: 5.2, sp: 1.20, end: .42 }
-  ];
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const drops = [];     // splashes and falling droplets
-  const through = [];   // water running down through the lattice
-  let last = performance.now(), t = 0, spawn = 0, spawnT = 0;
-
-  function drop(x, y, vx, vy, r, life, kind){ drops.push({ x, y, vx, vy, r, life, age: 0, kind }); }
-
-  function drawStream(s, time){
-    const x0 = s.x * W;
-    const y0 = -0.005 * H;
-    const y1 = s.end * H;
-    const w = Math.max(3.6, s.w * W * 0.5);
-    const steps = 48;
-    const L = [], R = [], C = [];
-    for (let i = 0; i <= steps; i++) {
-      const u = i / steps;
-      const y = y0 + (y1 - y0) * u;
-      const sway = Math.sin(u * 5 - time * 3.2 * s.sp + s.ph) * w * 0.55 * u;
-      // gentle breathing width so the column reads as flowing liquid, not a rod
-      const ww = w * (0.92 + 0.16 * Math.sin(u * 9 - time * 6 * s.sp + s.ph));
-      const cx = x0 + sway;
-      L.push([cx - ww / 2, y]); R.push([cx + ww / 2, y]); C.push([cx, y, ww]);
-    }
-    const body = () => { ctx.beginPath(); L.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); for (let i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]); ctx.closePath(); };
-    // soft halo
-    ctx.save(); ctx.shadowColor = 'rgba(90,160,215,.35)'; ctx.shadowBlur = w * 1.4;
-    const halo = ctx.createLinearGradient(0, y0, 0, y1);
-    halo.addColorStop(0, 'rgba(120,180,228,.45)'); halo.addColorStop(1, 'rgba(90,160,215,.6)');
-    body(); ctx.fillStyle = halo; ctx.fill(); ctx.restore();
-    // crystalline translucent body, darker refractive edges
-    const g = ctx.createLinearGradient(x0 - w, 0, x0 + w, 0);
-    g.addColorStop(0, 'rgba(40,105,175,.88)');
-    g.addColorStop(.22, 'rgba(140,200,236,.8)');
-    g.addColorStop(.45, 'rgba(225,244,255,.85)');
-    g.addColorStop(.75, 'rgba(110,180,226,.82)');
-    g.addColorStop(1, 'rgba(30,90,160,.9)');
-    body(); ctx.fillStyle = g; ctx.fill();
-    // bright specular streak running down the stream
-    ctx.beginPath();
-    C.forEach((p, i) => { const x = p[0] - p[2] * 0.2; i ? ctx.lineTo(x, p[1]) : ctx.moveTo(x, p[1]); });
-    ctx.strokeStyle = 'rgba(255,255,255,.88)'; ctx.lineWidth = Math.max(1, w * 0.2); ctx.lineCap = 'round'; ctx.stroke();
-    // faint travelling shimmer bands
-    for (let k = 0; k < 4; k++) {
-      const u = ((time * 0.55 * s.sp + k / 4 + s.ph * 0.1) % 1);
-      const idx = Math.round(u * steps);
-      const p = C[idx];
-      const al = Math.min(1, u * 5) * 0.35;
-      const gg = ctx.createLinearGradient(0, p[1] - w * 1.6, 0, p[1] + w * 1.6);
-      gg.addColorStop(0, 'rgba(255,255,255,0)'); gg.addColorStop(.5, 'rgba(255,255,255,' + al + ')'); gg.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = gg; ctx.fillRect(p[0] - p[2] / 2, p[1] - w * 1.6, p[2], w * 3.2);
-    }
-    // rounded droplet tip at the impact end
-    const tip = C[steps];
-    ctx.fillStyle = 'rgba(150,205,238,.55)';
-    ctx.beginPath(); ctx.ellipse(tip[0], tip[1], tip[2] * .55, tip[2] * .8, 0, 0, Math.PI * 2); ctx.fill();
-    return [x0, y1];
-  }
-
-  function drawDrop(d){
-    const a = Math.max(0, 1 - d.age / d.life);
-    const r = d.r;
-    const g = ctx.createRadialGradient(d.x - r * .35, d.y - r * .4, r * .1, d.x, d.y, r * 1.25);
-    g.addColorStop(0, "rgba(255,255,255," + (0.95 * a) + ")");
-    g.addColorStop(.45, "rgba(165,210,240," + (0.8 * a) + ")");
-    g.addColorStop(1, "rgba(70,140,200," + (0.55 * a) + ")");
+  function droplet(x, y, r, alpha){
+    // glass-like bead: soft refraction body, darker lower rim, bright specular dot
+    const g = ctx.createRadialGradient(x - r*.3, y - r*.35, r*.05, x, y, r*1.1);
+    g.addColorStop(0, "rgba(255,255,255," + (.85*alpha) + ")");
+    g.addColorStop(.35, "rgba(214,236,250," + (.42*alpha) + ")");
+    g.addColorStop(.8, "rgba(96,156,210," + (.42*alpha) + ")");
+    g.addColorStop(1, "rgba(40,95,150," + (.55*alpha) + ")");
     ctx.fillStyle = g;
-    ctx.beginPath();
-    if (d.kind === "fall") { ctx.ellipse(d.x, d.y, r * .8, r * 1.25, 0, 0, Math.PI * 2); }
-    else ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, y, r, r*1.08, 0, 0, Math.PI*2); ctx.fill();
+    if (r > 1.3) {
+      ctx.fillStyle = "rgba(255,255,255," + (.95*alpha) + ")";
+      ctx.beginPath(); ctx.arc(x - r*.32, y - r*.36, Math.max(.45, r*.26), 0, Math.PI*2); ctx.fill();
+    }
   }
 
+  let last = performance.now(), t = 0, dripT = 0;
   function frame(now){
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -755,50 +747,86 @@ function setupScroll(){
     if (Math.abs(rr.width - W) > 1 || Math.abs(rr.height - H) > 1) resize();
     t += dt;
     ctx.clearRect(0, 0, W, H);
+    const sc = Math.max(.75, W / 640);
 
-    const impacts = streams.map(s => drawStream(s, t));
+    // wet sheen: glossy highlight following the curved upper contour
+    ctx.save();
+    ctx.beginPath();
+    SURF.forEach((p, i) => i ? ctx.lineTo(p[0]*W, p[1]*H + 2) : ctx.moveTo(p[0]*W, p[1]*H + 2));
+    for (let i = SURF.length - 1; i >= 0; i--) ctx.lineTo(SURF[i][0]*W, SURF[i][1]*H + .16*H);
+    ctx.closePath(); ctx.clip();
+    const sg = ctx.createLinearGradient(0, .14*H, 0, .36*H);
+    sg.addColorStop(0, "rgba(255,255,255,.34)"); sg.addColorStop(.45, "rgba(214,236,250,.16)"); sg.addColorStop(1, "rgba(190,224,245,0)");
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+    // narrow specular band hugging the top edge
+    ctx.beginPath();
+    SURF.forEach((p, i) => i ? ctx.lineTo(p[0]*W, p[1]*H + 3*sc) : ctx.moveTo(p[0]*W, p[1]*H + 3*sc));
+    ctx.strokeStyle = "rgba(255,255,255,.42)"; ctx.lineWidth = 2.2*sc; ctx.filter = "blur(" + (1.6*sc) + "px)"; ctx.stroke(); ctx.filter = "none";
+    ctx.restore();
 
-    // splashes where streams hit the pillow
-    spawn += dt;
-    if (spawn > 0.036) {
-      spawn -= 0.036;
-      const [x, y] = impacts[Math.floor(Math.random() * impacts.length)];
-      const dir = Math.random() < .5 ? -1 : 1;
-      drop(x + rnd(-4, 4), y, dir * rnd(24, 104), -rnd(46, 146), rnd(1.8, 4.0), rnd(.55, .9), "splash");
-    }
-    spawnT += dt;
-    if (spawnT > 0.22) {
-      spawnT = 0;
-      // water running through the lattice and dripping off the bottom
-      through.push({ x: rnd(.40, .62) * W, y: rnd(.46, .52) * H, v: rnd(70, 120), r: rnd(2.2, 3.6), age: 0 });
-      if (Math.random() < .7) drop(rnd(.30, .68) * W, .80 * H, rnd(-6, 6), rnd(20, 40), rnd(3, 5), 1.1, "fall");
-      // beads running down the cover on the left
-      if (Math.random() < .6) drop(rnd(.20, .32) * W, rnd(.48, .56) * H, rnd(-14, -4), rnd(30, 50), rnd(2.6, 4.2), 1.6, "bead");
+    // fine rain streaks, slightly angled and staggered
+    ctx.lineCap = "round";
+    for (let i = 0; i < rain.length; i++) {
+      const d = rain[i];
+      d.y += d.v * dt; d.x += d.v * TILT * dt;
+      const hit = surfY(d.x);
+      if (d.y >= hit || d.y - d.len > H) {
+        if (d.y >= hit && d.x > .08*W && d.x < .92*W) {
+          if (splashes.length < 40) splashes.push({ x: d.x, y: hit, age: 0, life: rnd(.25, .45), r: rnd(1.2, 2.6)*sc });
+          if (Math.random() < .35 && ripples.length < 24) ripples.push({ x: d.x, y: hit + 1, age: 0, life: rnd(.5, .8) });
+        }
+        rain[i] = mkRain(false);
+        continue;
+      }
+      const dx = d.len * TILT;
+      const g = ctx.createLinearGradient(d.x - dx, d.y - d.len, d.x, d.y);
+      g.addColorStop(0, "rgba(150,200,236,0)");
+      g.addColorStop(.6, "rgba(70,145,205," + (d.a*.85) + ")");
+      g.addColorStop(1, "rgba(40,110,175," + Math.min(1, d.a*1.6) + ")");
+      ctx.strokeStyle = g; ctx.lineWidth = d.w;
+      ctx.beginPath(); ctx.moveTo(d.x - dx, d.y - d.len); ctx.lineTo(d.x, d.y); ctx.stroke();
     }
 
-    for (let i = drops.length - 1; i >= 0; i--) {
-      const d = drops[i];
-      d.age += dt;
-      if (d.age > d.life) { drops.splice(i, 1); continue; }
-      d.vy += (d.kind === "splash" ? 380 : 160) * dt;
-      d.x += d.vx * dt; d.y += d.vy * dt;
-      drawDrop(d);
+    // tiny impact sparkles and ripples on the wet surface
+    for (let i = splashes.length - 1; i >= 0; i--) {
+      const s = splashes[i]; s.age += dt; if (s.age > s.life) { splashes.splice(i, 1); continue; }
+      const u = s.age / s.life, a = 1 - u;
+      ctx.strokeStyle = "rgba(225,242,252," + (.7*a) + ")"; ctx.lineWidth = .7*sc;
+      for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + k*s.r*1.6*u*2, s.y - s.r*2.2*Math.sin(u*Math.PI)); ctx.stroke(); }
     }
-    for (let i = through.length - 1; i >= 0; i--) {
-      const d = through[i];
-      d.age += dt; d.y += d.v * dt; d.x += Math.sin(d.age * 6 + i) * 6 * dt;
-      if (d.y > .80 * H) { through.splice(i, 1); continue; }
-      const a = Math.min(1, d.age * 4) * Math.min(1, (.80 * H - d.y) / 30 + .2);
-      const g = ctx.createLinearGradient(0, d.y - 16, 0, d.y + 6);
-      g.addColorStop(0, "rgba(120,185,230,0)");
-      g.addColorStop(1, "rgba(80,155,215," + (0.85 * a) + ")");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.ellipse(d.x, d.y - 5, d.r * .7, 12, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(210,235,250," + (0.8 * a) + ")";
-      ctx.beginPath(); ctx.arc(d.x, d.y + 4, d.r, 0, Math.PI * 2); ctx.fill();
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const s = ripples[i]; s.age += dt; if (s.age > s.life) { ripples.splice(i, 1); continue; }
+      const u = s.age / s.life;
+      ctx.strokeStyle = "rgba(255,255,255," + (.5*(1-u)) + ")"; ctx.lineWidth = .7*sc;
+      ctx.beginPath(); ctx.ellipse(s.x, s.y, (2 + 7*u)*sc, (0.8 + 2.2*u)*sc, 0, 0, Math.PI*2); ctx.stroke();
     }
+
+    // micro-droplets resting on the surface
+    for (const b of beads) droplet(b.x, b.y, b.r, .78 + .18 * Math.sin(t*1.3 + b.tw));
+    for (const b of rimBeads) droplet(b.x, b.y, b.r, .85 + .12 * Math.sin(t*1.1 + b.tw));
+
+    // small droplets gently beading and dripping off the bottom rim
+    dripT += dt;
+    if (dripT > .55) {
+      dripT = 0;
+      const [x, y] = rimPt(rnd(.05, .7));
+      drips.push({ x, y, vy: rnd(4, 10), r: rnd(1.6, 2.8)*sc, age: 0, hold: rnd(.5, 1.1) });
+    }
+    for (let i = drips.length - 1; i >= 0; i--) {
+      const d = drips[i]; d.age += dt;
+      if (d.age < d.hold) { droplet(d.x, d.y + d.r*.6*Math.min(1, d.age/d.hold), d.r * (.7 + .3*d.age/d.hold), .9); continue; }
+      d.vy += 520 * dt; d.y += d.vy * dt;
+      if (d.y > .97*H) { drips.splice(i, 1); continue; }
+      const a = Math.max(0, 1 - (d.y - .86*H) / (.12*H));
+      ctx.fillStyle = "rgba(150,200,235," + (.55*a) + ")";
+      ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r*.75, d.r*1.25, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255," + (.8*a) + ")";
+      ctx.beginPath(); ctx.arc(d.x - d.r*.25, d.y - d.r*.3, d.r*.28, 0, Math.PI*2); ctx.fill();
+    }
+  }
+  if (reduce) {
+    // static frame for reduced motion
+    const draw = () => { cv.parentElement.classList.add("on"); requestAnimationFrame(() => {}); };
   }
   requestAnimationFrame(frame);
 })();
@@ -1274,4 +1302,25 @@ function setupScroll(){
   document.getElementById("wpdClose").addEventListener("click", close);
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
   dlg.addEventListener("close", () => document.documentElement.classList.remove("dlg-open"));
+})();
+
+/* ---------- contact inquiry preview form ---------- */
+(function(){
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+  const err = document.getElementById("cfErr");
+  const ok = document.getElementById("cfOk");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const msg = form.elements.message.value.trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) {
+      if (err) err.textContent = "Please add your name, a valid email and a short message.";
+      if (ok) ok.hidden = true;
+      return;
+    }
+    if (err) err.textContent = "";
+    if (ok) ok.hidden = false;
+  });
 })();
