@@ -1851,3 +1851,5 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .fv-wash .q1,.fv-wash .q2,.fv-wash .q3{width:16px;height:22px}
 .fv-wash .b1,.fv-wash .b4{width:13px;height:14px}
 .pmark-mo-press{left:17%;top:66%;width:9%;transform:rotate(-16deg);opacity:.62}
+/* Req 32: restrained standardized mark on white-paper covers */
+.pmark-wp{left:5%;bottom:7%;width:11%;opacity:.78;mix-blend-mode:normal;filter:drop-shadow(0 1px 2px rgba(16,43,67,.45));z-index:2}
