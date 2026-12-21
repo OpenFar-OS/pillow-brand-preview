@@ -677,7 +677,7 @@ function setupScroll(){
     resultEl.innerHTML = html;
     resultEl.hidden = false;
     bindResult();
-    if (window.IQCradleFitProfile) {
+    if (window.IQCradleFitProfile && typeof window.IQCradleFitProfile.saveLocalSummary === "function") {
       window.IQCradleFitProfile.saveLocalSummary(product, matchedSku);
     }
     if (scroll !== false) setTimeout(() => resultEl.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}), 60);
