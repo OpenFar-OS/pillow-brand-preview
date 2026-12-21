@@ -1957,3 +1957,28 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .subpage .specs-head h1,.subpage .wp-head h1,.subpage .who-head h1,.subpage .section-head h1{font-size:clamp(32px,4.2vw,60px)}
 .fit-head h1{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.035em;line-height:1.04;color:#102B43}
 .studio-head h1{font-size:clamp(34px,4.4vw,64px);letter-spacing:-.03em;color:#102B43;margin-top:10px;line-height:1.02}
+
+/* Req 40/41 */
+.cat-slogan{margin:6px 0 8px;font-size:clamp(17px,1.4vw,21px);font-weight:550;font-style:italic;letter-spacing:-.01em;color:#107FA6}
+.about-top{padding:clamp(108px,11vw,150px) clamp(20px,5vw,72px) clamp(18px,2.4vw,30px);background:#f6f3ed}
+.about-top-inner{max-width:1296px;margin:0 auto;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.about-top .eyebrow{margin:0}
+.about-top h1{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.035em;line-height:1.04;color:#102B43;font-weight:650;margin:0}
+.about-top + .who-visuals{padding-top:0}
+@media (max-width:640px){.about-top{padding-top:96px}}
+
+/* Req 43: two fit tiers */
+.fit-tiers{max-width:1100px;margin:0 auto clamp(32px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
+.fit-tier{padding:clamp(22px,2.6vw,34px);border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(16,43,67,.08);box-shadow:0 24px 50px -40px rgba(16,43,67,.45);display:flex;flex-direction:column;gap:10px;text-align:left}
+.fit-tier .tag{align-self:flex-start}
+.fit-tier h2{font-size:clamp(21px,1.9vw,27px);letter-spacing:-.02em;color:#102B43;margin:4px 0 0}
+.fit-tier p{margin:0;color:var(--ink-2);line-height:1.55;font-size:15.5px}
+.fit-tier-2{background:#102B43;border-color:#102B43}
+.fit-tier-2 h2{color:#fff}.fit-tier-2 p{color:rgba(246,243,237,.82)}
+.fit-tier-link{margin-top:auto;padding-top:8px;font-weight:600;color:#107FA6;text-decoration:none}
+.fit-tier-2 .fit-tier-link{color:#9fd3e6}
+.bp-tier2{margin:clamp(16px,2vw,24px) clamp(18px,2.6vw,36px) 0;padding:clamp(18px,2.2vw,26px);border-radius:20px;border:1px dashed rgba(16,127,166,.45);background:rgba(16,127,166,.05)}
+.bp-tier2 .bp-k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:650;color:#107FA6}
+.bp-tier2 h4{margin:6px 0 8px;font-size:clamp(18px,1.6vw,22px);color:#102B43}
+.bp-tier2 p{margin:0 0 14px;color:var(--ink-2);line-height:1.55;max-width:78ch}
+@media (max-width:760px){.fit-tiers{grid-template-columns:1fr}}

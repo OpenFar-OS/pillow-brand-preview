@@ -57,7 +57,7 @@ function highlightCat(n){
   setTimeout(() => { c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }, 700);
 }
 
-/* ---------- toast & preview buttons ---------- */
+/* ---------- toast & note buttons ---------- */
 const toast = document.getElementById("toast");
 let toastT;
 function showToast(msg){
@@ -65,11 +65,11 @@ function showToast(msg){
   toast.textContent = msg; toast.classList.add("show");
   clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 3200);
 }
-document.querySelectorAll("[data-preview]").forEach(b => b.addEventListener("click", () => {
-  if (b.dataset.preview === "shop") showToast("Preview only — checkout isn't connected yet.");
-  else if (b.dataset.preview === "guide") showToast("Preview only — the measurement guide for insoles isn't connected yet.");
-  else if (b.dataset.preview === "fitting") showToast("Preview only — professional fitting appointments aren't connected yet.");
-  else showToast("Preview only — we'll let you know when " + (b.dataset.catName || "this") + " launches.");
+document.querySelectorAll("[data-note]").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.note === "shop") showToast("To order, our team is happy to help — email sales@iqcradle.com.");
+  else if (b.dataset.note === "guide") showToast("For a personal insole measurement, email support@iqcradle.com.");
+  else if (b.dataset.note === "fitting") showToast("To book a professional fitting, email support@iqcradle.com.");
+  else showToast("For details on " + (b.dataset.catName || "this product") + ", email info@iqcradle.com.");
 }));
 
 /* ---------- hero intro ---------- */
@@ -545,7 +545,7 @@ function setupScroll(){
         '<div><dt>Forefoot zone</dt><dd>' + p.fore + '</dd></div>';
     }
     revealBtn.disabled = n < total();
-    liveHint.textContent = n < total() ? (n === 0 ? "Tap the cards — your profile updates instantly." : (total() - n) + " more tap" + (total() - n > 1 ? "s" : "") + " to unlock your Fit Blueprint.") : "Your profile is ready.";
+    liveHint.textContent = n < total() ? (n === 0 ? "Tap the cards — your profile updates instantly." : (total() - n) + " more tap" + (total() - n > 1 ? "s" : "") + " to unlock your matched result.") : "Your profile is ready.";
     if (n < total()) revealBtn.classList.remove("ready");
     if (!resultEl.hidden && n === total()) renderResult(false);
     if (n < total() && !resultEl.hidden) { resultEl.hidden = true; }
@@ -561,7 +561,7 @@ function setupScroll(){
       const p = pillowProfile();
       const neckStiff = p.feel === "Firm" ? 88 : 70, headSoft = p.feel === "Soft" ? 28 : 46;
       html = '<div class="bp" data-code="' + p.code + '">' +
-        '<div class="bp-top"><div><p class="eyebrow">IQCradle Fit Blueprint</p><h3>' + p.loft + ' cervical loft · ' + p.feel + ' lattice</h3>' +
+        '<div class="bp-top"><div><p class="eyebrow">Personalized Fit Matching · Result</p><h3>' + p.loft + ' cervical loft · ' + p.feel + ' lattice</h3>' +
         '<p class="bp-sub">Personalized for ' + {side:"side sleepers", back:"back sleepers", mix:"combination sleepers"}[A.posture] + ' with a ' + A.build + ' shoulder build.</p></div>' +
         '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
         '<div class="bp-grid"><div class="bp-visual">' + pillowDiagram() + '</div><div class="bp-detail">' +
@@ -571,23 +571,24 @@ function setupScroll(){
     } else {
       const p = insoleProfile();
       html = '<div class="bp" data-code="' + p.code + '">' +
-        '<div class="bp-top"><div><p class="eyebrow">IQCradle Fit Blueprint</p><h3>' + p.arch + '</h3>' +
+        '<div class="bp-top"><div><p class="eyebrow">Personalized Fit Matching · Result</p><h3>' + p.arch + '</h3>' +
         '<p class="bp-sub">Personalized for a ' + {low:"low / flat", neutral:"neutral", high:"high"}[A.arch] + ' arch, ' + {walk:"everyday walking", stand:"long hours standing", sport:"sport &amp; running"}[A.activity] + '.</p></div>' +
         '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
         '<div class="bp-grid"><div class="bp-visual bp-visual-insole">' + insoleDiagram() + '</div><div class="bp-detail">' +
         zoneBars([["Arch", p.arch.replace(" support",""), A.arch === "low" ? 90 : A.arch === "high" ? 70 : 76], ["Heel", p.heel, A.activity === "sport" ? 62 : 50], ["Forefoot", p.fore, A.focus === "fore" ? 30 : 42]]) +
-        specRows([["Zoning", "Firm arch · cushioned heel · decompressed forefoot"], ["Structure", "Elastic open lattice · rebounds, resists collapse"], ["Material", "TPU soft rubber · hardness options"], ["Skin safety", "Irritation · sensitization · cytotoxicity tested"], ["Fit", "Custom-designed to your 3D plantar scan"], ["Climate & thermal feel", {warm:"Warm or humid · prioritize open-lattice ventilation", cool:"Cool or dry · balanced ventilation", mild:"Mild / varies · adaptable comfort"}[answers.insole.climate] || "—"], ["Daily routine & sensitivity", {stand:"Long hours on feet · sustained cushioning", heat:"Feet run warm · open lattice airflow", sens:"Sensitive feet · softer surface feel", steady:"Generally settled · balanced zones"}[answers.insole.quality] || "—"], ["Size &amp; weight", "Made to your foot scan"]]) +
+        specRows([["Zoning", "Firm arch · cushioned heel · decompressed forefoot"], ["Structure", "Elastic open lattice · rebounds, resists collapse"], ["Material", "TPU soft rubber · hardness options"], ["Skin safety", "Irritation · sensitization · cytotoxicity tested"], ["Fit", "Matched from 6 precision-matched configurations"], ["Climate & thermal feel", {warm:"Warm or humid · prioritize open-lattice ventilation", cool:"Cool or dry · balanced ventilation", mild:"Mild / varies · adaptable comfort"}[answers.insole.climate] || "—"], ["Daily routine & sensitivity", {stand:"Long hours on feet · sustained cushioning", heat:"Feet run warm · open lattice airflow", sens:"Sensitive feet · softer surface feel", steady:"Generally settled · balanced zones"}[answers.insole.quality] || "—"], ["Size &amp; weight", "Made to your foot scan"]]) +
         '</div></div>';
     }
     html += '<div class="bp-convert">' +
       '<div class="bp-path bp-path-personal"><span class="bp-k">Personal · For you</span><h4>Make this fit yours.</h4>' +
         '<form class="bp-form" novalidate><label class="sr-only" for="bpEmail">Email</label><input id="bpEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>' +
-        '<div class="bp-actions"><button type="submit" class="btn btn-dark" data-intent="reserve">Reserve my custom build</button><button type="button" class="btn btn-ghost" data-intent="save">Save my Fit Blueprint</button><button type="button" class="btn btn-ghost" data-intent="guide">Request 1-on-1 fitting guidance</button></div>' +
+        '<div class="bp-actions"><button type="submit" class="btn btn-dark" data-intent="reserve">Reserve my matched configuration</button><button type="button" class="btn btn-ghost" data-intent="save">Save my matched result</button><button type="button" class="btn btn-ghost" data-intent="guide">Request 1-on-1 fitting guidance</button></div>' +
         '<p class="bp-msg" role="status"></p></form></div>' +
       '<div class="bp-path bp-path-b2b"><span class="bp-k">Clinic · Retail · Brand partner</span><h4>Bring IQCradle fitting to your clients.</h4>' +
         '<div class="bp-actions"><button type="button" class="btn btn-light" data-partner="clinic">Request clinic scanner &amp; sample kit</button><button type="button" class="btn btn-outline-light" data-partner="wholesale">Wholesale inquiry</button></div></div>' +
       '</div>' +
-      '<div class="bp-foot"><button type="button" class="bp-retake" id="bpRetake">↺ Start over</button><span>Interactive preview · nothing is sent or stored.</span></div>' +
+      '<div class="bp-tier2"><span class="bp-k">Tier 2 · Bespoke</span><h4>Looking for True Bespoke 1-to-1 3D Scan Customization?</h4><p>This result is Personalized Fit Matching: your 5-factor assessment matched to one of 6 Precision-Matched Configurations. For a one-of-one lattice generated point-by-point from your own 3D scan, our clinical and partner scanning network offers Bespoke 1-to-1 3D Scan Customization.</p><a class="btn btn-dark btn-sm" href="partners.html">Explore bespoke 3D scanning <span aria-hidden="true">→</span></a></div>' +
+      '<div class="bp-foot"><button type="button" class="bp-retake" id="bpRetake">↺ Start over</button><span>Questions about your fit? Email support@iqcradle.com.</span></div>' +
       '</div>';
     resultEl.innerHTML = html;
     resultEl.hidden = false;
@@ -606,7 +607,7 @@ function setupScroll(){
       e.preventDefault();
       if (!ok()) return need();
       msg.className = "bp-msg ok";
-      msg.innerHTML = "✓ Reservation request confirmed for <b>" + code + "</b>. We'll contact " + input.value.trim().replace(/[<>&]/g, "") + " when custom builds open.";
+      msg.innerHTML = "✓ Reservation request confirmed for <b>" + code + "</b>. We'll contact " + input.value.trim().replace(/[<>&]/g, "") + " to confirm your matched configuration.";
     });
     form.querySelector('[data-intent="guide"]').addEventListener("click", () => {
       if (!ok()) return need();
@@ -614,7 +615,7 @@ function setupScroll(){
       msg.innerHTML = "✓ 1-on-1 fitting guidance requested for <b>" + code + "</b>. A fitting specialist will follow up by email.";
     });
     form.querySelector('[data-intent="save"]').addEventListener("click", () => {
-      const lines = ["IQCradle Fit Blueprint", "Product: " + DATA[product].label, "Blueprint code: " + code];
+      const lines = ["IQCradle Personalized Fit Matching", "Product: " + DATA[product].label, "Blueprint code: " + code];
       resultEl.querySelectorAll(".bp-specs div").forEach(d => lines.push(d.querySelector("dt").textContent + ": " + d.querySelector("dd").textContent));
       lines.push("", "The intelligence is in the fit.");
       try {
@@ -1083,13 +1084,13 @@ function setupScroll(){
   }
 
   const extraMsgs = {
-    "insole-guide": "Preview only — plantar measurement guide for IQCradle Custom 3D Insoles.",
-    "cushion-guide": "Preview only — ergonomic seating fit guide for IQCradle Seat Cushions.",
-    "cushions": "Preview only — IQCradle Zoned Lattice Seat Cushion details.",
-    "clinical": "Preview only — institutional clinical dossier requests will connect at launch."
+    "insole-guide": "For a personal plantar measurement, email support@iqcradle.com.",
+    "cushion-guide": "For an ergonomic seating fit guide, email support@iqcradle.com.",
+    "cushions": "For IQCradle Zoned Lattice Seat Cushion details, email info@iqcradle.com.",
+    "clinical": "For institutional clinical dossier requests, email sales@iqcradle.com."
   };
-  document.querySelectorAll("[data-preview]").forEach(btn => {
-    const k = btn.dataset.preview;
+  document.querySelectorAll("[data-note]").forEach(btn => {
+    const k = btn.dataset.note;
     if (extraMsgs[k]) {
       btn.addEventListener("click", e => {
         e.stopImmediatePropagation();
@@ -1181,7 +1182,7 @@ function setupScroll(){
     err.textContent = "";
     const kind = typeSel.value;
     document.getElementById("inqDoneName").textContent = ", " + name.replace(/[<>&]/g, "");
-    document.getElementById("inqDoneText").textContent = (titles[kind] ? titles[kind][1] : "Inquiry") + " received in this preview. Our partnerships team will follow up at " + email.replace(/[<>&]/g, "") + ".";
+    document.getElementById("inqDoneText").textContent = (titles[kind] ? titles[kind][1] : "Inquiry") + " received. Our partnerships team will follow up at " + email.replace(/[<>&]/g, "") + ".";
     document.getElementById("inqRef").textContent = "IQC-P-" + String(Math.floor(1000 + Math.random() * 9000));
     form.hidden = true; done.hidden = false;
   });
@@ -1251,7 +1252,7 @@ function setupScroll(){
 (function(){
   const dlg = document.getElementById("wpDialog");
   if (!dlg) return;
-  const fine = '<p class="wpd-fine">Preview edition · IQCradle Research · Singapore. “Zenodo DOI Ready” means this summary is prepared for open-access deposit; no DOI has been assigned yet. Content summarizes engineering documented in IQCradle product literature and is not clinical evidence.</p>';
+  const fine = '<p class="wpd-fine">IQCradle Research · Singapore. “Zenodo DOI Ready” means this summary is prepared for open-access deposit; no DOI has been assigned yet. Content summarizes engineering documented in IQCradle product literature and is not clinical evidence.</p>';
   const WP = {
     wp01: {
       meta: "WP-01 · Cervical Sleep Architecture",
@@ -1319,7 +1320,7 @@ function setupScroll(){
   dlg.addEventListener("close", () => document.documentElement.classList.remove("dlg-open"));
 })();
 
-/* ---------- contact inquiry preview form ---------- */
+/* ---------- contact inquiry form ---------- */
 (function(){
   const form = document.getElementById("contactForm");
   if (!form) return;

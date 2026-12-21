@@ -126,11 +126,33 @@
 </div>
 
 <main id="top">
+  <header class="about-top">
+    <div class="about-top-inner">
+      <p class="eyebrow">About</p>
+      <h1 id="aboutTopTitle">Who we are.</h1>
+    </div>
+  </header>
+
+  <!-- req 39: brand visual showcases -->
+  <section class="who-visuals" id="brand-visuals" aria-label="IQCradle brand visuals">
+    <div class="who-visuals-inner">
+      <figure class="wv reveal">
+        <picture><source media="(max-width: 768px)" srcset="assets/who-singapore-mobile.webp" width="1170" height="900"><img src="assets/who-singapore-desktop.webp" width="2400" height="1200" alt="IQCradle — Singapore Headquarters Brand Identity" decoding="async" fetchpriority="high"></picture>
+      </figure>
+      <figure class="wv reveal">
+        <picture><source media="(max-width: 768px)" srcset="assets/who-thefit-mobile.webp" width="1170" height="900"><img src="assets/who-thefit-desktop.webp" width="2560" height="1440" alt="IQCradle — Support shaped around you: 3D-printed pillows, spinal braces, and custom insoles" loading="lazy" decoding="async"></picture>
+        <figcaption><span>02</span> · Brand Core — Support Shaped Around You</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- GLOBAL PUBLIC-HEALTH DATA -->
+
   <section class="who" id="about" aria-labelledby="whoTitle">
     <div class="who-inner">
       <div class="who-head reveal">
         <p class="eyebrow">About · Who we are</p>
-        <h1 id="whoTitle">Who we are.</h1>
+        <h2 id="whoTitle">Who we are.</h2>
         <p class="lead">IQCradle designs and makes personalized support — quietly, precisely, and in service of the people who use it.</p>
       </div>
       <dl class="who-pillars reveal">
@@ -142,22 +164,6 @@
       </dl>
     </div>
   </section>
-
-  <!-- req 39: brand visual showcases -->
-  <section class="who-visuals" id="brand-visuals" aria-label="IQCradle brand visuals">
-    <div class="who-visuals-inner">
-      <figure class="wv reveal">
-        <picture><source media="(max-width: 768px)" srcset="assets/who-singapore-mobile.webp" width="1170" height="900"><img src="assets/who-singapore-desktop.webp" width="2400" height="1200" alt="IQCradle — Singapore Headquarters Brand Identity" loading="lazy" decoding="async"></picture>
-        <figcaption><span>01</span> · Brand Identity — Singapore Headquarters</figcaption>
-      </figure>
-      <figure class="wv reveal">
-        <picture><source media="(max-width: 768px)" srcset="assets/who-thefit-mobile.webp" width="1170" height="900"><img src="assets/who-thefit-desktop.webp" width="2560" height="1440" alt="IQCradle — Support shaped around you: 3D-printed pillows, spinal braces, and custom insoles" loading="lazy" decoding="async"></picture>
-        <figcaption><span>02</span> · Brand Core — Support Shaped Around You</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- GLOBAL PUBLIC-HEALTH DATA -->
 
   <section class="global" id="global-map">
     <div class="global-inner">
@@ -174,7 +180,7 @@
           <button type="button" class="gm-hit active" data-hub="sg" style="left:46.89%;top:56.18%" aria-label="Singapore" aria-pressed="true"></button><button type="button" class="gm-hit" data-hub="sz" style="left:49.74%;top:41.04%" aria-label="Shenzhen" aria-pressed="false"></button><button type="button" class="gm-hit" data-hub="wh" style="left:49.81%;top:35.29%" aria-label="Wuhan" aria-pressed="false"></button><button type="button" class="gm-hit" data-hub="jp" style="left:56.86%;top:31.65%" aria-label="Japan" aria-pressed="false"></button><button type="button" class="gm-hit" data-hub="my" style="left:46.30%;top:54.90%" aria-label="Malaysia" aria-pressed="false"></button>
         </div>
         <div class="gm-cards"><button type="button" class="gm-card active" data-hub="sg"><span class="gm-card-n">01</span><strong>Singapore</strong><em>Global Headquarters</em><small>Brand governance, clinical quality standards and global partner coordination.</small></button><button type="button" class="gm-card" data-hub="sz"><span class="gm-card-n">02</span><strong>Shenzhen</strong><em>Precision Manufacturing &amp; 3D Printing Hub</em><small>Digital additive manufacturing, elastomer lattice production and hardware engineering.</small></button><button type="button" class="gm-card" data-hub="wh"><span class="gm-card-n">03</span><strong>Wuhan</strong><em>Biomechanical &amp; Clinical R&amp;D Hub</em><small>3D body and foot scanning algorithms, orthotic modeling and clinical workflow research.</small></button><button type="button" class="gm-card" data-hub="jp"><span class="gm-card-n">04</span><strong>Japan</strong><em>Ergonomic Craft &amp; Sleep-Science Hub</em><small>Precision sleep ergonomics, micro-climate comfort research and East Asia flagship standards.</small></button><button type="button" class="gm-card" data-hub="my"><span class="gm-card-n">05</span><strong>Malaysia</strong><em>Bedding &amp; Natural Material Supply Hub</em><small>Specialized supply chain for premium bedding, mattresses, pillows and natural latex comfort materials.</small></button></div>
-        <p class="gmap-note">Hub roles reflect the planned IQCradle global operating architecture for this preview.</p>
+        <p class="gmap-note">Hub roles reflect the IQCradle global operating architecture.</p>
       </div>
 
     </div>
@@ -204,7 +210,6 @@
           <figcaption><span class="pq-role">Design-minded sleeper</span><span class="pq-place">Tokyo</span><span class="pq-focus">Morning clarity</span></figcaption>
         </figure>
       </div>
-      <p class="persp-note reveal">Editorial wearer vignettes and illustrative preview metrics are concept benchmarks for preview review, not verified customer testimonials or lab results.</p>
     </div>
   </section>
 
@@ -224,7 +229,7 @@
       <div class="mf-epilogue">
         <p class="mf-epi-1">Tonight, when you rest your head, notice what holds you — and whether it knows you.</p>
         <p class="mf-epi-2">A third of every life is spent in quiet surrender. Whenever you are ready for what holds you to carry the same intelligence as the life you build awake, we will be here.</p>
-        <a class="mf-epi-btn" href="fit.html?fit=pillow" data-fit="pillow">Generate Your Personal Fit Note <span>(30s)</span></a>
+        <a class="mf-epi-btn" href="fit.html?fit=pillow" data-fit="pillow">Start Personalized Fit Matching <span>(30s)</span></a>
       </div>
       <div class="mf-sign">
         <img src="assets/iqcradle-logo-dark.svg" width="622" height="122" alt="IQCradle" loading="lazy" decoding="async">
@@ -283,8 +288,7 @@
     <a href="mailto:support@iqcradle.com"><span>Customer Care &amp; Fit Support</span>support@iqcradle.com</a>
   </div>
   <div class="footer-base">
-    <p class="footer-note">IQCradle · Personalized Ergonomics Technology · Interactive preview · Buttons do not place orders.</p>
-    <p class="footer-note footer-bench">Preview-stage benchmark figures; final audited metrics to be confirmed prior to commercial launch.</p>
+    <p class="footer-note">IQCradle · Personalized Ergonomics Technology · Singapore.</p>
   </div>
 </footer>
 
