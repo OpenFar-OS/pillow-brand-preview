@@ -43,7 +43,7 @@ async function init(){
   const loader = new THREE.TextureLoader();
   const load = (u, srgb = true) => new Promise((res, rej) => loader.load(u, t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, rej));
   let latTex, logoTex;
-  try { [latTex, logoTex] = await Promise.all([load('assets/lattice-macro.webp'), load('assets/iqcradle-logo.svg')]); }
+  try { [latTex, logoTex] = await Promise.all([load(ROOT + 'assets/lattice-macro.webp'), load(ROOT + 'assets/iqcradle-logo.svg')]); }
   catch (e) { showFallback(); return; }
 
   // --- textures: knit cover + lattice from the real macro photo ---
@@ -435,6 +435,79 @@ async function init(){
     if (fallback) fallback.hidden = false;
     canvas.hidden = true;
   }
+  
+  // v2: 6-mode studio controls + ?product= deep-link support
+  const modeCopy = {
+    orbit: "360° View: Drag freely to inspect the continuous outer contour and breathable knitted cover from every angle.",
+    inside: "Inside View: Cover peeled away to inspect the continuous, glue-free open-cell 3D-printed spiral lattice core.",
+    exploded: "Exploded View: Layer breakdown — breathable knitted outer cover, zoned elastomeric lattice core, and stable base foundation.",
+    zones: "Support Zones: Highlighting regional stiffness calibration — firmer cervical bolster / medial arch, gentler cranial cradle / forefoot flex.",
+    compression: "Compression Demo: Visualizing elastic lattice buckling under load with immediate rebound and zero viscoelastic lag.",
+    fit: "Fit Simulation: Previewing Soft vs. Firm and Low / Medium / High profiles matched via Find Your Fit."
+  };
+  let compressionAnim = false;
+  let explodedOn = false;
+  const modePanel = document.getElementById('studioModePanel');
+
+  function applyStudioMode(mode) {
+    document.querySelectorAll('[data-studio-mode]').forEach(btn =>
+      btn.setAttribute('aria-pressed', String(btn.dataset.studioMode === mode))
+    );
+    if (modePanel && modeCopy[mode]) modePanel.textContent = modeCopy[mode];
+    compressionAnim = (mode === 'compression');
+    explodedOn = (mode === 'exploded');
+    if (typeof pillow !== 'undefined') {
+      pillow.scale.set(1, 1, 1);
+    }
+    if (mode === 'inside') {
+      const btn = document.querySelector('[data-studio-view="inside"]') || document.querySelector('[data-studio-cover="open"]');
+      if (btn) btn.click();
+    } else if (mode === 'orbit') {
+      const btn = document.querySelector('[data-studio-view="orbit"]');
+      if (btn) btn.click();
+    } else if (mode === 'zones') {
+      const btn = document.querySelector('[data-studio-view="cervical"]');
+      if (btn) btn.click();
+    } else if (mode === 'exploded') {
+      const btn = document.querySelector('[data-studio-cover="open"]');
+      if (btn) btn.click();
+      targetPitch = 0.55;
+    } else if (mode === 'compression') {
+      targetPitch = 0.35;
+      let t = 0;
+      const pulse = () => {
+        if (!compressionAnim) return;
+        t += 0.08;
+        const s = 1 - Math.abs(Math.sin(t)) * 0.14;
+        if (typeof pillow !== 'undefined') pillow.scale.y = s;
+        if (typeof insole !== 'undefined') insole.scale.y = 1 - Math.abs(Math.sin(t)) * 0.1;
+        requestRender();
+        requestAnimationFrame(pulse);
+      };
+      requestAnimationFrame(pulse);
+    } else if (mode === 'fit') {
+      targetPitch = 0.25;
+      targetYaw += 0.6;
+    }
+    requestRender();
+  }
+  document.querySelectorAll('[data-studio-mode]').forEach(btn =>
+    btn.addEventListener('click', () => applyStudioMode(btn.dataset.studioMode))
+  );
+
+  // ?product= deep-link support
+  const params = new URLSearchParams(window.location.search);
+  const prodParam = (params.get('product') || '').toLowerCase();
+  if (prodParam.includes('insole')) {
+    const insBtn = document.querySelector('[data-studio-product="insole"]');
+    if (insBtn) insBtn.click();
+  }
+  const modeParam = (params.get('mode') || '').toLowerCase();
+  if (modeParam && modeCopy[modeParam]) applyStudioMode(modeParam);
+
+  const lazyOverlay = document.getElementById('studioLazyOverlay');
+  if (lazyOverlay) lazyOverlay.hidden = true;
+
   // expose for verification
   window.__studio = { get yaw(){ return yaw; }, get auto(){ return auto; }, get product(){ return current; } };
 }

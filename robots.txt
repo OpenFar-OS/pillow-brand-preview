@@ -1,0 +1,7 @@
+# IQCradle GitHub Pages Preview Environment
+# Prevents accidental search indexing of staging/preview URLs.
+# On commercial launch at iqcradle.com, replace this file with robots.production.txt.
+User-agent: *
+Disallow: /
+
+Sitemap: https://openfar-os.github.io/pillow-brand-preview/sitemap.xml

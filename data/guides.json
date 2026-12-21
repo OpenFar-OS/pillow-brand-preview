@@ -1,0 +1,473 @@
+{
+  "categories": [
+    {
+      "id": "sleep",
+      "name": "Sleep Guide",
+      "desc": "Cervical alignment, loft calibration, and cooler sleep micro-climates."
+    },
+    {
+      "id": "foot",
+      "name": "Foot & Movement",
+      "desc": "Arch biomechanics, gait stability, and plantar scanning fundamentals."
+    },
+    {
+      "id": "sitting",
+      "name": "Sitting & Posture",
+      "desc": "Seated pressure dispersion and lower-back ergonomics."
+    },
+    {
+      "id": "buying",
+      "name": "Buying Guides",
+      "desc": "How to choose the right configuration and delivery tier."
+    },
+    {
+      "id": "comparisons",
+      "name": "Product Comparisons",
+      "desc": "Evidence-grounded comparisons of 3D lattice vs. conventional materials."
+    },
+    {
+      "id": "care",
+      "name": "Care Guides",
+      "desc": "Washing, drying, and preserving long-term lattice resilience."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "pillow-height",
+      "category": "sleep",
+      "categoryLabel": "Sleep Guide",
+      "title": "How to Choose Pillow Height",
+      "question": "What pillow height keeps your neck neutrally aligned while you sleep?",
+      "directAnswer": "The right pillow height fills the exact vertical gap between your mattress and the natural curve of your neck so your head neither tilts upward nor drops downward. Back sleepers generally need a Low to Medium cervical loft (roughly 8–11 cm compressed height), while side sleepers with average to broad shoulders typically need a Medium to High loft (roughly 11–14 cm) to bridge shoulder width.",
+      "heroImage": "assets/pil-sleep.webp",
+      "heroAlt": "Sleeper resting comfortably on a contoured 3D-printed lattice pillow",
+      "author": "IQCradle Sleep Ergonomics Team",
+      "reviewer": "Biomechanical Engineering Review · Singapore",
+      "published": "2026-12-01",
+      "updated": "2026-12-21",
+      "readTime": "5 min read",
+      "videoSlotTitle": "Visual Guide Slot: Measuring Your Shoulder-to-Neck Gap at Home",
+      "sections": [
+        {
+          "id": "why-height-matters",
+          "heading": "Why Pillow Height Matters More Than Softness",
+          "paragraphs": [
+            "Most people shop for pillows by squeezing them in a store and judging surface softness. Yet morning neck stiffness rarely comes from a pillow feeling too firm — it comes from the wrong compressed height holding the cervical spine in lateral bend or flexion for seven hours.",
+            "When a pillow is too high for a back sleeper, the chin tips toward the chest, straining posterior neck muscles and narrowing the airway. When a pillow is too low for a side sleeper, the head drops toward the mattress, compressing the lower side of the neck and overloading the shoulder joint."
+          ]
+        },
+        {
+          "id": "three-factors",
+          "heading": "The 3 Factors That Determine Your Ideal Loft",
+          "paragraphs": [
+            "1. Primary Sleep Posture: Side sleepers must bridge the full horizontal distance from the outer deltoid to the side of the neck. Back sleepers only need to support the natural forward curve (lordosis) of the neck while letting the back of the skull rest slightly lower.",
+            "2. Shoulder Width & Body Frame: Broader shoulders create a larger vertical gap on your side, requiring a High loft configuration. Narrower frames on a plush mattress need less height because the shoulder sinks further into the bed.",
+            "3. Mattress Firmness & Pillow Compression: A pillow's unloaded thickness means little if it collapses flat under your head. Zoned 3D-printed lattice pillows hold their calibrated cervical loft consistently instead of sinking over the course of the night."
+          ]
+        },
+        {
+          "id": "loft-table",
+          "heading": "Quick Reference: Matching Posture & Frame to Loft",
+          "table": {
+            "headers": [
+              "Sleep Posture",
+              "Shoulder Frame",
+              "Recommended Loft",
+              "IQCradle Tier 1 SKUs"
+            ],
+            "rows": [
+              [
+                "Back Sleeper",
+                "Narrow to Average",
+                "Low Loft",
+                "IQ-CP-S-LO (Soft) / IQ-CP-F-LO (Firm)"
+              ],
+              [
+                "Back / Side Combo",
+                "Average",
+                "Medium Loft",
+                "IQ-CP-S-MD (Soft) / IQ-CP-F-MD (Firm)"
+              ],
+              [
+                "Side Sleeper",
+                "Average to Broad",
+                "High Loft",
+                "IQ-CP-S-HI (Soft) / IQ-CP-F-HI (Firm)"
+              ]
+            ]
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What if I switch between back and side sleeping every night?",
+          "a": "Combination sleepers do best with a Medium loft contoured pillow that features a slightly recessed central head cradle for back sleeping and supportive lateral wings for rolling onto the side."
+        },
+        {
+          "q": "How long does it take to adjust to a contoured cervical pillow?",
+          "a": "If you are switching from a flat or collapsed foam pillow, allow 3 to 7 nights for your neck muscles to adapt to neutral cervical alignment."
+        }
+      ],
+      "references": [
+        "IQCradle WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow in 3D-Printed Ergonomic Pillows.",
+        "Cervical Spine Alignment Principles in Supine and Side-Lying Sleep Postures."
+      ],
+      "relatedProducts": [
+        "contour-pillow"
+      ],
+      "relatedPapers": [
+        "cervical-lattice-biomechanics"
+      ],
+      "relatedTech": [
+        "technology/lattice/"
+      ],
+      "fitLink": "fit/pillow/"
+    },
+    {
+      "slug": "3d-printed-pillow-vs-memory-foam",
+      "category": "comparisons",
+      "categoryLabel": "Product Comparisons",
+      "title": "3D Printed Pillow vs Memory Foam",
+      "question": "How does a 3D-printed zoned-lattice pillow compare with traditional memory foam?",
+      "directAnswer": "A 3D-printed zoned-lattice pillow replaces solid viscoelastic foam with thousands of open elastomeric cells printed in varying densities. Compared with memory foam, it delivers noticeably faster airflow and cooler sleep, instant elastic rebound when you turn, true zone-by-zone neck vs. head stiffness without glue seams, and full water washability of the core.",
+      "heroImage": "assets/pil-lattice-core.webp",
+      "heroAlt": "Side-by-side view of the IQCradle knitted cover and open 3D-printed lattice core",
+      "author": "IQCradle Materials & Product Team",
+      "reviewer": "Biomechanical Engineering Review · Singapore",
+      "published": "2026-12-03",
+      "updated": "2026-12-21",
+      "readTime": "6 min read",
+      "videoSlotTitle": "Visual Guide Slot: Airflow & Compression Rebound Comparison",
+      "sections": [
+        {
+          "id": "core-difference",
+          "heading": "Solid Viscoelastic Block vs. Open Parametric Lattice",
+          "paragraphs": [
+            "Memory foam works by softening in response to body heat, molding slowly around your head. While that initial sink feels plush, the same closed-cell chemistry traps heat, slows repositioning, and softens unpredictably in warm bedrooms.",
+            "A 3D-printed elastomeric lattice works mechanically rather than thermally. Its firmness stays consistent regardless of room temperature, air moves freely through every open cell, and strut thickness can be tuned differently in the neck bolster versus the head cradle in one continuous print."
+          ]
+        },
+        {
+          "id": "comparison-table",
+          "heading": "Head-to-Head Engineering Comparison",
+          "table": {
+            "headers": [
+              "Performance Factor",
+              "3D-Printed Zoned Lattice (IQCradle)",
+              "Traditional Memory Foam"
+            ],
+            "rows": [
+              [
+                "Airflow & Heat",
+                "Open-cell spiral lattice; continuous passive ventilation",
+                "Dense viscoelastic block; retains body heat"
+              ],
+              [
+                "Zoned Support",
+                "Continuous multi-density print (neck bolster vs. head cradle)",
+                "Uniform density throughout entire block"
+              ],
+              [
+                "Response Speed",
+                "Instant elastic rebound as you change posture",
+                "Slow viscoelastic recovery; 'stuck' feeling"
+              ],
+              [
+                "Washability",
+                "Core rinses directly under running water; dries fast",
+                "Core cannot be washed; traps sweat & dust"
+              ],
+              [
+                "Temperature Stability",
+                "Consistent support in tropical or air-conditioned rooms",
+                "Hardens in cold rooms, softens in warm rooms"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "who-should-choose",
+          "heading": "Who Benefits Most from Switching to 3D Lattice?",
+          "paragraphs": [
+            "Hot sleepers, tropical-climate residents, allergy-conscious households who want a genuinely washable pillow core, and side/back sleepers tired of memory foam collapsing mid-night see the clearest everyday upgrade."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does a 3D-printed lattice pillow feel hard or plastic?",
+          "a": "No. It is printed from resilient soft-touch elastomer filaments and wrapped in a breathable knitted cover — the sensation is buoyant, airy, and weightless rather than stiff."
+        },
+        {
+          "q": "Is a 3D-printed pillow heavier than foam?",
+          "a": "The IQCradle Contour Pillow weighs 2.2 kg, which gives it a grounded, non-shifting presence on the mattress without feeling bulky."
+        }
+      ],
+      "references": [
+        "IQCradle WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow.",
+        "IQCradle WP-06: Cyclic Compression Fatigue & Washability of Elastomeric Lattices."
+      ],
+      "relatedProducts": [
+        "contour-pillow",
+        "seat-cushion"
+      ],
+      "relatedPapers": [
+        "cervical-lattice-biomechanics",
+        "tpu-lattice-durability"
+      ],
+      "relatedTech": [
+        "technology/lattice/",
+        "technology/materials/"
+      ],
+      "fitLink": "fit/pillow/"
+    },
+    {
+      "slug": "pillow-for-side-sleepers",
+      "category": "sleep",
+      "categoryLabel": "Sleep Guide",
+      "title": "How to Choose a Pillow for Side Sleepers",
+      "question": "What makes a pillow genuinely supportive for side sleepers?",
+      "directAnswer": "Side sleepers need a pillow with sufficient cervical height (typically Medium or High loft) and a resilient, non-collapsing neck bolster to fill the full width of the shoulder. A raised contour edge paired with stable lateral wings keeps the ears, shoulders, and spine aligned horizontally while taking pressure off the lower shoulder.",
+      "heroImage": "assets/pillow-angle-three-quarter.webp",
+      "heroAlt": "Three-quarter contour view of the IQCradle zoned-lattice pillow",
+      "author": "IQCradle Sleep Ergonomics Team",
+      "reviewer": "Biomechanical Engineering Review · Singapore",
+      "published": "2026-12-05",
+      "updated": "2026-12-21",
+      "readTime": "5 min read",
+      "videoSlotTitle": "Visual Guide Slot: Checking Side-Sleeping Cervical Alignment",
+      "sections": [
+        {
+          "id": "side-sleeper-challenge",
+          "heading": "Why Side Sleepers Wake Up with Neck or Shoulder Tension",
+          "paragraphs": [
+            "Side sleeping is the most common adult sleep posture, yet standard puffy pillows fail side sleepers in two opposite ways: either they compress too flat by 2 a.m. (letting the head sag downward), or people stack two pillows and crane the neck upward.",
+            "Both errors force cervical joints into sustained lateral tilt and shift extra body weight onto the bottom shoulder."
+          ]
+        },
+        {
+          "id": "what-to-look-for",
+          "heading": "Four Essentials in a Side-Sleeper Pillow",
+          "paragraphs": [
+            "1. Calibrated Cervical Loft: Match your loft to your shoulder breadth — average frames usually fit Medium loft, while broader shoulders need High loft.",
+            "2. Non-Collapsing Rebound: Elastic lattice cells hold steady vertical height for 8 hours without heat-softening.",
+            "3. Contoured Shoulder Clearance: A sculpted front bolster curves cleanly around the neck without jamming into the shoulder.",
+            "4. Ear & Cheek Comfort: A breathable knitted surface over softer upper lattice nodes prevents ear pressure peaks."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should side sleepers choose Soft or Firm lattice?",
+          "a": "Choose Firm (IQ-CP-F-MD or IQ-CP-F-HI) if you have broad shoulders or want maximum non-yielding height. Choose Soft (IQ-CP-S-MD or IQ-CP-S-HI) if you have sensitive ears or prefer a gentler surface feel with the same contoured geometry."
+        }
+      ],
+      "references": [
+        "IQCradle WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow."
+      ],
+      "relatedProducts": [
+        "contour-pillow"
+      ],
+      "relatedPapers": [
+        "cervical-lattice-biomechanics"
+      ],
+      "relatedTech": [
+        "technology/lattice/"
+      ],
+      "fitLink": "fit/pillow/"
+    },
+    {
+      "slug": "pillow-care",
+      "category": "care",
+      "categoryLabel": "Care Guides",
+      "title": "Can You Wash a 3D Printed Pillow?",
+      "question": "Can you wash a 3D-printed lattice pillow safely at home?",
+      "directAnswer": "Yes. Unlike memory foam pillows whose cores must never be submerged, an IQCradle 3D-printed elastomeric lattice pillow is designed to be fully washable: unzip and machine-wash the knitted cover on a gentle cold cycle, and rinse the open-cell lattice core directly under cool or lukewarm running water, then shake dry and air-dry in the shade.",
+      "heroImage": "assets/pillow-open.webp",
+      "heroAlt": "IQCradle pillow with knitted cover unzipped to show the washable lattice core",
+      "author": "IQCradle Product Care Team",
+      "reviewer": "Materials Engineering Review · Singapore",
+      "published": "2026-12-07",
+      "updated": "2026-12-21",
+      "readTime": "4 min read",
+      "videoSlotTitle": "Visual Guide Slot: 60-Second Rinse & Dry Care Routine",
+      "sections": [
+        {
+          "id": "step-by-step",
+          "heading": "Step-by-Step Washing Instructions",
+          "paragraphs": [
+            "1. Unzip the Cover: Remove the outer knitted pillowcase and wash it cold on a delicate cycle with mild liquid detergent. Avoid bleach or heavy fabric softeners that coat breathable fibers.",
+            "2. Rinse the Lattice Core: Hold the elastomeric lattice core under a gentle showerhead or tap using cool to lukewarm water (below 40°C). For periodic deep cleaning, lightly mist with mild pH-neutral soap and rinse thoroughly.",
+            "3. Shake & Air Dry: Gently shake off excess droplets and place the core upright or flat in a shaded, ventilated room. Because water flows straight through open cells rather than soaking into sponge pores, drying is rapid."
+          ]
+        },
+        {
+          "id": "what-to-avoid",
+          "heading": "What to Avoid",
+          "paragraphs": [
+            "Do not place the elastomeric lattice core in a washing machine agitator, tumble dryer, or prolonged direct midday sunlight, and avoid harsh chemical solvents or boiling water."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How often should I wash the cover vs. rinse the core?",
+          "a": "Wash the outer knitted cover every 1–2 weeks alongside your bed linens, and rinse the lattice core every 1–3 months (or anytime you want a fresh reset)."
+        }
+      ],
+      "references": [
+        "IQCradle WP-06: Cyclic Compression Fatigue, Washability & Skin-Contact Safety."
+      ],
+      "relatedProducts": [
+        "contour-pillow"
+      ],
+      "relatedPapers": [
+        "tpu-lattice-durability"
+      ],
+      "relatedTech": [
+        "technology/materials/"
+      ],
+      "fitLink": "fit/pillow/"
+    },
+    {
+      "slug": "custom-vs-standard-insoles",
+      "category": "comparisons",
+      "categoryLabel": "Product Comparisons",
+      "title": "Custom Insoles vs Standard Insoles",
+      "question": "What is the real difference between standard foam inserts, precision-matched 3D insoles, and bespoke 1-to-1 scanned insoles?",
+      "directAnswer": "Standard drugstore inserts use uniform flat foam that cushions briefly before flattening. Precision-matched 3D lattice insoles (IQCradle Tier 1) deliver multi-density arch, heel, and forefoot zoning across 6 ready-to-order configurations without needing a scan. Bespoke 1-to-1 3D-scanned insoles (Tier 2) map each foot individually when you have asymmetric arches, persistent gait discomfort, or clinical orthotic requirements.",
+      "heroImage": "assets/insole-pair-top.webp",
+      "heroAlt": "Pair of IQCradle 3D-printed multi-density custom insoles",
+      "author": "IQCradle Foot & Gait Team",
+      "reviewer": "Biomechanical Engineering Review · Singapore",
+      "published": "2026-12-09",
+      "updated": "2026-12-21",
+      "readTime": "6 min read",
+      "videoSlotTitle": "Visual Guide Slot: 4-Zone Plantar Lattice Breakdown",
+      "sections": [
+        {
+          "id": "three-levels",
+          "heading": "Comparing the Three Levels of Underfoot Support",
+          "table": {
+            "headers": [
+              "Attribute",
+              "Generic Foam Insert",
+              "Tier 1 Precision-Matched 3D Lattice",
+              "Tier 2 Bespoke 1-to-1 3D Scan"
+            ],
+            "rows": [
+              [
+                "Density Zoning",
+                "Uniform single-density foam",
+                "4-zone multi-density TPU lattice",
+                "Point-by-point custom lattice per foot"
+              ],
+              [
+                "Arch Calibration",
+                "One generic bump",
+                "6 configurations (Low/Neutral/High × Cushioned/Structured)",
+                "Exact left & right 3D plantar geometry"
+              ],
+              [
+                "How You Get Fitted",
+                "Trim to shoe size",
+                "30-second 5-factor online matching (/fit/insoles/)",
+                "Contactless 3D plantar scan at partner clinic"
+              ],
+              [
+                "Best For",
+                "Short-term basic padding",
+                "Everyday walking, standing, running & arch comfort",
+                "Asymmetric feet, clinical needs, elite biomechanics"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "how-to-decide",
+          "heading": "How to Choose Between Tier 1 and Tier 2",
+          "paragraphs": [
+            "Start with Tier 1 Personalized Fit Matching if you have symmetrical everyday feet and want breathable, durable arch and heel support delivered quickly.",
+            "Choose Tier 2 Bespoke 1-to-1 3D Scan Customization if your left and right arches differ noticeably, you have been advised by a clinician to use custom orthotics, or you want millimeter-exact plantar geometry."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Are Tier 1 Precision-Matched Insoles made from the same 3D-printed TPU lattice?",
+          "a": "Yes. Both Tier 1 and Tier 2 use our multi-density, skin-contact tested TPU lattice architecture; the difference is whether the contour comes from our 6 precision-graded profiles or your own individual 3D plantar scan."
+        }
+      ],
+      "references": [
+        "IQCradle WP-02: 3D Foot Contouring and Multi-Density Lattice Modulation."
+      ],
+      "relatedProducts": [
+        "insoles"
+      ],
+      "relatedPapers": [
+        "plantar-pressure-redistribution"
+      ],
+      "relatedTech": [
+        "technology/lattice/",
+        "technology/materials/"
+      ],
+      "fitLink": "fit/insoles/"
+    },
+    {
+      "slug": "do-you-need-3d-foot-scan",
+      "category": "foot",
+      "categoryLabel": "Foot & Movement",
+      "title": "Do You Need a 3D Foot Scan?",
+      "question": "When is a 3D foot scan actually necessary — and when is online fit matching enough?",
+      "directAnswer": "You do not always need a 3D foot scan for everyday walking, standing, or general athletic comfort: our 5-factor Personalized Fit Matching (/fit/insoles/) matches most symmetrical feet accurately to one of 6 Precision-Matched Insole Configurations. A 3D plantar scan (Tier 2 Bespoke Customization) becomes worthwhile when you have noticeable left-right asymmetry, severe flat or cavus arches, recurring plantar strain, or a clinician's orthotic recommendation.",
+      "heroImage": "assets/ins-scan-detail.webp",
+      "heroAlt": "3D plantar foot scanning digital capture for bespoke insole modeling",
+      "author": "IQCradle Foot & Gait Team",
+      "reviewer": "Biomechanical Engineering Review · Singapore",
+      "published": "2026-12-12",
+      "updated": "2026-12-21",
+      "readTime": "5 min read",
+      "videoSlotTitle": "Visual Guide Slot: Inside a 60-Second Contactless 3D Plantar Scan",
+      "sections": [
+        {
+          "id": "what-scan-captures",
+          "heading": "What a 3D Foot Scan Actually Measures",
+          "paragraphs": [
+            "Unlike a flat ink footprint or shoe-size ruler, an optical 3D plantar scanner captures exact longitudinal arch elevation, heel cup width, forefoot splay, and subtle differences between your left and right foot at sub-millimeter resolution.",
+            "That data feeds directly into parametric lattice software so support zones sit under the exact millimeter where your arch begins and ends."
+          ]
+        },
+        {
+          "id": "decision-checklist",
+          "heading": "Quick Decision Checklist",
+          "paragraphs": [
+            "Choose Tier 1 Personalized Fit Matching (No Scan Needed) when: both feet feel similar, you want immediate everyday comfort for walking, standing, or running, and you want fast delivery with simple configuration exchange.",
+            "Choose Tier 2 Bespoke 1-to-1 3D Scan Customization when: one arch collapses more than the other, standard shoe inserts consistently hit the wrong spot under your midfoot, or a podiatrist or sports specialist recommends custom orthotic geometry."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is a 3D foot scan invasive or uncomfortable?",
+          "a": "Not at all. Contactless optical scanning takes under a minute while you stand naturally, with zero plaster molds or radiation."
+        }
+      ],
+      "references": [
+        "IQCradle WP-02: 3D Foot Contouring and Multi-Density Lattice Modulation.",
+        "IQCradle WP-05: End-to-End Digital Scan-to-Print Manufacturing Architecture."
+      ],
+      "relatedProducts": [
+        "insoles",
+        "spinal-braces"
+      ],
+      "relatedPapers": [
+        "plantar-pressure-redistribution",
+        "elastomeric-lattice-manufacturing"
+      ],
+      "relatedTech": [
+        "technology/"
+      ],
+      "fitLink": "fit/insoles/"
+    }
+  ]
+}

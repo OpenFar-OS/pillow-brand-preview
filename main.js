@@ -505,22 +505,82 @@ function setupScroll(){
       '</svg>';
   }
 
+  const ROOT_PREFIX = document.documentElement.dataset.root || "";
+
+  // Strict 6-SKU Pillow Configuration Matrix (Soft/Firm x Low/Medium/High Loft)
+  const PILLOW_SKUS = {
+    "IQ-CP-S-LO": { sku: "IQ-CP-S-LO", label: "Soft · Low Loft", loft: "Low Loft", feel: "Soft", summary: "Gentle cranial cradle with lower cervical contour for back sleepers or narrower frames." },
+    "IQ-CP-S-MD": { sku: "IQ-CP-S-MD", label: "Soft · Medium Loft", loft: "Medium Loft", feel: "Soft", summary: "Balanced medium contour with plush upper lattice for combination sleepers." },
+    "IQ-CP-S-HI": { sku: "IQ-CP-S-HI", label: "Soft · High Loft", loft: "High Loft", feel: "Soft", summary: "Elevated shoulder-gap height with gentler ear and cheek contact for side sleepers." },
+    "IQ-CP-F-LO": { sku: "IQ-CP-F-LO", label: "Firm · Low Loft", loft: "Low Loft", feel: "Firm", summary: "Crisp, steady low cervical bolster for back sleepers preferring decisive support." },
+    "IQ-CP-F-MD": { sku: "IQ-CP-F-MD", label: "Firm · Medium Loft", loft: "Medium Loft", feel: "Firm", summary: "Structured mid-height cervical bolster with zero mid-night collapse." },
+    "IQ-CP-F-HI": { sku: "IQ-CP-F-HI", label: "Firm · High Loft", loft: "High Loft", feel: "Firm", summary: "Maximum lateral clearance and firm cervical stability for broad-shouldered side sleepers." }
+  };
+
+  // Strict 6-SKU Insole Configuration Matrix (Cushioned/Structured x Low/Neutral/High Arch)
+  const INSOLE_SKUS = {
+    "IQ-IN-S-LO": { sku: "IQ-IN-S-LO", label: "Cushioned · Low Arch", arch: "Low Arch", feel: "Cushioned", summary: "Gentle medial lift with plush heel rebound for everyday walking on flat arches." },
+    "IQ-IN-S-MD": { sku: "IQ-IN-S-MD", label: "Cushioned · Neutral Arch", arch: "Neutral Arch", feel: "Cushioned", summary: "Balanced all-day cushioning and breathable underfoot ventilation for neutral feet." },
+    "IQ-IN-S-HI": { sku: "IQ-IN-S-HI", label: "Cushioned · High Arch", arch: "High Arch", feel: "Cushioned", summary: "Elevated arch contact with softer forefoot & heel relief for high-arched feet." },
+    "IQ-IN-F-LO": { sku: "IQ-IN-F-LO", label: "Structured · Low Arch", arch: "Low Arch", feel: "Structured", summary: "Reinforced medial lattice stabilization for flat arches under standing or sport loads." },
+    "IQ-IN-F-MD": { sku: "IQ-IN-F-MD", label: "Structured · Neutral Arch", arch: "Neutral Arch", feel: "Structured", summary: "Crisp midfoot control and responsive heel-to-toe energy return for active gait." },
+    "IQ-IN-F-HI": { sku: "IQ-IN-F-HI", label: "Structured · High Arch", arch: "High Arch", feel: "Structured", summary: "Firm structural cradle supporting elevated arches during athletic impact." }
+  };
+
   function pillowProfile(){
     const A = answers.pillow;
-    const l = (A.posture ? {side:1, back:-1, mix:0}[A.posture] : 0) + (A.build ? {narrow:-1, average:0, broad:1}[A.build] : 0);
-    const loft = l >= 2 ? "High" : l <= -2 ? "Low" : l === 1 ? "Mid-high" : l === -1 ? "Mid-low" : "Mid";
-    const feel = A.feel ? (A.feel === "soft" ? "Soft" : "Firm") : "—";
-    const mode = { side:"Side-sleep", back:"Back-sleep", mix:"Dual back & side" }[A.posture] || "—";
-    const code = "IQC-P" + ({High:"H","Mid-high":"MH",Mid:"M","Mid-low":"ML",Low:"L"}[loft]) + "-" + (A.feel ? A.feel[0].toUpperCase() : "·") + ({side:"S", back:"B", mix:"D"}[A.posture] || "·");
-    return { loft, feel, mode, code, l };
+    const score = (A.posture ? { side: 1, back: -1, mix: 0 }[A.posture] : 0) + (A.build ? { narrow: -1, average: 0, broad: 1 }[A.build] : 0);
+    const loftKey = score <= -1 ? "LO" : score >= 1 ? "HI" : "MD";
+    const feelKey = A.feel === "firm" ? "F" : "S";
+    const skuCode = (A.posture || A.build || A.feel) ? ("IQ-CP-" + feelKey + "-" + loftKey) : "IQ-CP-·-·";
+    const skuObj = PILLOW_SKUS[skuCode] || { sku: skuCode, label: "—", loft: loftKey === "LO" ? "Low Loft" : loftKey === "HI" ? "High Loft" : "Medium Loft", feel: A.feel ? (A.feel === "firm" ? "Firm" : "Soft") : "—", summary: "" };
+    const mode = { side: "Side-sleep", back: "Back-sleep", mix: "Dual back & side" }[A.posture] || "—";
+    return { loft: skuObj.loft, feel: A.feel ? skuObj.feel : "—", mode, code: skuCode, skuObj, l: score };
   }
+
   function insoleProfile(){
     const A = answers.insole;
-    const arch = { low:"Firm structural arch", neutral:"Balanced arch support", high:"Cradled high-arch support" }[A.arch] || "—";
-    const heel = { sport:"Maximum heel shock absorption", stand:"Sustained heel cushioning", walk:"Everyday heel cushioning" }[A.activity] || "—";
-    const fore = { fore:"Extra forefoot decompression", all:"Balanced forefoot rebound", arch:"Forefoot rebound", heel:"Forefoot rebound" }[A.focus] || "—";
-    const code = "IQC-I" + ({low:"L", neutral:"N", high:"H"}[A.arch] || "·") + "-" + ({walk:"W", stand:"S", sport:"R"}[A.activity] || "·") + ({arch:"A", heel:"H", fore:"F", all:"B"}[A.focus] || "·");
-    return { arch, heel, fore, code };
+    const archKey = { low: "LO", neutral: "MD", high: "HI" }[A.arch] || "MD";
+    const isStructured = (A.activity === "sport" || A.focus === "arch" || A.arch === "low");
+    const feelKey = isStructured ? "F" : "S";
+    const skuCode = (A.arch || A.activity || A.focus) ? ("IQ-IN-" + feelKey + "-" + archKey) : "IQ-IN-·-·";
+    const skuObj = INSOLE_SKUS[skuCode] || { sku: skuCode, label: "—", arch: "—", feel: "—", summary: "" };
+    const arch = { low: "Firm structural low-arch support", neutral: "Balanced neutral arch support", high: "Cradled high-arch support" }[A.arch] || "—";
+    const heel = { sport: "Maximum heel shock absorption", stand: "Sustained heel cushioning", walk: "Everyday heel cushioning" }[A.activity] || "—";
+    const fore = { fore: "Extra forefoot decompression", all: "Balanced forefoot rebound", arch: "Forefoot rebound", heel: "Forefoot rebound" }[A.focus] || "—";
+    return { arch, heel, fore, code: skuCode, skuObj };
+  }
+
+  const FIT_HERO_COPY = {
+    pillow: {
+      kicker: "Tier 1 Personalized Fit Matching · Contour Pillow",
+      h1: "Match your sleep posture to 1 of 6 Precision-Matched Pillow Configurations.",
+      lead: "Answer 5 quick questions on sleep posture, shoulder build, firmness preference, bedroom climate, and neck tension to unlock your exact Contour Pillow SKU — ready to order with no 3D scan required.",
+      factors: ["01 · Sleep posture", "02 · Shoulder frame", "03 · Lattice firmness", "04 · Bedroom climate", "05 · Neck & rest sensitivity"],
+      tier1: "Tier 1 · Personalized Fit Matching — 5-factor sleep assessment mapped strictly to 6 Precision-Matched Contour Pillow SKUs (Soft/Firm × Low/Medium/High loft).",
+      tier2: "Tier 2 · Bespoke 1-to-1 3D Scan — Optional clinical or partner cervical contour scan for one-of-one lattice geometry."
+    },
+    insole: {
+      kicker: "Tier 1 Personalized Fit Matching · 3D Arch Insoles",
+      h1: "Match your arch & gait to 1 of 6 Precision-Matched Insole Configurations.",
+      lead: "Answer 5 quick questions on arch height, daily activity, pressure focus, footwear climate, and foot sensitivity to unlock your exact 3D Insole SKU — ready to order in your shoe size with no 3D foot scan required.",
+      factors: ["01 · Arch height", "02 · Daily activity & impact", "03 · Plantar pressure focus", "04 · Footwear climate", "05 · Foot routine & sensitivity"],
+      tier1: "Tier 1 · Personalized Fit Matching — 5-factor foot & gait assessment mapped strictly to 6 Precision-Matched Insole SKUs (Cushioned/Structured × Low/Neutral/High arch). No 3D scan required.",
+      tier2: "Tier 2 · Bespoke 1-to-1 3D Foot Scan — Optional upgrade for asymmetric arches, clinical foot conditions, or bespoke millimeter-exact plantar geometry via our clinic partner network."
+    }
+  };
+
+  function syncHeroContext(p){
+    const c = FIT_HERO_COPY[p];
+    if (!c) return;
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("fitHeroKicker", c.kicker);
+    set("fitHeroH1", c.h1);
+    set("fitHeroLead", c.lead);
+    set("fitHeroTier1", c.tier1);
+    set("fitHeroTier2", c.tier2);
+    const fac = document.getElementById("fitHeroFactors");
+    if (fac) fac.innerHTML = c.factors.map(f => "<span>" + f + "</span>").join("");
   }
 
   function updateLive(){
@@ -532,20 +592,20 @@ function setupScroll(){
       diagram.innerHTML = pillowDiagram();
       liveCode.textContent = p.code;
       liveSpecs.innerHTML =
+        '<div><dt>Matched SKU (6 total)</dt><dd>' + p.code + '</dd></div>' +
         '<div><dt>Cervical loft</dt><dd>' + (A.posture || A.build ? p.loft : "—") + '</dd></div>' +
-        '<div><dt>Contour mode</dt><dd>' + p.mode + '</dd></div>' +
         '<div><dt>Lattice feel</dt><dd>' + p.feel + '</dd></div>';
     } else {
       const p = insoleProfile();
       diagram.innerHTML = insoleDiagram();
       liveCode.textContent = p.code;
       liveSpecs.innerHTML =
+        '<div><dt>Matched SKU (6 total)</dt><dd>' + p.code + '</dd></div>' +
         '<div><dt>Arch zone</dt><dd>' + p.arch + '</dd></div>' +
-        '<div><dt>Heel zone</dt><dd>' + p.heel + '</dd></div>' +
-        '<div><dt>Forefoot zone</dt><dd>' + p.fore + '</dd></div>';
+        '<div><dt>Heel &amp; gait</dt><dd>' + p.heel + '</dd></div>';
     }
     revealBtn.disabled = n < total();
-    liveHint.textContent = n < total() ? (n === 0 ? "Tap the cards — your profile updates instantly." : (total() - n) + " more tap" + (total() - n > 1 ? "s" : "") + " to unlock your matched result.") : "Your profile is ready.";
+    liveHint.textContent = n < total() ? (n === 0 ? "Tap the cards — your profile updates instantly." : (total() - n) + " more tap" + (total() - n > 1 ? "s" : "") + " to unlock your matched SKU.") : "Your precision-matched SKU is ready.";
     if (n < total()) revealBtn.classList.remove("ready");
     if (!resultEl.hidden && n === total()) renderResult(false);
     if (n < total() && !resultEl.hidden) { resultEl.hidden = true; }
@@ -557,42 +617,69 @@ function setupScroll(){
   function renderResult(scroll){
     const A = answers[product];
     let html = "";
+    let matchedSku = "";
+    let pdpUrl = ROOT_PREFIX + (product === "pillow" ? "products/contour-pillow/" : "products/insoles/");
     if (product === "pillow") {
       const p = pillowProfile();
+      matchedSku = p.code;
       const neckStiff = p.feel === "Firm" ? 88 : 70, headSoft = p.feel === "Soft" ? 28 : 46;
       html = '<div class="bp" data-code="' + p.code + '">' +
-        '<div class="bp-top"><div><p class="eyebrow">Personalized Fit Matching · Result</p><h3>' + p.loft + ' cervical loft · ' + p.feel + ' lattice</h3>' +
-        '<p class="bp-sub">Personalized for ' + {side:"side sleepers", back:"back sleepers", mix:"combination sleepers"}[A.posture] + ' with a ' + A.build + ' shoulder build.</p></div>' +
-        '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
+        '<div class="bp-top"><div><p class="eyebrow">Tier 1 · Personalized Fit Matching Result</p><h3>' + p.skuObj.label + ' — ' + p.code + '</h3>' +
+        '<p class="bp-sub">' + p.skuObj.summary + ' Matched for ' + {side:"side sleepers", back:"back sleepers", mix:"combination sleepers"}[A.posture] + ' with a ' + A.build + ' shoulder frame.</p></div>' +
+        '<div class="bp-code"><span>Precision-Matched SKU</span><strong>' + p.code + '</strong></div></div>' +
         '<div class="bp-grid"><div class="bp-visual">' + pillowDiagram() + '</div><div class="bp-detail">' +
-        zoneBars([["Neck zone", p.feel === "Firm" ? "Firm support" : "Supportive", neckStiff], ["Head cradle", p.feel === "Soft" ? "Soft cradle" : "Balanced cradle", headSoft], ["Airflow", "Open lattice", 80]]) +
-        specRows([["Contour mode", p.mode + " profile · high &amp; low zones"], ["Firmness", p.feel + " (Soft / Firm options)"], ["Size", "600 × 400 × 150 mm"], ["Weight", "2.2 kg"], ["Climate & thermal feel", {warm:"Warm or humid · prioritize open-cell airflow", cool:"Cool or dry · balanced airflow", mild:"Mild / varies · adaptable comfort"}[A.climate] || "—"], ["Daily strain & sensitivity", {screen:"Desk & screens · targeted cervical unloading", light:"Light sleeper · softer head cradle", heat:"Sleeps warm · open-cell airflow", steady:"Generally settled · balanced zones"}[A.strain] || "—"], ["Care", "Cover zips off · lattice rinses clean"], ["Included", "Matching pillowcase"]]) +
+        zoneBars([["Neck zone", p.feel === "Firm" ? "Firm support" : "Supportive", neckStiff], ["Head cradle", p.feel === "Soft" ? "Soft cradle" : "Balanced cradle", headSoft], ["Airflow", "Open lattice", 85]]) +
+        specRows([
+          ["Matched SKU", p.code + " (1 of 6 Precision-Matched Configurations)"],
+          ["Delivery tier", "Tier 1 Standard Matched Fit · No 3D scan required"],
+          ["Contour & loft", p.mode + " · " + p.loft + " · " + p.feel + " lattice"],
+          ["Dimensions & weight", "600 × 400 × 150 mm · 2.2 kg"],
+          ["Climate note", {warm:"Warm or humid · open-cell airflow prioritized", cool:"Cool or dry · balanced airflow", mild:"Mild / varies · adaptable comfort"}[A.climate] || "—"],
+          ["Pricing & delivery", "Pricing available upon regional launch · Standard return & exchange policy applies"],
+          ["Product page", '<a href="' + pdpUrl + '">View Contour Pillow full specifications →</a>']
+        ]) +
         '</div></div>';
     } else {
       const p = insoleProfile();
+      matchedSku = p.code;
       html = '<div class="bp" data-code="' + p.code + '">' +
-        '<div class="bp-top"><div><p class="eyebrow">Personalized Fit Matching · Result</p><h3>' + p.arch + '</h3>' +
-        '<p class="bp-sub">Personalized for a ' + {low:"low / flat", neutral:"neutral", high:"high"}[A.arch] + ' arch, ' + {walk:"everyday walking", stand:"long hours standing", sport:"sport &amp; running"}[A.activity] + '.</p></div>' +
-        '<div class="bp-code"><span>Blueprint code</span><strong>' + p.code + '</strong></div></div>' +
+        '<div class="bp-top"><div><p class="eyebrow">Tier 1 · Personalized Fit Matching Result</p><h3>' + p.skuObj.label + ' — ' + p.code + '</h3>' +
+        '<p class="bp-sub">' + p.skuObj.summary + ' Matched for a ' + {low:"low / flat", neutral:"neutral", high:"high"}[A.arch] + ' arch during ' + {walk:"everyday walking", stand:"long hours standing", sport:"sport &amp; running"}[A.activity] + '.</p></div>' +
+        '<div class="bp-code"><span>Precision-Matched SKU</span><strong>' + p.code + '</strong></div></div>' +
         '<div class="bp-grid"><div class="bp-visual bp-visual-insole">' + insoleDiagram() + '</div><div class="bp-detail">' +
-        zoneBars([["Arch", p.arch.replace(" support",""), A.arch === "low" ? 90 : A.arch === "high" ? 70 : 76], ["Heel", p.heel, A.activity === "sport" ? 62 : 50], ["Forefoot", p.fore, A.focus === "fore" ? 30 : 42]]) +
-        specRows([["Zoning", "Firm arch · cushioned heel · decompressed forefoot"], ["Structure", "Elastic open lattice · rebounds, resists collapse"], ["Material", "TPU soft rubber · hardness options"], ["Skin safety", "Irritation · sensitization · cytotoxicity tested"], ["Fit", "Matched from 6 precision-matched configurations"], ["Climate & thermal feel", {warm:"Warm or humid · prioritize open-lattice ventilation", cool:"Cool or dry · balanced ventilation", mild:"Mild / varies · adaptable comfort"}[answers.insole.climate] || "—"], ["Daily routine & sensitivity", {stand:"Long hours on feet · sustained cushioning", heat:"Feet run warm · open lattice airflow", sens:"Sensitive feet · softer surface feel", steady:"Generally settled · balanced zones"}[answers.insole.quality] || "—"], ["Size &amp; weight", "Made to your foot scan"]]) +
+        zoneBars([["Arch zone", p.skuObj.arch, A.arch === "low" ? 90 : A.arch === "high" ? 72 : 78], ["Heel zone", p.heel, A.activity === "sport" ? 68 : 54], ["Forefoot", p.fore, A.focus === "fore" ? 32 : 44]]) +
+        specRows([
+          ["Matched SKU", p.code + " (1 of 6 Precision-Matched Configurations)"],
+          ["Delivery tier", "Tier 1 Standard Matched Fit · Ready to order in your shoe size (no 3D foot scan required)"],
+          ["Zoning & structure", "Multi-density open TPU lattice · firm arch · cushioned heel · flexible forefoot"],
+          ["Skin-contact safety", "Irritation · sensitization · cytotoxicity evaluated"],
+          ["Footwear climate", {warm:"Warm or humid · open underside airflow prioritized", cool:"Cool or dry · balanced ventilation", mild:"Mild / varies · adaptable comfort"}[A.climate] || "—"],
+          ["Pricing & delivery", "Pricing available upon regional launch · Standard EU/US shoe-size exchange policy applies"],
+          ["Product page", '<a href="' + pdpUrl + '">View 3D Custom Insoles full specifications →</a>']
+        ]) +
         '</div></div>';
     }
+    const tier2Text = product === "insole"
+      ? "Have noticeably asymmetric left/right arches, persistent plantar discomfort, or a podiatrist recommendation? Upgrade to Tier 2 Bespoke 1-to-1 3D Plantar Scan Customization through our clinic &amp; specialist partner network."
+      : "Want a one-of-one cervical lattice sculpted point-by-point from your own 3D contour scan? Explore Tier 2 Bespoke 1-to-1 3D Scan Customization through our clinic &amp; specialist partner network.";
+
     html += '<div class="bp-convert">' +
-      '<div class="bp-path bp-path-personal"><span class="bp-k">Personal · For you</span><h4>Make this fit yours.</h4>' +
-        '<form class="bp-form" novalidate><label class="sr-only" for="bpEmail">Email</label><input id="bpEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>' +
-        '<div class="bp-actions"><button type="submit" class="btn btn-dark" data-intent="reserve">Reserve my matched configuration</button><button type="button" class="btn btn-ghost" data-intent="save">Save my matched result</button><button type="button" class="btn btn-ghost" data-intent="guide">Request 1-on-1 fitting guidance</button></div>' +
+      '<div class="bp-path bp-path-personal"><span class="bp-k">Step 4 · Order Inquiry &amp; Fit Confirmation</span><h4>Reserve ' + matchedSku + ' or request pricing &amp; availability.</h4>' +
+        '<form class="bp-form" novalidate><label class="sr-only" for="bpEmail">Email</label><input id="bpEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email for pricing &amp; availability" required>' +
+        '<div class="bp-actions"><button type="submit" class="btn btn-dark" data-intent="reserve">Request pricing &amp; reserve ' + matchedSku + '</button><button type="button" class="btn btn-ghost" data-intent="save">Save my matched SKU</button><a class="btn btn-ghost" href="' + pdpUrl + '">View product details</a></div>' +
         '<p class="bp-msg" role="status"></p></form></div>' +
-      '<div class="bp-path bp-path-b2b"><span class="bp-k">Clinic · Retail · Brand partner</span><h4>Bring IQCradle fitting to your clients.</h4>' +
-        '<div class="bp-actions"><button type="button" class="btn btn-light" data-partner="clinic">Request clinic scanner &amp; sample kit</button><button type="button" class="btn btn-outline-light" data-partner="wholesale">Wholesale inquiry</button></div></div>' +
+      '<div class="bp-path bp-path-b2b"><span class="bp-k">Clinic · Retail · Brand Partner</span><h4>Bring IQCradle fitting to your clients.</h4>' +
+        '<div class="bp-actions"><a class="btn btn-light" href="' + ROOT_PREFIX + 'partners/#become-partner">Request clinic scanner &amp; sample kit</a><a class="btn btn-outline-light" href="' + ROOT_PREFIX + 'partners/#distributors">Global partner inquiry</a></div></div>' +
       '</div>' +
-      '<div class="bp-tier2"><span class="bp-k">Tier 2 · Bespoke</span><h4>Looking for True Bespoke 1-to-1 3D Scan Customization?</h4><p>This result is Personalized Fit Matching: your 5-factor assessment matched to one of 6 Precision-Matched Configurations. For a one-of-one lattice generated point-by-point from your own 3D scan, our clinical and partner scanning network offers Bespoke 1-to-1 3D Scan Customization.</p><a class="btn btn-dark btn-sm" href="partners.html">Explore bespoke 3D scanning <span aria-hidden="true">→</span></a></div>' +
-      '<div class="bp-foot"><button type="button" class="bp-retake" id="bpRetake">↺ Start over</button><span>Questions about your fit? Email support@iqcradle.com.</span></div>' +
+      '<div class="bp-tier2"><span class="bp-k">Tier 2 · Optional Bespoke Upgrade</span><h4>Need Bespoke 1-to-1 3D Scan Customization?</h4><p>' + tier2Text + '</p><a class="btn btn-dark btn-sm" href="' + ROOT_PREFIX + 'partners/#clinics">Book a 3D scan consultation <span aria-hidden="true">→</span></a></div>' +
+      '<div class="bp-foot"><button type="button" class="bp-retake" id="bpRetake">↺ Re-assess fit</button><span>Questions? Visit <a href="' + ROOT_PREFIX + 'support/">Support</a> or email support@iqcradle.com.</span></div>' +
       '</div>';
     resultEl.innerHTML = html;
     resultEl.hidden = false;
     bindResult();
+    if (window.IQCradleFitProfile) {
+      window.IQCradleFitProfile.saveLocalSummary(product, matchedSku);
+    }
     if (scroll !== false) setTimeout(() => resultEl.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}), 60);
   }
 
@@ -607,26 +694,21 @@ function setupScroll(){
       e.preventDefault();
       if (!ok()) return need();
       msg.className = "bp-msg ok";
-      msg.innerHTML = "✓ Reservation request confirmed for <b>" + code + "</b>. We'll contact " + input.value.trim().replace(/[<>&]/g, "") + " to confirm your matched configuration.";
-    });
-    form.querySelector('[data-intent="guide"]').addEventListener("click", () => {
-      if (!ok()) return need();
-      msg.className = "bp-msg ok";
-      msg.innerHTML = "✓ 1-on-1 fitting guidance requested for <b>" + code + "</b>. A fitting specialist will follow up by email.";
+      msg.innerHTML = "✓ Availability &amp; pricing request logged for <b>" + code + "</b>. We'll contact " + input.value.trim().replace(/[<>&]/g, "") + " with regional delivery details.";
     });
     form.querySelector('[data-intent="save"]').addEventListener("click", () => {
-      const lines = ["IQCradle Personalized Fit Matching", "Product: " + DATA[product].label, "Blueprint code: " + code];
+      const lines = ["IQCradle Personalized Fit Matching (Tier 1)", "Product: " + DATA[product].label, "Matched SKU: " + code];
       resultEl.querySelectorAll(".bp-specs div").forEach(d => lines.push(d.querySelector("dt").textContent + ": " + d.querySelector("dd").textContent));
       lines.push("", "The intelligence is in the fit.");
       try {
         const blob = new Blob([lines.join("\n")], { type: "text/plain" });
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = "IQCradle-Fit-Blueprint-" + code + ".txt";
+        a.href = URL.createObjectURL(blob); a.download = "IQCradle-Matched-SKU-" + code + ".txt";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       } catch (e) {}
       msg.className = "bp-msg ok";
-      msg.innerHTML = "✓ Blueprint <b>" + code + "</b> saved to your device.";
+      msg.innerHTML = "✓ Matched SKU summary <b>" + code + "</b> saved to your device.";
     });
     resultEl.querySelector("#bpRetake").addEventListener("click", () => {
       answers[product] = {};
@@ -643,22 +725,26 @@ function setupScroll(){
     product = p;
     root.dataset.product = p;
     tabs.forEach(t => { const on = t.dataset.fbProduct === p; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
+    syncHeroContext(p);
     resultEl.hidden = true;
     renderSteps(); updateLive();
-    if (scroll) document.getElementById("fit").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+    if (scroll) {
+      const target = document.getElementById("fit") || root;
+      target.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+    }
   }
   tabs.forEach(t => t.addEventListener("click", () => setProduct(t.dataset.fbProduct, false)));
 
   document.querySelectorAll("[data-fit]").forEach(el => el.addEventListener("click", e => {
-    if (!document.getElementById("fitBuilder")) return; // other pages follow the link to fit.html
+    if (!document.getElementById("fitBuilder")) return;
     e.preventDefault();
-    const menu = document.getElementById("menu");
     setProduct(el.dataset.fit, true);
   }));
 
   const fitParam = new URLSearchParams(location.search).get("fit");
-  setProduct(fitParam && DATA[fitParam] ? fitParam : "pillow", false);
-  window.__iqFit = { setProduct, answers, renderResult };
+  const defaultProd = root.dataset.defaultProduct || "pillow";
+  setProduct(fitParam && DATA[fitParam] ? fitParam : defaultProd, false);
+  window.__iqFit = { setProduct, answers, renderResult, PILLOW_SKUS, INSOLE_SKUS };
 })();
 
 /* ---------- wash: fine rain, wet sheen and micro-droplets drawn on canvas (req 36) ---------- */
@@ -1338,5 +1424,72 @@ function setupScroll(){
     }
     if (err) err.textContent = "";
     if (ok) ok.hidden = false;
+  });
+})();
+
+
+/* ---------- v2 Interactive Helpers (PDP gallery, Filters, Regions, B2B/B2C forms) ---------- */
+(function(){
+  // PDP thumbnail switcher
+  document.querySelectorAll(".pdp-thumb").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".pdp-gallery");
+      const mainImg = wrap && wrap.querySelector(".pdp-main-img img");
+      const thumbImg = btn.querySelector("img");
+      if (!mainImg || !thumbImg) return;
+      mainImg.src = thumbImg.src;
+      mainImg.alt = thumbImg.alt;
+      wrap.querySelectorAll(".pdp-thumb").forEach(x => x.classList.toggle("active", x === btn));
+    });
+  });
+
+  // Guides & White Papers category filters
+  document.querySelectorAll(".filter-pills").forEach(bar => {
+    const targetSel = bar.dataset.target;
+    const cards = targetSel ? [...document.querySelectorAll(targetSel)] : [];
+    bar.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const val = pill.dataset.filter || "all";
+        bar.querySelectorAll(".filter-pill").forEach(x => {
+          const on = x === pill;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+        cards.forEach(card => {
+          const cat = card.dataset.cat || "";
+          card.hidden = (val !== "all" && cat !== val);
+        });
+      });
+    });
+  });
+
+  // Support multi-region policy selector
+  const regTabs = [...document.querySelectorAll(".region-tab[data-region]")];
+  const regPanels = [...document.querySelectorAll(".region-panel[data-region-panel]")];
+  if (regTabs.length && regPanels.length) {
+    regTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const code = tab.dataset.region;
+        regTabs.forEach(t => t.classList.toggle("active", t === tab));
+        regPanels.forEach(p => { p.hidden = p.dataset.regionPanel !== code; });
+      });
+    });
+  }
+
+  // B2B Partner, B2C Support & Order Tracking forms
+  document.querySelectorAll("form[data-channel]").forEach(form => {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const ch = form.dataset.channel;
+      const msg = form.querySelector(".v2-form-msg");
+      if (!msg) return;
+      if (ch === "b2b-partner") {
+        msg.textContent = "✓ B2B partner inquiry received. Our Global Partnerships team (sales@iqcradle.com) will respond within 2 business days.";
+      } else if (ch === "order-track") {
+        msg.textContent = "Order tracking portal activates at regional commercial launch. For existing dispatch inquiries, email support@iqcradle.com.";
+      } else {
+        msg.textContent = "✓ Support inquiry received. Our Customer Care team (support@iqcradle.com) will reply shortly.";
+      }
+    });
   });
 })();

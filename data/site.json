@@ -1,0 +1,110 @@
+{
+  "brand": "IQCradle",
+  "positioning": "Personalized Ergonomics Technology",
+  "slogans": {
+    "hero": "Intelligent Support. Natural Comfort.",
+    "philosophy": "The intelligence is in the fit.",
+    "pillowAd": "Cradle Your Head. Rest Your Mind."
+  },
+  "baseUrl": "https://openfar-os.github.io/pillow-brand-preview",
+  "productionUrl": "https://iqcradle.com",
+  "hq": "Singapore",
+  "emails": {
+    "general": "info@iqcradle.com",
+    "sales": "sales@iqcradle.com",
+    "support": "support@iqcradle.com"
+  },
+  "nav": [
+    {
+      "id": "products",
+      "label": "Products",
+      "href": "products/",
+      "num": "01",
+      "sub": [
+        {
+          "label": "Contour Pillow",
+          "href": "products/contour-pillow/"
+        },
+        {
+          "label": "Custom 3D Insoles",
+          "href": "products/insoles/"
+        },
+        {
+          "label": "Seat Cushions",
+          "href": "products/seat-cushion/"
+        },
+        {
+          "label": "Spinal Braces",
+          "href": "products/spinal-braces/"
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "label": "3D Studio",
+      "href": "3d-studio/",
+      "num": "02"
+    },
+    {
+      "id": "technology",
+      "label": "Technology",
+      "href": "technology/",
+      "num": "03",
+      "sub": [
+        {
+          "label": "Lattice Engineering",
+          "href": "technology/lattice/"
+        },
+        {
+          "label": "Materials & Safety",
+          "href": "technology/materials/"
+        }
+      ]
+    },
+    {
+      "id": "white-papers",
+      "label": "White Papers",
+      "href": "white-papers/",
+      "num": "04"
+    },
+    {
+      "id": "guides",
+      "label": "Guides",
+      "href": "guides/",
+      "num": "05"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "about/",
+      "num": "06"
+    },
+    {
+      "id": "partners",
+      "label": "Global Partners",
+      "href": "partners/",
+      "num": "07"
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "href": "support/",
+      "num": "08",
+      "sub": [
+        {
+          "label": "Shipping & Delivery",
+          "href": "shipping/"
+        },
+        {
+          "label": "Returns & Exchanges",
+          "href": "returns/"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "id": "fit",
+    "label": "Find Your Fit",
+    "href": "fit/"
+  }
+}

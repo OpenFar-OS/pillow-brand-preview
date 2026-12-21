@@ -1,0 +1,48 @@
+{
+  "enabled": false,
+  "defaultLocale": "en",
+  "locales": [
+    {
+      "code": "en",
+      "hreflang": "x-default",
+      "pathPrefix": "",
+      "label": "Global (English)",
+      "active": true
+    },
+    {
+      "code": "en-SG",
+      "hreflang": "en-SG",
+      "pathPrefix": "/sg/",
+      "label": "Singapore (English)",
+      "active": false
+    },
+    {
+      "code": "en-US",
+      "hreflang": "en-US",
+      "pathPrefix": "/us/",
+      "label": "United States (English)",
+      "active": false
+    },
+    {
+      "code": "en-GB",
+      "hreflang": "en-GB",
+      "pathPrefix": "/uk/",
+      "label": "United Kingdom (English)",
+      "active": false
+    },
+    {
+      "code": "ja-JP",
+      "hreflang": "ja-JP",
+      "pathPrefix": "/jp/",
+      "label": "Japan (日本語)",
+      "active": false
+    },
+    {
+      "code": "de-DE",
+      "hreflang": "de-DE",
+      "pathPrefix": "/de/",
+      "label": "Germany (Deutsch)",
+      "active": false
+    }
+  ]
+}

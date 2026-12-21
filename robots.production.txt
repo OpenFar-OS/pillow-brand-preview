@@ -1,0 +1,37 @@
+# IQCradle Production Robots Policy (for https://iqcradle.com/)
+# Explicitly permits search discovery & AI retrieval while keeping model training (GPTBot) separately configurable
+# and protecting private user/scan/order routes.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+# Model training crawler configured separately from ChatGPT Search (OAI-SearchBot)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+Sitemap: https://iqcradle.com/sitemap.xml

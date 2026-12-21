@@ -1,0 +1,961 @@
+{
+  "categories": [
+    {
+      "id": "everyday",
+      "title": "Everyday Comfort",
+      "eyebrow": "Category 01 · Personal Ergonomics",
+      "summary": "Precision-printed zoned-lattice support designed for nightly sleep, daily walking, and sustained seated posture.",
+      "items": [
+        "contour-pillow",
+        "insoles",
+        "seat-cushion"
+      ],
+      "reserved": [
+        {
+          "id": "lumbar-support",
+          "name": "Lumbar Support",
+          "badge": "In Development · Planned Release",
+          "summary": "Open-cell parametric lumbar support engineered to maintain natural lower-spine lordosis across office seating and long-distance travel."
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Clinical & Mobility",
+      "eyebrow": "Category 02 · Orthotic & Specialist Systems",
+      "summary": "Patient-specific 3D-scanned support structures fabricated from biocompatible polymers and fitted alongside orthopedic and rehabilitation specialists.",
+      "items": [
+        "spinal-braces",
+        "external-fixation",
+        "prosthetics"
+      ],
+      "reserved": []
+    }
+  ],
+  "products": [
+    {
+      "slug": "contour-pillow",
+      "category": "everyday",
+      "flagship": true,
+      "name": "IQCradle Contour Pillow",
+      "shortName": "Contour Pillow",
+      "slogan": "Cradle Your Head. Rest Your Mind.",
+      "eyebrow": "Everyday Comfort · Sleep Biomechanics",
+      "heroImage": "assets/pillow-open.webp",
+      "altImage": "assets/pillow-closed.webp",
+      "heroAlt": "IQCradle 3D-printed zoned-lattice contour pillow with knitted cover partly unzipped showing the open lattice core",
+      "studioProduct": "pillow",
+      "fitUrl": "fit/pillow/",
+      "summary": "A continuous, glue-free 3D-printed spiral lattice pillow combining a softer occipital head cradle with a higher-density cervical bolster — breathable through every cell and fully rinsable under running water.",
+      "commerce": {
+        "pricingLabel": "Pricing available upon regional launch",
+        "availabilityLabel": "Request pricing & availability",
+        "currencySlot": "Configurable per region (SGD / USD / EUR / GBP / JPY / AUD)",
+        "deliverySlot": "Tier 1 matched configurations dispatch from regional hubs; Tier 2 bespoke 1-to-1 builds follow 3D scan approval.",
+        "skuCount": 6,
+        "tier": "Tier 1 (6 Precision-Matched Configurations) & Tier 2 (Bespoke 1-to-1 via 3D Scan)"
+      },
+      "quickSpecs": [
+        {
+          "label": "Dimensions",
+          "value": "600 × 400 × 150 mm"
+        },
+        {
+          "label": "Weight",
+          "value": "2.2 kg"
+        },
+        {
+          "label": "Configurations",
+          "value": "6 (Soft / Firm × Low / Mid / High)"
+        },
+        {
+          "label": "Care",
+          "value": "Zip-off cover · rinsable core"
+        }
+      ],
+      "sellingPoints": [
+        {
+          "title": "Zoned Cervical & Occipital Architecture",
+          "body": "Printed as one continuous structure with a higher-density raised neck bolster and a gentler central head cradle — zero glue seams and zero uneven foam transitions."
+        },
+        {
+          "title": "Open-Cell Micro-Climate Airflow",
+          "body": "Thousands of interconnected spiral lattice pores allow heat and humidity to vent freely through the entire pillow rather than trapping warmth against the skin."
+        },
+        {
+          "title": "Fully Washable Core & Cover",
+          "body": "Unzip the breathable knitted outer cover for gentle washing, and rinse the elastomeric lattice core directly under running water; it drains and dries rapidly."
+        },
+        {
+          "title": "Long-Term Elastic Rebound",
+          "body": "Engineered elastomeric lattice filaments recover immediately as you change sleep positions, resisting the permanent sag and heat-softening of conventional memory foam."
+        }
+      ],
+      "scenarios": [
+        {
+          "title": "Side Sleepers",
+          "body": "Bridges the shoulder-to-neck gap with calibrated Medium or High cervical loft so the cervical spine stays level rather than tilting downward."
+        },
+        {
+          "title": "Back Sleepers",
+          "body": "Supports natural cervical lordosis on the raised front bolster while the recessed head cradle prevents the chin from being pushed toward the chest."
+        },
+        {
+          "title": "Warm & Humid Climates",
+          "body": "Eliminates heat build-up through continuous open-cell ventilation — ideal for tropical nights or sleepers who wake warm on foam."
+        },
+        {
+          "title": "Desk & Screen Recovery",
+          "body": "Provides consistent overnight cervical unloading for people carrying daytime neck tension from prolonged laptop and mobile posture."
+        }
+      ],
+      "structureZones": [
+        {
+          "zone": "Zone 01 · Raised Cervical Bolster",
+          "density": "Higher lattice density",
+          "role": "Follows the curve of the neck (C1–C7) to prevent collapse and hold neutral alignment."
+        },
+        {
+          "zone": "Zone 02 · Recessed Occipital Cradle",
+          "density": "Softer elastic matrix",
+          "role": "Distributes skull weight gently across hundreds of contact nodes without pressure peaks."
+        },
+        {
+          "zone": "Zone 03 · Lateral Side-Sleep Wings",
+          "density": "Balanced transition stiffness",
+          "role": "Stabilizes shoulder-to-ear height when rolling from back to side during the night."
+        },
+        {
+          "zone": "Zone 04 · Open Airflow Base",
+          "density": "High-porosity venting grid",
+          "role": "Accelerates downward moisture and heat release while keeping the pillow anchored on the mattress."
+        }
+      ],
+      "fitComparison": {
+        "tier1": "Tier 1 — Personalized Fit Matching: Complete our 5-factor online assessment (posture, shoulder frame, firmness preference, climate, daily neck strain) to match directly to one of 6 Precision-Matched Configurations (IQ-CP-S/F-LO/MD/HI). No 3D body scan required.",
+        "tier2": "Tier 2 — Bespoke 1-to-1 3D Scan Customization: Available through our clinical and partner scanning network for sleepers requiring custom cervical geometry printed point-by-point from an individual 3D head-and-neck scan."
+      },
+      "configurations": [
+        {
+          "sku": "IQ-CP-S-LO",
+          "feel": "Soft",
+          "loft": "Low Loft",
+          "bestFor": "Back sleepers & narrower shoulder frames seeking a gentler cradle",
+          "dims": "600 × 400 × 150 mm (low contour profile)"
+        },
+        {
+          "sku": "IQ-CP-S-MD",
+          "feel": "Soft",
+          "loft": "Medium Loft",
+          "bestFor": "Combination back/side sleepers & average frames preferring softer feel",
+          "dims": "600 × 400 × 150 mm (balanced contour profile)"
+        },
+        {
+          "sku": "IQ-CP-S-HI",
+          "feel": "Soft",
+          "loft": "High Loft",
+          "bestFor": "Side sleepers & broader frames wanting plush head cradling with elevated neck height",
+          "dims": "600 × 400 × 150 mm (elevated contour profile)"
+        },
+        {
+          "sku": "IQ-CP-F-LO",
+          "feel": "Firm",
+          "loft": "Low Loft",
+          "bestFor": "Back sleepers preferring crisp, structured cervical support",
+          "dims": "600 × 400 × 150 mm (low contour profile)"
+        },
+        {
+          "sku": "IQ-CP-F-MD",
+          "feel": "Firm",
+          "loft": "Medium Loft",
+          "bestFor": "Combination sleepers seeking structured neck hold and rapid rebound",
+          "dims": "600 × 400 × 150 mm (balanced contour profile)"
+        },
+        {
+          "sku": "IQ-CP-F-HI",
+          "feel": "Firm",
+          "loft": "High Loft",
+          "bestFor": "Dedicated side sleepers & broader frames requiring maximum cervical height & stability",
+          "dims": "600 × 400 × 150 mm (elevated contour profile)"
+        }
+      ],
+      "specs": [
+        [
+          "Dimensions",
+          "600 × 400 × 150 mm (L × W × H)"
+        ],
+        [
+          "Weight",
+          "2.2 kg"
+        ],
+        [
+          "Firmness Options",
+          "Soft / Firm (2 calibrated lattice elasticities)"
+        ],
+        [
+          "Loft Profiles",
+          "Low / Medium / High (6 total precision-matched SKUs)"
+        ],
+        [
+          "Structure",
+          "Single-piece continuous 3D-printed spiral lattice, zero adhesive seams"
+        ],
+        [
+          "Core Material",
+          "Resilient elastomeric lattice polymer (skin-contact safety evaluated)"
+        ],
+        [
+          "Cover",
+          "Removable breathable knitted outer cover + matching pillowcase"
+        ],
+        [
+          "Washability",
+          "Core rinses under running water; cover machine-washable on gentle cycle"
+        ],
+        [
+          "Durability Basis",
+          "Long-term cyclic compression and elastic rebound engineering evaluation"
+        ]
+      ],
+      "careSteps": [
+        "Unzip and remove the breathable knitted outer cover.",
+        "Machine wash the cover cold on a gentle cycle with mild detergent; lay flat or line dry.",
+        "Rinse the open-cell lattice core directly under cool or lukewarm running water (mild soap optional for deep cleaning).",
+        "Gently shake out excess water and air-dry in a shaded, ventilated space — avoid high-heat dryers or prolonged direct sunlight."
+      ],
+      "shippingSummary": "Standard Precision-Matched Contour Pillows (Tier 1) are covered by our regional delivery, loft-exchange, and multi-year structural warranty framework. Bespoke 1-to-1 scanned pillows (Tier 2) follow custom manufacturing lead times with specialist fit-calibration coverage.",
+      "faqs": [
+        {
+          "q": "How do I choose between Soft and Firm on the IQCradle Contour Pillow?",
+          "a": "Choose Soft if you prefer a gentler, more enveloping occipital cradle or are a light sleeper sensitive to surface firmness. Choose Firm if you prefer crisp cervical stabilization, carry daytime neck tension, or want higher structural hold under broader shoulders."
+        },
+        {
+          "q": "Are the 6 configurations custom 3D-scanned for each person?",
+          "a": "No. The 6 Precision-Matched Configurations (IQ-CP-S/F-LO/MD/HI) are Tier 1 ready-to-order matched fits selected via our 5-factor online assessment. True Tier 2 bespoke 1-to-1 3D-scanned pillows are available separately through our clinical and partner scanning network."
+        },
+        {
+          "q": "Can I rinse the 3D-printed lattice core under water?",
+          "a": "Yes. Unlike solid memory foam that traps moisture and degrades when wet, the open-cell elastomeric lattice core rinses cleanly under running water and air-dries quickly."
+        },
+        {
+          "q": "Will the lattice leave grid marks on my face?",
+          "a": "No. The pillow is finished with a breathable knitted outer cover that smooths surface contact while preserving open airflow underneath."
+        }
+      ],
+      "relatedGuides": [
+        "pillow-height",
+        "3d-printed-pillow-vs-memory-foam",
+        "pillow-for-side-sleepers",
+        "pillow-care"
+      ],
+      "relatedPapers": [
+        "cervical-lattice-biomechanics",
+        "tpu-lattice-durability"
+      ],
+      "relatedTech": [
+        "technology/lattice/",
+        "technology/materials/"
+      ]
+    },
+    {
+      "slug": "insoles",
+      "category": "everyday",
+      "flagship": true,
+      "name": "IQCradle Custom 3D Insoles",
+      "shortName": "Custom 3D Insoles",
+      "slogan": "Precision under every stride.",
+      "eyebrow": "Everyday Comfort · Plantar & Gait Biomechanics",
+      "heroImage": "assets/prod-insoles.webp",
+      "altImage": "assets/insole-pair-top.webp",
+      "heroAlt": "IQCradle 3D-printed multi-density lattice insole with green structural underside and contoured white top layer",
+      "studioProduct": "insole",
+      "fitUrl": "fit/insoles/",
+      "summary": "Multi-density 3D-printed TPU lattice insoles balancing structured midfoot arch support, impact-absorbing heel cushioning, and flexible forefoot propulsion — available in 6 Precision-Matched Configurations or true Bespoke 1-to-1 3D plantar scan editions.",
+      "commerce": {
+        "pricingLabel": "Pricing available upon regional launch",
+        "availabilityLabel": "Request pricing & availability",
+        "currencySlot": "Configurable per region (SGD / USD / EUR / GBP / JPY / AUD)",
+        "deliverySlot": "Tier 1 matched insole pairs ship from regional hubs; Tier 2 bespoke 1-to-1 pairs are printed after 3D plantar scan capture.",
+        "skuCount": 6,
+        "tier": "Tier 1 (6 Precision-Matched Configurations) & Tier 2 (Bespoke 1-to-1 via 3D Plantar Scan)"
+      },
+      "quickSpecs": [
+        {
+          "label": "Material",
+          "value": "Skin-safe TPU elastomer"
+        },
+        {
+          "label": "Zoning",
+          "value": "Heel · Arch · Forefoot · Rim"
+        },
+        {
+          "label": "Tier 1 SKUs",
+          "value": "6 (Cushioned / Structured × Low / Neutral / High Arch)"
+        },
+        {
+          "label": "Tier 2 Option",
+          "value": "1-to-1 3D plantar scan"
+        }
+      ],
+      "sellingPoints": [
+        {
+          "title": "Multi-Density Lattice Modulation",
+          "body": "Instead of uniform EVA foam that flattens evenly across the whole foot, lattice strut thickness varies continuously from firm medial arch support to soft heel impact absorption."
+        },
+        {
+          "title": "Rebound Without Bottoming Out",
+          "body": "Elastic TPU lattice cells compress smoothly on heel strike and return energy through toe-off, resisting the permanent compression set of standard foam inserts."
+        },
+        {
+          "title": "Underfoot Ventilation & Rinse-Clean Hygiene",
+          "body": "Open underside geometry circulates air inside enclosed athletic and dress shoes and rinses clean under running water to control odor."
+        },
+        {
+          "title": "Two Clear Delivery Pathways",
+          "body": "Choose fast Tier 1 Personalized Fit Matching (6 arch-and-support configurations, no scan required) or upgrade to Tier 2 Bespoke 1-to-1 3D Plantar Scan Customization via our partner clinics."
+        }
+      ],
+      "scenarios": [
+        {
+          "title": "All-Day Standing & Commuting",
+          "body": "Redistributes sustained plantar pressure across the heel and arch to reduce late-day foot fatigue on hard urban floors."
+        },
+        {
+          "title": "Running & Court Sports",
+          "body": "Stabilizes midfoot pronation while cushioning repetitive heel-strike forces without sacrificing forefoot flex."
+        },
+        {
+          "title": "Flat / Low & High Arches",
+          "body": "Matches exact medial arch geometry so flat arches receive structured lift and high arches gain even contact rather than isolated heel/ball pressure."
+        },
+        {
+          "title": "Clinical & Asymmetric Feet",
+          "body": "Tier 2 3D plantar scanning creates left- and right-specific geometry when feet differ in arch height, length, or pressure distribution."
+        }
+      ],
+      "structureZones": [
+        {
+          "zone": "Zone 01 · Heel Impact Cup",
+          "density": "Progressive shock-absorbing lattice",
+          "role": "Centers the calcaneus and softens initial heel-strike impact."
+        },
+        {
+          "zone": "Zone 02 · Midfoot Arch Bolster",
+          "density": "High-density structural lattice",
+          "role": "Supports the longitudinal arch without rigid plastic jabbing."
+        },
+        {
+          "zone": "Zone 03 · Forefoot Flex Matrix",
+          "density": "Low-profile responsive cells",
+          "role": "Decompresses metatarsal heads while flexing naturally at toe-off."
+        },
+        {
+          "zone": "Zone 04 · Breathable Top Layer",
+          "density": "Skin-contact tested textile surface",
+          "role": "Reduces friction, wicks moisture, and integrates cleanly with the TPU core."
+        }
+      ],
+      "fitComparison": {
+        "tier1": "Tier 1 — Personalized Fit Matching: Answer 5 foot-and-gait questions on /fit/insoles/ to match to one of 6 Precision-Matched Insole Configurations (IQ-IN-S/F-LO/MD/HI) in your shoe size. Ready-to-order — no 3D scan required.",
+        "tier2": "Tier 2 — Bespoke 1-to-1 3D Scan Customization: Visit a partner clinic or scanning studio for contactless 3D plantar capture. Each left and right insole is parametrically generated point-by-point for your exact foot contour."
+      },
+      "configurations": [
+        {
+          "sku": "IQ-IN-S-LO",
+          "feel": "Cushioned",
+          "loft": "Low Arch",
+          "bestFor": "Low/flat arches seeking gentle everyday walking comfort & shock absorption",
+          "dims": "Sized by EU / US shoe sizing"
+        },
+        {
+          "sku": "IQ-IN-S-MD",
+          "feel": "Cushioned",
+          "loft": "Neutral Arch",
+          "bestFor": "Neutral arches prioritizing all-day standing softness & heel relief",
+          "dims": "Sized by EU / US shoe sizing"
+        },
+        {
+          "sku": "IQ-IN-S-HI",
+          "feel": "Cushioned",
+          "loft": "High Arch",
+          "bestFor": "High arches needing fuller midfoot contact with plush forefoot decompression",
+          "dims": "Sized by EU / US shoe sizing"
+        },
+        {
+          "sku": "IQ-IN-F-LO",
+          "feel": "Structured",
+          "loft": "Low Arch",
+          "bestFor": "Flat/overpronating feet needing firm medial arch stabilization",
+          "dims": "Sized by EU / US shoe sizing"
+        },
+        {
+          "sku": "IQ-IN-F-MD",
+          "feel": "Structured",
+          "loft": "Neutral Arch",
+          "bestFor": "Runners and active wearers seeking responsive gait alignment & energy return",
+          "dims": "Sized by EU / US shoe sizing"
+        },
+        {
+          "sku": "IQ-IN-F-HI",
+          "feel": "Structured",
+          "loft": "High Arch",
+          "bestFor": "High arches in athletic footwear needing crisp lateral stability and load sharing",
+          "dims": "Sized by EU / US shoe sizing"
+        }
+      ],
+      "specs": [
+        [
+          "Core Material",
+          "Biocompatible TPU soft rubber elastomer (calibrated Shore hardness options)"
+        ],
+        [
+          "Skin Safety",
+          "Evaluated for skin irritation, sensitization, and cytotoxicity"
+        ],
+        [
+          "Architecture",
+          "4-zone multi-density open lattice (heel, arch, forefoot, perimeter rim)"
+        ],
+        [
+          "Tier 1 Configurations",
+          "6 precision-matched configurations (Cushioned/Structured × Low/Neutral/High arch)"
+        ],
+        [
+          "Tier 2 Customization",
+          "0.5 mm precision 3D plantar scan → left/right parametric generation"
+        ],
+        [
+          "Care",
+          "Hand-rinse under cool water with mild soap; air dry away from direct heat"
+        ],
+        [
+          "Footwear Compatibility",
+          "Designed for athletic, walking, and casual lace-up shoes with removable factory liners"
+        ]
+      ],
+      "careSteps": [
+        "Remove insoles from shoes after heavy exercise to allow complete air circulation.",
+        "Rinse under cool water with mild soap and a soft brush to clear dust or sweat.",
+        "Blot with a clean towel and air-dry flat overnight — do not machine dry or place on radiators."
+      ],
+      "shippingSummary": "Tier 1 Precision-Matched Insoles qualify for standard regional delivery and size/configuration exchange. Tier 2 Bespoke 1-to-1 3D-Scanned Insoles are custom-printed per scan with dedicated clinic fit-verification support.",
+      "faqs": [
+        {
+          "q": "Do I need a 3D foot scan to order IQCradle insoles?",
+          "a": "No — you have two clear choices. Tier 1 Personalized Fit Matching pairs you to one of 6 Precision-Matched Insole Configurations using our 5-factor online assessment with no scan needed. Tier 2 Bespoke 1-to-1 3D Scan Customization is optional when you want left/right custom geometry from a partner 3D plantar scan."
+        },
+        {
+          "q": "Will they fit inside my existing running or everyday shoes?",
+          "a": "Yes. Simply remove the factory flat liner from your athletic or casual shoes and insert the IQCradle insoles."
+        },
+        {
+          "q": "How are TPU lattice insoles different from standard foam inserts?",
+          "a": "Standard foam compresses uniformly and loses resilience within months. 3D-printed TPU lattice modulates stiffness zone by zone — firm under the arch, cushioned under the heel — while staying breathable and washable."
+        }
+      ],
+      "relatedGuides": [
+        "custom-vs-standard-insoles",
+        "do-you-need-3d-foot-scan"
+      ],
+      "relatedPapers": [
+        "plantar-pressure-redistribution",
+        "elastomeric-lattice-manufacturing"
+      ],
+      "relatedTech": [
+        "technology/lattice/",
+        "technology/materials/"
+      ]
+    },
+    {
+      "slug": "seat-cushion",
+      "category": "everyday",
+      "flagship": false,
+      "name": "IQCradle Ergonomic Seat Cushion",
+      "shortName": "Ergonomic Seat Cushion",
+      "slogan": "Balanced pressure for every seated hour.",
+      "eyebrow": "Everyday Comfort · Seating & Pressure Distribution",
+      "heroImage": "assets/cushion-overhead-channel.webp",
+      "altImage": "assets/cushion-side-profile.webp",
+      "heroAlt": "Overhead view of the IQCradle 3D-printed zoned-lattice ergonomic seat cushion showing the central pressure-relief channel",
+      "studioProduct": "seat-cushion",
+      "fitUrl": "fit/pillow/",
+      "summary": "An open-grid 3D-printed lattice seat cushion engineered to disperse sit-bone (ischial) peak pressure, relieve coccyx tension through a recessed central channel, and keep seated micro-climates cool.",
+      "commerce": {
+        "pricingLabel": "Pricing available upon regional launch",
+        "availabilityLabel": "Request pricing & availability",
+        "currencySlot": "Configurable per region",
+        "deliverySlot": "Standard regional fulfillment upon launch.",
+        "skuCount": 2,
+        "tier": "Tier 1 (Standard Ergonomic Editions)"
+      },
+      "quickSpecs": [
+        {
+          "label": "Structure",
+          "value": "Zoned open-grid lattice"
+        },
+        {
+          "label": "Key Feature",
+          "value": "Central coccyx relief channel"
+        },
+        {
+          "label": "Airflow",
+          "value": "Full-depth vertical venting"
+        },
+        {
+          "label": "Care",
+          "value": "Removable cover · rinsable core"
+        }
+      ],
+      "sellingPoints": [
+        {
+          "title": "Ischial Pressure Dispersion",
+          "body": "Distributes seated load evenly across hundreds of elastomeric lattice nodes to prevent localized numbness during long work or driving sessions."
+        },
+        {
+          "title": "Dedicated Coccyx Channel",
+          "body": "A contoured rear relief channel suspends the tailbone free from direct chair compression."
+        },
+        {
+          "title": "Continuous Seated Cooling",
+          "body": "Open-grid filaments vent heat downward and laterally instead of trapping warmth like dense gel or memory foam cushions."
+        }
+      ],
+      "scenarios": [
+        {
+          "title": "Office & Studio Workstations",
+          "body": "Upgrades task chairs for 8+ hour seated comfort without shifting pelvic posture forward."
+        },
+        {
+          "title": "Long-Distance Driving & Aviation",
+          "body": "Absorbs road vibration while keeping hips cool on extended journeys."
+        }
+      ],
+      "structureZones": [
+        {
+          "zone": "Zone 01 · Ischial Support Wells",
+          "density": "Calibrated medium-firm lattice",
+          "role": "Cradles the sit bones and spreads peak vertical load."
+        },
+        {
+          "zone": "Zone 02 · Rear Coccyx Relief Cutout",
+          "density": "Decompressed open channel",
+          "role": "Eliminates direct tailbone pressure."
+        },
+        {
+          "zone": "Zone 03 · Anterior Thigh Slope",
+          "density": "Softer tapering edge",
+          "role": "Prevents under-thigh circulation restriction."
+        }
+      ],
+      "fitComparison": {
+        "tier1": "Tier 1 — Ready-to-order ergonomic seating editions calibrated for office, home, and automotive chairs.",
+        "tier2": "Tier 2 — Institutional and wheelchair pressure-mapped custom cushions available via clinical partner channels."
+      },
+      "configurations": [
+        {
+          "sku": "IQ-SC-STD",
+          "feel": "Balanced",
+          "loft": "Standard Profile",
+          "bestFor": "Office chairs, home desks, and everyday seating",
+          "dims": "Standard ergonomic seat footprint"
+        },
+        {
+          "sku": "IQ-SC-FRM",
+          "feel": "Structured",
+          "loft": "Firm Support Profile",
+          "bestFor": "Extended driving, firmer pelvic stabilization, and higher seated loads",
+          "dims": "Standard ergonomic seat footprint"
+        }
+      ],
+      "specs": [
+        [
+          "Architecture",
+          "Multi-density 3D-printed open-grid lattice with rear coccyx relief channel"
+        ],
+        [
+          "Airflow",
+          "Continuous full-depth vertical and lateral ventilation"
+        ],
+        [
+          "Care",
+          "Removable breathable cover; rinse-clean lattice core"
+        ]
+      ],
+      "careSteps": [
+        "Remove the breathable outer cover and wash gently in cold water.",
+        "Rinse the lattice core under cool running water and air dry thoroughly."
+      ],
+      "shippingSummary": "Covered under our Tier 1 regional shipping, returns, and structural durability warranty policies.",
+      "faqs": [
+        {
+          "q": "Does the seat cushion slide on leather or mesh office chairs?",
+          "a": "The outer cover includes a textured anti-slip underside to stay anchored on task chairs and vehicle seats."
+        }
+      ],
+      "relatedGuides": [
+        "3d-printed-pillow-vs-memory-foam"
+      ],
+      "relatedPapers": [
+        "seating-pressure-mapping",
+        "tpu-lattice-durability"
+      ],
+      "relatedTech": [
+        "technology/lattice/",
+        "technology/materials/"
+      ]
+    },
+    {
+      "slug": "spinal-braces",
+      "category": "clinical",
+      "flagship": false,
+      "name": "IQCradle Spinal & Scoliosis Braces",
+      "shortName": "Spinal Braces",
+      "slogan": "Contactless 3D torso capture. Breathable clinical precision.",
+      "eyebrow": "Clinical & Mobility · Tier 2 Bespoke Orthotics",
+      "heroImage": "assets/prod-brace.webp",
+      "altImage": "assets/brace-worn-front.webp",
+      "heroAlt": "IQCradle custom-contoured 3D-printed perforated spinal brace",
+      "studioProduct": "spinal-brace",
+      "fitUrl": "partners/#clinics",
+      "summary": "Patient-specific perforated spinal orthoses modeled point-by-point from contactless 0.5 mm 3D torso scans — replacing heavy, non-breathable plaster casts with lightweight ventilated shells calibrated at clinical try-on.",
+      "commerce": {
+        "pricingLabel": "Supplied exclusively through clinical & orthotic partners",
+        "availabilityLabel": "Request clinical partner consultation",
+        "currencySlot": "Institutional / clinic quotation",
+        "deliverySlot": "Bespoke 1-to-1 fabrication following approved 3D torso scan & clinician prescription.",
+        "skuCount": 1,
+        "tier": "Tier 2 Exclusive (Bespoke 1-to-1 Clinical 3D Scan)"
+      },
+      "quickSpecs": [
+        {
+          "label": "Capture Method",
+          "value": "Contactless 0.5 mm 3D torso scan"
+        },
+        {
+          "label": "Shell Design",
+          "value": "Ventilated custom-perforated polymer"
+        },
+        {
+          "label": "Calibration",
+          "value": "Fitted by orthopedic specialists"
+        },
+        {
+          "label": "Traceability",
+          "value": "Archived digital patient fit record"
+        }
+      ],
+      "sellingPoints": [
+        {
+          "title": "Contactless 3D Torso Scanning",
+          "body": "Eliminates uncomfortable manual plaster casting with fast, 0.5 mm precision optical torso reconstruction."
+        },
+        {
+          "title": "Engineered Ventilation & Lighter Wear",
+          "body": "Parametric perforation patterns reduce shell weight and heat retention to support daily wear compliance."
+        },
+        {
+          "title": "Traceable Digital Revision",
+          "body": "Digital patient models remain archived so clinicians can adjust pressure pads or fabricate follow-up shells accurately as patients grow."
+        }
+      ],
+      "scenarios": [
+        {
+          "title": "Orthotic & Rehabilitation Clinics",
+          "body": "Streamlines scan-to-print workflows with repeatable digital geometry and integrated strap mounting points."
+        },
+        {
+          "title": "Adolescent & Adult Postural Bracing",
+          "body": "Designed for prescribed clinical wear where breathability, discreet profile, and hygienic cleaning matter."
+        }
+      ],
+      "structureZones": [
+        {
+          "zone": "Zone 01 · Prescribed Corrective Pads",
+          "density": "Targeted structural stiffness",
+          "role": "Defined point-by-point from clinician-approved torso geometry."
+        },
+        {
+          "zone": "Zone 02 · Relief & Expansion Windows",
+          "density": "Open anatomical apertures",
+          "role": "Allows breathing expansion and natural directional shift."
+        },
+        {
+          "zone": "Zone 03 · Ventilated Shell Matrix",
+          "density": "Perforated lightweight polymer",
+          "role": "Reduces weight and skin moisture buildup."
+        }
+      ],
+      "fitComparison": {
+        "tier1": "Not sold as a self-matched Tier 1 consumer SKU — spinal bracing requires professional clinical evaluation.",
+        "tier2": "Tier 2 Exclusive — Bespoke 1-to-1 fabrication from contactless 3D torso scanning, fitted and calibrated by licensed orthotists."
+      },
+      "configurations": [
+        {
+          "sku": "IQ-SB-1TO1",
+          "feel": "Clinician-Specified",
+          "loft": "1-to-1 Torso Contour",
+          "bestFor": "Prescribed thoracolumbar & scoliosis bracing via clinical partners",
+          "dims": "Patient-specific 3D geometry"
+        }
+      ],
+      "specs": [
+        [
+          "Scan Precision",
+          "0.5 mm contactless 3D optical torso scanning"
+        ],
+        [
+          "Shell Architecture",
+          "Parametric ventilated polymer shell with integrated strap anchors"
+        ],
+        [
+          "Clinical Note",
+          "Appearance concept for custom-fit bracing; does not represent clinical results. Professional clinical assessment and fitting required."
+        ]
+      ],
+      "careSteps": [
+        "Wipe interior and exterior shell surfaces daily with mild soap and lukewarm water; pat dry before wearing.",
+        "Follow your prescribing orthotist's wear schedule and strap tension markings."
+      ],
+      "shippingSummary": "Dispatched directly to partner clinics and orthotic fitting centers under Tier 2 bespoke fabrication and clinical fit-verification protocols.",
+      "faqs": [
+        {
+          "q": "Can consumers order a spinal brace directly online?",
+          "a": "No. Spinal orthoses require professional clinical assessment, contactless 3D torso scanning, and specialist try-on calibration through our clinical partner network."
+        }
+      ],
+      "relatedGuides": [
+        "do-you-need-3d-foot-scan"
+      ],
+      "relatedPapers": [
+        "thoracolumbar-parametric-bracing",
+        "elastomeric-lattice-manufacturing"
+      ],
+      "relatedTech": [
+        "technology/",
+        "technology/materials/"
+      ]
+    },
+    {
+      "slug": "external-fixation",
+      "category": "clinical",
+      "flagship": false,
+      "name": "IQCradle External Fixation Braces",
+      "shortName": "External Fixation",
+      "slogan": "Breathable, water-tolerant limb stabilization.",
+      "eyebrow": "Clinical & Mobility · Tier 2 Bespoke Orthotics",
+      "heroImage": "assets/prod-fixation-v8.webp",
+      "altImage": "assets/fixation-detail.webp",
+      "heroAlt": "IQCradle 3D-printed ventilated external fixation limb brace",
+      "studioProduct": "pillow",
+      "fitUrl": "partners/#clinics",
+      "summary": "Patient-specific 3D-printed external limb stabilization braces for wrist, elbow, ankle, and lower limb — engineered with open lattice ventilation so skin stays dry, visible, and hygienic throughout recovery.",
+      "commerce": {
+        "pricingLabel": "Supplied through clinical & orthopedic partners",
+        "availabilityLabel": "Request clinical partner consultation",
+        "currencySlot": "Institutional / clinic quotation",
+        "deliverySlot": "Rapid scan-to-print fabrication for clinical partners.",
+        "skuCount": 1,
+        "tier": "Tier 2 Exclusive (Bespoke 1-to-1 Clinical 3D Scan)"
+      },
+      "quickSpecs": [
+        {
+          "label": "Target Anatomy",
+          "value": "Wrist · Elbow · Forearm · Ankle"
+        },
+        {
+          "label": "Shell",
+          "value": "Open-lattice ventilated polymer"
+        },
+        {
+          "label": "Hygiene",
+          "value": "Water-tolerant & easy to clean"
+        },
+        {
+          "label": "Fitting",
+          "value": "Specialist clinical assessment"
+        }
+      ],
+      "sellingPoints": [
+        {
+          "title": "Open-Cell Ventilation",
+          "body": "Reduces skin maceration, itching, and odor compared with enclosed fiberglass or plaster casts."
+        },
+        {
+          "title": "Contoured Limb Accuracy",
+          "body": "Digitally reconstructed from rapid 3D limb scans to avoid pressure sores over bony prominences."
+        }
+      ],
+      "scenarios": [
+        {
+          "title": "Orthopedic & Sports Rehab Clinics",
+          "body": "Provides lightweight, water-tolerant stabilization shells tailored to individual patient anatomy."
+        }
+      ],
+      "structureZones": [
+        {
+          "zone": "Zone 01 · Structural Stabilization Ribs",
+          "density": "High rigidity perimeter",
+          "role": "Maintains prescribed joint immobilization."
+        },
+        {
+          "zone": "Zone 02 · Open Lattice Windows",
+          "density": "High-porosity skin ventilation",
+          "role": "Permits visual skin checks and rapid drying."
+        }
+      ],
+      "fitComparison": {
+        "tier1": "Not sold as a self-matched Tier 1 SKU.",
+        "tier2": "Tier 2 Exclusive — Bespoke 1-to-1 limb scan fabrication fitted by clinical specialists."
+      },
+      "configurations": [
+        {
+          "sku": "IQ-EF-1TO1",
+          "feel": "Clinician-Specified",
+          "loft": "1-to-1 Limb Contour",
+          "bestFor": "Prescribed external limb stabilization",
+          "dims": "Patient-specific 3D geometry"
+        }
+      ],
+      "specs": [
+        [
+          "Capture",
+          "Rapid contactless 3D optical limb scanning"
+        ],
+        [
+          "Clinical Note",
+          "Appearance concept for custom-fit external stabilization; does not represent clinical results. Professional clinical assessment and fitting required."
+        ]
+      ],
+      "careSteps": [
+        "Clean with mild soap and cool water as permitted by your clinician; dry skin and brace thoroughly."
+      ],
+      "shippingSummary": "Fulfilled via clinical and rehabilitation partner workflows.",
+      "faqs": [
+        {
+          "q": "Who fits IQCradle external fixation braces?",
+          "a": "They are prescribed, scanned, and fitted exclusively by qualified orthopedic and rehabilitation professionals."
+        }
+      ],
+      "relatedGuides": [],
+      "relatedPapers": [
+        "thoracolumbar-parametric-bracing",
+        "elastomeric-lattice-manufacturing"
+      ],
+      "relatedTech": [
+        "technology/",
+        "technology/materials/"
+      ]
+    },
+    {
+      "slug": "prosthetics",
+      "category": "clinical",
+      "flagship": false,
+      "name": "IQCradle Prosthetic Sockets & Covers",
+      "shortName": "Prosthetics",
+      "slogan": "Digitally sculpted comfort and protective aesthetic form.",
+      "eyebrow": "Clinical & Mobility · Tier 2 Bespoke Mobility",
+      "heroImage": "assets/prod-prosthetics.webp",
+      "altImage": "assets/prosthetic-socket-interior.webp",
+      "heroAlt": "IQCradle 3D-printed custom prosthetic socket and protective cover",
+      "studioProduct": "pillow",
+      "fitUrl": "partners/#clinics",
+      "summary": "Digitally sculpted prosthetic sockets and lightweight protective fairing covers derived from residual-limb 3D scans — uniting repeatable fit precision with breathable, impact-resistant additive design.",
+      "commerce": {
+        "pricingLabel": "Supplied through certified prosthetist partners",
+        "availabilityLabel": "Request prosthetics partner inquiry",
+        "currencySlot": "Institutional / clinic quotation",
+        "deliverySlot": "Bespoke 1-to-1 fabrication from prosthetist-approved digital files.",
+        "skuCount": 1,
+        "tier": "Tier 2 Exclusive (Bespoke 1-to-1 Clinical 3D Scan)"
+      },
+      "quickSpecs": [
+        {
+          "label": "Capture",
+          "value": "Residual-limb 3D scan"
+        },
+        {
+          "label": "Components",
+          "value": "Sockets & protective covers"
+        },
+        {
+          "label": "Workflow",
+          "value": "Prosthetist CAD & digital archive"
+        },
+        {
+          "label": "Fitting",
+          "value": "Certified prosthetist required"
+        }
+      ],
+      "sellingPoints": [
+        {
+          "title": "Repeatable Digital Socket Archive",
+          "body": "Digital limb geometry allows prosthetists to iterate comfort zones accurately without repeating manual casting."
+        },
+        {
+          "title": "Lightweight Protective Covers",
+          "body": "Custom 3D-printed fairing covers restore natural limb symmetry while shielding mechanical hardware."
+        }
+      ],
+      "scenarios": [
+        {
+          "title": "Prosthetic & Orthotic Fabrication Labs",
+          "body": "Integrates additive manufacturing directly into certified prosthetist workflows."
+        }
+      ],
+      "structureZones": [
+        {
+          "zone": "Zone 01 · Load-Bearing Socket Geometry",
+          "density": "Reinforced structural wall",
+          "role": "Follows prosthetist-rectified digital limb contours."
+        },
+        {
+          "zone": "Zone 02 · Protective Lattice Fairing",
+          "density": "Impact-resistant lightweight shell",
+          "role": "Protects pylon hardware with customizable surface geometry."
+        }
+      ],
+      "fitComparison": {
+        "tier1": "Not sold as a self-matched Tier 1 SKU.",
+        "tier2": "Tier 2 Exclusive — Fabricated strictly to certified prosthetist 3D scan specifications."
+      },
+      "configurations": [
+        {
+          "sku": "IQ-PR-1TO1",
+          "feel": "Prosthetist-Specified",
+          "loft": "1-to-1 Residual Limb Contour",
+          "bestFor": "Custom prosthetic sockets & protective fairing covers",
+          "dims": "Patient-specific 3D geometry"
+        }
+      ],
+      "specs": [
+        [
+          "Workflow",
+          "Residual-limb 3D optical scan → prosthetist rectification → industrial additive manufacturing"
+        ],
+        [
+          "Clinical Note",
+          "Appearance concept for 3D-printed prosthetic sockets and covers; does not represent clinical results. Professional prosthetist assessment and fitting required."
+        ]
+      ],
+      "careSteps": [
+        "Clean socket interiors and covers according to your certified prosthetist's maintenance protocol."
+      ],
+      "shippingSummary": "Delivered directly to certified prosthetic clinics and partner fabrication centers.",
+      "faqs": [
+        {
+          "q": "How do prosthetic clinics partner with IQCradle?",
+          "a": "Clinics can request our digital workflow specifications and sample kit via the Global Partners portal."
+        }
+      ],
+      "relatedGuides": [],
+      "relatedPapers": [
+        "elastomeric-lattice-manufacturing",
+        "tpu-lattice-durability"
+      ],
+      "relatedTech": [
+        "technology/",
+        "technology/materials/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "feed_version": "1.0",
+  "schema_compatibility": [
+    "Google Merchant Center",
+    "OpenAI Commerce Feed Scaffold"
+  ],
+  "status": "scaffold_pre_commercial_launch",
+  "brand": "IQCradle",
+  "generated_at": "2026-12-21",
+  "items": [
+    {
+      "id": "contour-pillow",
+      "title": "IQCradle Contour Pillow",
+      "description": "A continuous, glue-free 3D-printed spiral lattice pillow combining a softer occipital head cradle with a higher-density cervical bolster — breathable through every cell and fully rinsable under running water.",
+      "link": "https://iqcradle.com/products/contour-pillow/",
+      "preview_link": "https://openfar-os.github.io/pillow-brand-preview/products/contour-pillow/",
+      "image_link": "https://openfar-os.github.io/pillow-brand-preview/assets/pillow-open.webp",
+      "category": "Everyday Comfort · Sleep Biomechanics",
+      "sku_variants": [
+        {
+          "sku": "IQ-CP-S-LO",
+          "firmness": "Soft",
+          "profile": "Low Loft"
+        },
+        {
+          "sku": "IQ-CP-S-MD",
+          "firmness": "Soft",
+          "profile": "Medium Loft"
+        },
+        {
+          "sku": "IQ-CP-S-HI",
+          "firmness": "Soft",
+          "profile": "High Loft"
+        },
+        {
+          "sku": "IQ-CP-F-LO",
+          "firmness": "Firm",
+          "profile": "Low Loft"
+        },
+        {
+          "sku": "IQ-CP-F-MD",
+          "firmness": "Firm",
+          "profile": "Medium Loft"
+        },
+        {
+          "sku": "IQ-CP-F-HI",
+          "firmness": "Firm",
+          "profile": "High Loft"
+        }
+      ],
+      "price": null,
+      "currency": null,
+      "availability": "regional_launch_pending"
+    },
+    {
+      "id": "insoles",
+      "title": "IQCradle Custom 3D Insoles",
+      "description": "Multi-density 3D-printed TPU lattice insoles balancing structured midfoot arch support, impact-absorbing heel cushioning, and flexible forefoot propulsion — available in 6 Precision-Matched Configurations or true Bespoke 1-to-1 3D plantar scan editions.",
+      "link": "https://iqcradle.com/products/insoles/",
+      "preview_link": "https://openfar-os.github.io/pillow-brand-preview/products/insoles/",
+      "image_link": "https://openfar-os.github.io/pillow-brand-preview/assets/prod-insoles.webp",
+      "category": "Everyday Comfort · Plantar & Gait Biomechanics",
+      "sku_variants": [
+        {
+          "sku": "IQ-IN-S-LO",
+          "firmness": "Cushioned",
+          "profile": "Low Arch"
+        },
+        {
+          "sku": "IQ-IN-S-MD",
+          "firmness": "Cushioned",
+          "profile": "Neutral Arch"
+        },
+        {
+          "sku": "IQ-IN-S-HI",
+          "firmness": "Cushioned",
+          "profile": "High Arch"
+        },
+        {
+          "sku": "IQ-IN-F-LO",
+          "firmness": "Structured",
+          "profile": "Low Arch"
+        },
+        {
+          "sku": "IQ-IN-F-MD",
+          "firmness": "Structured",
+          "profile": "Neutral Arch"
+        },
+        {
+          "sku": "IQ-IN-F-HI",
+          "firmness": "Structured",
+          "profile": "High Arch"
+        }
+      ],
+      "price": null,
+      "currency": null,
+      "availability": "regional_launch_pending"
+    },
+    {
+      "id": "seat-cushion",
+      "title": "IQCradle Ergonomic Seat Cushion",
+      "description": "An open-grid 3D-printed lattice seat cushion engineered to disperse sit-bone (ischial) peak pressure, relieve coccyx tension through a recessed central channel, and keep seated micro-climates cool.",
+      "link": "https://iqcradle.com/products/seat-cushion/",
+      "preview_link": "https://openfar-os.github.io/pillow-brand-preview/products/seat-cushion/",
+      "image_link": "https://openfar-os.github.io/pillow-brand-preview/assets/cushion-overhead-channel.webp",
+      "category": "Everyday Comfort · Seating & Pressure Distribution",
+      "sku_variants": [
+        {
+          "sku": "IQ-SC-STD",
+          "firmness": "Balanced",
+          "profile": "Standard Profile"
+        },
+        {
+          "sku": "IQ-SC-FRM",
+          "firmness": "Structured",
+          "profile": "Firm Support Profile"
+        }
+      ],
+      "price": null,
+      "currency": null,
+      "availability": "regional_launch_pending"
+    },
+    {
+      "id": "spinal-braces",
+      "title": "IQCradle Spinal & Scoliosis Braces",
+      "description": "Patient-specific perforated spinal orthoses modeled point-by-point from contactless 0.5 mm 3D torso scans — replacing heavy, non-breathable plaster casts with lightweight ventilated shells calibrated at clinical try-on.",
+      "link": "https://iqcradle.com/products/spinal-braces/",
+      "preview_link": "https://openfar-os.github.io/pillow-brand-preview/products/spinal-braces/",
+      "image_link": "https://openfar-os.github.io/pillow-brand-preview/assets/prod-brace.webp",
+      "category": "Clinical & Mobility · Tier 2 Bespoke Orthotics",
+      "sku_variants": [
+        {
+          "sku": "IQ-SB-1TO1",
+          "firmness": "Clinician-Specified",
+          "profile": "1-to-1 Torso Contour"
+        }
+      ],
+      "price": null,
+      "currency": null,
+      "availability": "regional_launch_pending"
+    },
+    {
+      "id": "external-fixation",
+      "title": "IQCradle External Fixation Braces",
+      "description": "Patient-specific 3D-printed external limb stabilization braces for wrist, elbow, ankle, and lower limb — engineered with open lattice ventilation so skin stays dry, visible, and hygienic throughout recovery.",
+      "link": "https://iqcradle.com/products/external-fixation/",
+      "preview_link": "https://openfar-os.github.io/pillow-brand-preview/products/external-fixation/",
+      "image_link": "https://openfar-os.github.io/pillow-brand-preview/assets/prod-fixation-v8.webp",
+      "category": "Clinical & Mobility · Tier 2 Bespoke Orthotics",
+      "sku_variants": [
+        {
+          "sku": "IQ-EF-1TO1",
+          "firmness": "Clinician-Specified",
+          "profile": "1-to-1 Limb Contour"
+        }
+      ],
+      "price": null,
+      "currency": null,
+      "availability": "regional_launch_pending"
+    },
+    {
+      "id": "prosthetics",
+      "title": "IQCradle Prosthetic Sockets & Covers",
+      "description": "Digitally sculpted prosthetic sockets and lightweight protective fairing covers derived from residual-limb 3D scans — uniting repeatable fit precision with breathable, impact-resistant additive design.",
+      "link": "https://iqcradle.com/products/prosthetics/",
+      "preview_link": "https://openfar-os.github.io/pillow-brand-preview/products/prosthetics/",
+      "image_link": "https://openfar-os.github.io/pillow-brand-preview/assets/prod-prosthetics.webp",
+      "category": "Clinical & Mobility · Tier 2 Bespoke Mobility",
+      "sku_variants": [
+        {
+          "sku": "IQ-PR-1TO1",
+          "firmness": "Prosthetist-Specified",
+          "profile": "1-to-1 Residual Limb Contour"
+        }
+      ],
+      "price": null,
+      "currency": null,
+      "availability": "regional_launch_pending"
+    }
+  ]
+}

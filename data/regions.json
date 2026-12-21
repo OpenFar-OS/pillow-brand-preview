@@ -1,0 +1,78 @@
+{
+  "defaultRegion": "SG",
+  "note": "Regional shipping timelines, duties, and currency values are structured configuration slots ready to populate upon commercial launch.",
+  "policyTiers": {
+    "standard": {
+      "name": "Tier 1 · Standard Precision-Matched Products",
+      "summary": "Applies to ready-to-order matched configurations (6 Precision-Matched Contour Pillow & Insole configurations, Seat Cushions).",
+      "returnsWindow": "Structured 30-day return & loft-exchange slot (terms finalized per region at launch)",
+      "warranty": "Structured multi-year lattice resilience & workmanship warranty slot",
+      "eligibility": "Eligible for standard unused/trial return or configuration exchange."
+    },
+    "bespoke": {
+      "name": "Tier 2 · Bespoke 1-to-1 3D-Scanned Products",
+      "summary": "Applies to one-of-one structures printed directly from individual 3D anatomical scans (Bespoke Pillows, 1-to-1 Insoles, Spinal Braces, External Fixation, Prosthetics).",
+      "returnsWindow": "Custom-manufactured to individual anatomy; non-returnable for preference, supported by clinical fit-calibration & remake coverage",
+      "warranty": "Manufacturing defect & structural integrity warranty + partner clinic adjustment pathway",
+      "eligibility": "Remake or specialist adjustment if fit deviates from approved scan tolerance."
+    }
+  },
+  "regions": [
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "currency": "SGD",
+      "shippingSlot": "Domestic fulfillment hub · express window configured at launch",
+      "dutiesSlot": "Local GST handling configured at launch",
+      "supportHours": "Mon–Fri 09:00–18:00 SGT"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "currency": "USD",
+      "shippingSlot": "Regional carrier dispatch · transit window configured at launch",
+      "dutiesSlot": "DDP / import tax calculation configured at launch",
+      "supportHours": "Global support via support@iqcradle.com"
+    },
+    {
+      "code": "EU",
+      "name": "European Union",
+      "currency": "EUR",
+      "shippingSlot": "Tracked air & regional partner dispatch · configured at launch",
+      "dutiesSlot": "VAT / IOSS handling configured at launch",
+      "supportHours": "Global support via support@iqcradle.com"
+    },
+    {
+      "code": "UK",
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "shippingSlot": "Tracked international delivery · configured at launch",
+      "dutiesSlot": "UK VAT handling configured at launch",
+      "supportHours": "Global support via support@iqcradle.com"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "currency": "JPY",
+      "shippingSlot": "East Asia fulfillment corridor · configured at launch",
+      "dutiesSlot": "Consumption tax handling configured at launch",
+      "supportHours": "Global support via support@iqcradle.com"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "currency": "AUD",
+      "shippingSlot": "Asia-Pacific express corridor · configured at launch",
+      "dutiesSlot": "GST import handling configured at launch",
+      "supportHours": "Global support via support@iqcradle.com"
+    },
+    {
+      "code": "ROW",
+      "name": "Rest of World",
+      "currency": "USD",
+      "shippingSlot": "International courier availability confirmed by destination",
+      "dutiesSlot": "Destination customs & duties shown prior to checkout",
+      "supportHours": "Global support via support@iqcradle.com"
+    }
+  ]
+}

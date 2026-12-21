@@ -1,0 +1,260 @@
+{
+  "tracks": [
+    {
+      "id": "sleep",
+      "name": "Sleep & Cervical Support"
+    },
+    {
+      "id": "foot",
+      "name": "Foot Biomechanics"
+    },
+    {
+      "id": "spinal",
+      "name": "Spinal Support"
+    },
+    {
+      "id": "seating",
+      "name": "Seating & Pressure Distribution"
+    },
+    {
+      "id": "manufacturing",
+      "name": "Additive Manufacturing"
+    },
+    {
+      "id": "materials",
+      "name": "Materials & Lattice Engineering"
+    }
+  ],
+  "papers": [
+    {
+      "code": "WP-01",
+      "slug": "cervical-lattice-biomechanics",
+      "track": "sleep",
+      "trackLabel": "Sleep & Cervical Support",
+      "classification": "Engineering Technical Note",
+      "schemaType": "TechArticle",
+      "title": "Zoned-Lattice Biomechanics & Micro-Climate Airflow in 3D-Printed Ergonomic Pillows",
+      "shortTitle": "Zoned-Lattice Cervical Sleep Architecture",
+      "coverImage": "assets/pillow-angle-front-low.webp",
+      "coverAlt": "Low front three-quarter view of the IQCradle 3D-printed lattice pillow core",
+      "authors": "IQCradle Sleep Biomechanics & Lattice Engineering Group",
+      "organization": "IQCradle Research · Singapore",
+      "published": "2026-10-15",
+      "updated": "2026-12-21",
+      "doiSlot": "Reserved for open-access Zenodo deposit (DOI pending assignment)",
+      "pdfSlot": "PDF monograph download slot (prepared for publication release)",
+      "abstract": "Conventional polyurethane and memory foam pillows exhibit uniform material density, heat retention, and gradual viscoelastic creep that alter cervical loft overnight. This engineering technical note examines how continuous, glue-free 3D-printed spiral lattice pillows modulate regional stiffness across occipital cradle and cervical bolster zones while maintaining open-cell airflow and rinse-clean washability.",
+      "background": "Neutral cervical spine alignment during sleep requires distinct vertical support under the cervical lordosis (C1–C7) compared with the heavier occipital region of the skull. Standard single-block foams force a compromise between neck stability and cranial comfort, while closed-cell structures restrict convective cooling in warm and humid climates.",
+      "methodology": "Parametric lattice modeling was used to vary strut diameter and cell pitch continuously within a single 600 × 400 × 150 mm pillow envelope (2.2 kg). Two firmness calibrations (Soft and Firm) across three cervical loft profiles (Low, Medium, High) were evaluated for zonal force-deflection curves, open-cell airflow pathways, and post-rinse drying behavior.",
+      "findings": [
+        "Continuous lattice gradation creates a measurably firmer cervical bolster alongside a lower-stiffness occipital cradle without adhesive joints or layered foam seams.",
+        "Open-cell spiral geometry preserves uninterrupted air channels through the full 150 mm depth, preventing the localized heat trap typical of viscoelastic foam.",
+        "Direct rinsing under running water clears surface dust and skin oils from the elastomeric lattice without core delamination or structural swelling."
+      ],
+      "conclusions": "Parametric zoned-lattice printing provides a reproducible mechanical architecture for tuning cervical loft and cranial cradling simultaneously. Limitations: This document summarizes IQCradle engineering and material design principles; it is not a randomized clinical trial and makes no medical treatment claims.",
+      "references": [
+        "IQCradle Parametric Lattice Engineering Dossier — Cervical Zone Stiffness Mapping (Internal Technical Reference).",
+        "ISO 2439 / ASTM D3574 Reference Concepts for Flexible Cellular Polymeric Material Indentation Force Deflection.",
+        "Sleep Ergonomics Literature Review on Cervical Lordosis Alignment in Supine and Lateral Decubitus Postures."
+      ],
+      "relatedProducts": [
+        "contour-pillow"
+      ],
+      "relatedGuides": [
+        "pillow-height",
+        "3d-printed-pillow-vs-memory-foam",
+        "pillow-care"
+      ]
+    },
+    {
+      "code": "WP-02",
+      "slug": "plantar-pressure-redistribution",
+      "track": "foot",
+      "trackLabel": "Foot Biomechanics",
+      "classification": "Engineering Technical Note",
+      "schemaType": "TechArticle",
+      "title": "3D Foot Contouring and Multi-Density Lattice Modulation for Custom Orthotic Insoles",
+      "shortTitle": "Plantar Pressure Redistribution in 3D Lattice Insoles",
+      "coverImage": "assets/ins-inspect-detail.webp",
+      "coverAlt": "Close-up inspection of a 3D-printed multi-density lattice insole underside",
+      "authors": "IQCradle Plantar & Gait Engineering Group",
+      "organization": "IQCradle Research · Singapore",
+      "published": "2026-10-22",
+      "updated": "2026-12-21",
+      "doiSlot": "Reserved for open-access Zenodo deposit (DOI pending assignment)",
+      "pdfSlot": "PDF monograph download slot (prepared for publication release)",
+      "abstract": "Multi-density 3D-printed TPU lattice insoles allow engineers to tune heel impact cushioning, medial arch stabilization, and forefoot flexibility independently within one monolithic footbed. This note outlines the digital plantar scan-to-lattice pipeline and contrasts 6 precision-matched Tier 1 configurations against bespoke 1-to-1 Tier 2 clinical orthotics.",
+      "background": "Human gait transfers peak loads from the calcaneus at heel strike, across the medial longitudinal arch during mid-stance, to the metatarsal heads at toe-off. Traditional flat EVA foam inserts compress uniformly and flatten rapidly under cyclic loading.",
+      "methodology": "Optical 3D plantar scanning captures arch height, heel width, and forefoot contour. Parametric zoning assigns progressive compression cells under the heel cup, higher-density structural lattice under the medial arch, and low-profile flexing cells across the forefoot using skin-contact tested TPU elastomer.",
+      "findings": [
+        "Regional strut-thickness modulation decouples medial arch stiffness from heel shock absorption within a single continuous print.",
+        "Open underside lattice pores permit air circulation inside enclosed athletic footwear and allow direct water rinsing.",
+        "Skin-contact biocompatibility evaluation covers irritation, sensitization, and cytotoxicity criteria for prolonged dermal wear."
+      ],
+      "conclusions": "Multi-density additive manufacturing bridges the gap between overly soft generic foam and rigid traditional plastic orthotics. Limitations: Engineering technical summary; individuals with diabetic neuropathy or acute plantar pathology should consult a qualified podiatrist.",
+      "references": [
+        "IQCradle Plantar Biomechanics & TPU Shore Hardness Calibration Dossier.",
+        "ISO 10993 Biological Evaluation Reference Framework for Surface-Contacting Elastomers."
+      ],
+      "relatedProducts": [
+        "insoles"
+      ],
+      "relatedGuides": [
+        "custom-vs-standard-insoles",
+        "do-you-need-3d-foot-scan"
+      ]
+    },
+    {
+      "code": "WP-03",
+      "slug": "thoracolumbar-parametric-bracing",
+      "track": "spinal",
+      "trackLabel": "Spinal Support",
+      "classification": "Engineering Technical Note",
+      "schemaType": "TechArticle",
+      "title": "Digital Torso Scanning, Biocompatible Elastomers, and Traceable Custom Spinal & Fixation Bracing",
+      "shortTitle": "Parametric 3D-Scanned Spinal & Fixation Bracing",
+      "coverImage": "assets/brace-wing-detail.webp",
+      "coverAlt": "Detail of an IQCradle custom 3D-printed perforated spinal brace shell",
+      "authors": "IQCradle Clinical Additive Orthotics Group",
+      "organization": "IQCradle Research · Singapore",
+      "published": "2026-11-02",
+      "updated": "2026-12-21",
+      "doiSlot": "Reserved for open-access Zenodo deposit (DOI pending assignment)",
+      "pdfSlot": "PDF monograph download slot (prepared for publication release)",
+      "abstract": "Contactless 0.5 mm 3D optical torso scanning replaces manual plaster casting in custom spinal and external fixation bracing. This technical note documents how digital contour reconstruction, parametric ventilation apertures, and archived patient fit records support repeatable clinical try-on workflows.",
+      "background": "Manual plaster casting is time-intensive, uncomfortable for patients, and difficult to archive accurately for follow-up modifications. Enclosed thermoplastic shells also trap heat and perspiration, reducing daily wear comfort.",
+      "methodology": "Torso and limb contours are captured via 0.5 mm contactless optical scanning. Clinicians define support and relief zones digitally; parametric CAD models shell thickness, ventilation windows, and integrated strap anchor points prior to industrial additive manufacturing.",
+      "findings": [
+        "Digital contour capture eliminates plaster molding mess and enables traceable revision history across patient growth stages.",
+        "Engineered perforation matrices reduce overall shell mass and improve skin ventilation while maintaining targeted structural stiffness.",
+        "Integrated strap mounting geometry ensures repeatable closure tension during specialist clinical try-on."
+      ],
+      "conclusions": "Digital scan-to-print workflows modernize custom orthotic fabrication for clinics and rehabilitation specialists. Limitations: Appearance and engineering workflow summary; does not represent clinical outcome results. Professional clinical assessment and fitting are always required.",
+      "references": [
+        "IQCradle Clinical Scan-to-Print Orthotic Workflow Specification.",
+        "Additive Manufacturing Tolerances for Patient-Specific Ventilated Orthotic Shells."
+      ],
+      "relatedProducts": [
+        "spinal-braces",
+        "external-fixation",
+        "prosthetics"
+      ],
+      "relatedGuides": [
+        "do-you-need-3d-foot-scan"
+      ]
+    },
+    {
+      "code": "WP-04",
+      "slug": "seating-pressure-mapping",
+      "track": "seating",
+      "trackLabel": "Seating & Pressure Distribution",
+      "classification": "Product Test Report",
+      "schemaType": "TechArticle",
+      "title": "Ischial Pressure Dispersion and Coccyx Unloading in Open-Grid 3D Lattice Seat Cushions",
+      "shortTitle": "Seating Pressure Dispersion in Open-Grid Lattice",
+      "coverImage": "assets/cushion-overhead-channel.webp",
+      "coverAlt": "Overhead view of IQCradle open-grid lattice seat cushion",
+      "authors": "IQCradle Seating & Posture Engineering Group",
+      "organization": "IQCradle Research · Singapore",
+      "published": "2026-11-18",
+      "updated": "2026-12-21",
+      "doiSlot": "Reserved for open-access deposit (DOI pending assignment)",
+      "pdfSlot": "PDF technical report download slot",
+      "abstract": "Prolonged sitting concentrates vertical body load beneath the ischial tuberosities and coccyx while trapping skin heat. This technical report evaluates open-grid lattice buckling behavior, central coccyx relief channel geometry, and thermal ventilation across extended seated intervals.",
+      "background": "Standard foam and gel cushions tend to bottom out over multi-hour desk or driving sessions and conduct heat back toward the seated surface.",
+      "methodology": "Multi-zone open-grid lattice profiles with a recessed posterior coccyx channel and tapered anterior thigh edge were analyzed for load spreading, elastic recovery, and vertical airflow.",
+      "findings": [
+        "Zoned buckling struts spread peak vertical load across neighboring lattice nodes rather than collapsing under the sit bones.",
+        "A dedicated rear relief channel suspends the coccyx free of rigid chair contact.",
+        "Open-grid vertical channels allow passive convective heat dissipation throughout extended sitting."
+      ],
+      "conclusions": "Open-grid elastomeric lattices offer a durable, breathable alternative to dense seating foam. Limitations: Engineering design and bench evaluation summary; institutional medical seating requires specialist assessment.",
+      "references": [
+        "IQCradle Seating Lattice Load-Distribution Engineering Reference."
+      ],
+      "relatedProducts": [
+        "seat-cushion"
+      ],
+      "relatedGuides": [
+        "3d-printed-pillow-vs-memory-foam"
+      ]
+    },
+    {
+      "code": "WP-05",
+      "slug": "elastomeric-lattice-manufacturing",
+      "track": "manufacturing",
+      "trackLabel": "Additive Manufacturing",
+      "classification": "Engineering Technical Note",
+      "schemaType": "TechArticle",
+      "title": "End-to-End Digital Scan-to-Print Manufacturing Architecture for Scalable Personalized Ergonomics",
+      "shortTitle": "Scalable Scan-to-Print Additive Manufacturing",
+      "coverImage": "assets/pil-step-print.webp",
+      "coverAlt": "Industrial 3D printing of an IQCradle elastomeric lattice core",
+      "authors": "IQCradle Digital Manufacturing & Operations Group",
+      "organization": "IQCradle Research · Singapore & Shenzhen Hub",
+      "published": "2026-12-01",
+      "updated": "2026-12-21",
+      "doiSlot": "Reserved for open-access deposit (DOI pending assignment)",
+      "pdfSlot": "PDF engineering note download slot",
+      "abstract": "Delivering personalized ergonomics at scale requires unifying biometric input, automated parametric lattice generation, repeatable industrial additive production, and traceable quality inspection. This note describes IQCradle's 4-step digital pipeline across Singapore governance and Asian precision manufacturing hubs.",
+      "background": "Traditional molding requires expensive hard tooling that locks products into one-size-fits-all shapes. Additive manufacturing removes tooling barriers, enabling both 6-SKU precision-matched production and 1-to-1 scan-custom runs on the same digital backbone.",
+      "methodology": "The pipeline links (1) structured 5-factor fit data or 0.5 mm 3D optical scan capture, (2) rule-based parametric lattice slicing, (3) controlled elastomeric industrial 3D printing, and (4) post-processing, textile finishing, and digital profile archiving.",
+      "findings": [
+        "Zero-tooling parametric slicing allows rapid production of 6 precision-matched configurations alongside bespoke 1-to-1 clinical geometries.",
+        "Digital fit archiving allows customers and partner clinics to reorder or refine stiffness zones without starting from scratch."
+      ],
+      "conclusions": "A unified digital pipeline turns additive ergonomics from one-off lab prototypes into repeatable global production. Limitations: Operational architecture overview.",
+      "references": [
+        "IQCradle Singapore–Shenzhen Quality Governance & Digital Traceability Standard."
+      ],
+      "relatedProducts": [
+        "contour-pillow",
+        "insoles",
+        "spinal-braces"
+      ],
+      "relatedGuides": [
+        "do-you-need-3d-foot-scan",
+        "custom-vs-standard-insoles"
+      ]
+    },
+    {
+      "code": "WP-06",
+      "slug": "tpu-lattice-durability",
+      "track": "materials",
+      "trackLabel": "Materials & Lattice Engineering",
+      "classification": "Product Test Report",
+      "schemaType": "TechArticle",
+      "title": "Cyclic Compression Fatigue, Washability & Skin-Contact Safety of 3D-Printed Elastomeric Lattices",
+      "shortTitle": "Elastomeric Lattice Durability & Safety",
+      "coverImage": "assets/lattice-macro.webp",
+      "coverAlt": "Macro photograph of IQCradle 3D-printed open-cell elastomeric lattice filaments",
+      "authors": "IQCradle Materials & Validation Group",
+      "organization": "IQCradle Research · Singapore",
+      "published": "2026-12-10",
+      "updated": "2026-12-21",
+      "doiSlot": "Reserved for open-access deposit (DOI pending assignment)",
+      "pdfSlot": "PDF validation report download slot",
+      "abstract": "Long-term ergonomic performance depends on how well lattice polymers resist permanent compression set, repeated washing, and prolonged skin contact. This report outlines IQCradle's material selection criteria, cyclic rebound behavior, and biocompatibility screening.",
+      "background": "Conventional polyurethane foam oxidizes, traps moisture, and loses loft under repeated nightly compression. Thermoplastic polyurethane (TPU) and elastomeric lattice polymers provide superior tear resistance, hydrolytic stability, and elastic recovery.",
+      "methodology": "Elastomeric lattice specimens were evaluated across cyclic compression loading, water-rinse drainage cycles, and dermal safety screening parameters (irritation, sensitization, and cytotoxicity).",
+      "findings": [
+        "Elastomeric lattice struts demonstrate rapid elastic recovery after cyclic compression, preserving cervical and plantar support height.",
+        "Hydrophobic open-cell surfaces shed rinse water quickly without absorbing detergent residues or fostering trapped core dampness.",
+        "Material selection prioritizes skin-contact safety benchmarks suitable for nightly and all-day human wear."
+      ],
+      "conclusions": "Properly calibrated TPU elastomeric lattices combine washability, breathability, and long-term mechanical resilience. Limitations: Material engineering summary; formal regional compliance certificates are published per commercial market at launch.",
+      "references": [
+        "IQCradle Materials & Skin-Contact Safety Engineering Protocol."
+      ],
+      "relatedProducts": [
+        "contour-pillow",
+        "insoles",
+        "seat-cushion"
+      ],
+      "relatedGuides": [
+        "pillow-care",
+        "3d-printed-pillow-vs-memory-foam"
+      ]
+    }
+  ]
+}
