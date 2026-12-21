@@ -541,7 +541,7 @@ function setupScroll(){
   function insoleProfile(){
     const A = answers.insole;
     const archKey = { low: "LO", neutral: "MD", high: "HI" }[A.arch] || "MD";
-    const isStructured = (A.activity === "sport" || A.focus === "arch" || A.arch === "low");
+    const isStructured = (A.activity === "sport" || A.focus === "arch");
     const feelKey = isStructured ? "F" : "S";
     const skuCode = (A.arch || A.activity || A.focus) ? ("IQ-IN-" + feelKey + "-" + archKey) : "IQ-IN-·-·";
     const skuObj = INSOLE_SKUS[skuCode] || { sku: skuCode, label: "—", arch: "—", feel: "—", summary: "" };

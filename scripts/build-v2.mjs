@@ -319,7 +319,7 @@ ${scriptsExtra}
   }
   homeHtml = homeHtml
     .replace(/<header class="nav" id="nav">[\s\S]*?<\/header>/, renderHeader("", "home"))
-    .replace(/<div class="drawer" id="drawer"[\s\S]*?<\/div>/, renderDrawer(""))
+    .replace(/<(?:div|nav) class="(?:drawer|menu)" id="(?:drawer|menu)"[\s\S]*?<\/(?:div|nav)>/, renderDrawer(""))
     .replace(/<footer[\s\S]*?<\/footer>/, renderFooter(""))
     .replace(/href="products\.html"/g, 'href="products/"')
     .replace(/href="studio\.html"/g, 'href="3d-studio/"')
