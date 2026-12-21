@@ -292,7 +292,7 @@ function setupScroll(){
   const revealEl = el => {
     if (el.dataset.revealed) return;
     el.dataset.revealed = "1";
-    gsap.to(el, { opacity: 1, y: 0, duration: .75, ease: "power3.out", overwrite: "auto" });
+    gsap.to(el, { opacity: 1, y: 0, duration: .5, ease: "power3.out", overwrite: "auto" });
   };
   if ("IntersectionObserver" in window) {
     const revIO = new IntersectionObserver(entries => {
@@ -705,34 +705,49 @@ function setupScroll(){
   function seed(){
     rain = []; const n = Math.round(Math.max(110, Math.min(230, W / 3.2)));
     for (let i = 0; i < n; i++) rain.push(mkRain(true));
+    function bottomY(x){
+      const f = x / W;
+      if (f <= RIM[0][0]) return RIM[0][1] * H;
+      for (let i = 1; i < RIM.length; i++) if (f <= RIM[i][0]) { const a = RIM[i-1], b = RIM[i]; return (a[1] + (b[1]-a[1]) * (f-a[0])/(b[0]-a[0])) * H; }
+      return RIM[RIM.length-1][1] * H;
+    }
     beads = [];
-    // micro-droplet clusters beading on the upper surface and along the contours
-    for (let i = 0; i < 230; i++) {
-      const x = rnd(.12, .86) * W;
-      const top = surfY(x);
-      const y = top + rnd(2, 1) * Math.pow(Math.random(), 1.6) * .30 * H;
-      if (y > .80 * H) continue;
-      beads.push({ x, y, r: rnd(1.2, 3.8) * Math.max(.75, W / 640), tw: rnd(0, 6.28) });
+    // glossy micro-droplet clusters constrained strictly to the pillow's curved upper contour
+    for (let i = 0; i < 165; i++) {
+      const x = rnd(.16, .82) * W;
+      const top = surfY(x) + .025 * H;
+      const bot = Math.min(bottomY(x) - .04 * H, top + .34 * H);
+      if (bot <= top + 6) continue;
+      const y = top + Math.pow(Math.random(), 1.35) * (bot - top);
+      beads.push({ x, y, r: rnd(1.4, 3.6) * Math.max(.75, W / 640), tw: rnd(0, 6.28) });
     }
     rimBeads = [];
-    for (let i = 0; i < 26; i++) { const [x, y] = rimPt(Math.random()); rimBeads.push({ x: x + rnd(-3, 3), y: y + rnd(-5, 2), r: rnd(1.0, 2.8) * Math.max(.75, W / 640), tw: rnd(0, 6.28) }); }
+    for (let i = 0; i < 24; i++) { const [x, y] = rimPt(rnd(.10, .82)); rimBeads.push({ x: x + rnd(-2, 2), y: y + rnd(-4, 1), r: rnd(1.3, 2.9) * Math.max(.75, W / 640), tw: rnd(0, 6.28) }); }
   }
   resize();
   window.addEventListener("resize", resize);
 
   function droplet(x, y, r, alpha){
-    // glass-like bead: soft refraction body, darker lower rim, bright specular dot
-    const g = ctx.createRadialGradient(x - r*.3, y - r*.35, r*.05, x, y, r*1.1);
-    g.addColorStop(0, "rgba(255,255,255," + (.85*alpha) + ")");
-    g.addColorStop(.35, "rgba(214,236,250," + (.42*alpha) + ")");
-    g.addColorStop(.8, "rgba(96,156,210," + (.42*alpha) + ")");
-    g.addColorStop(1, "rgba(40,95,150," + (.55*alpha) + ")");
+    // realistic 3D glossy micro-bead: soft contact shadow + cool-teal refractive dome + crisp top-left specular dot + lower-right bounce
+    ctx.fillStyle = "rgba(16,43,67," + (.20 * alpha) + ")";
+    ctx.beginPath(); ctx.ellipse(x + r*.24, y + r*.36, r*.95, r*.82, 0, 0, Math.PI*2); ctx.fill();
+
+    const g = ctx.createRadialGradient(x - r*.28, y - r*.30, r*.08, x + r*.12, y + r*.15, r*1.15);
+    g.addColorStop(0, "rgba(235,248,255," + (.82 * alpha) + ")");
+    g.addColorStop(.38, "rgba(130,196,226," + (.52 * alpha) + ")");
+    g.addColorStop(.78, "rgba(28,124,166," + (.46 * alpha) + ")");
+    g.addColorStop(1, "rgba(16,68,104," + (.58 * alpha) + ")");
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.ellipse(x, y, r, r*1.08, 0, 0, Math.PI*2); ctx.fill();
-    if (r > 1.3) {
-      ctx.fillStyle = "rgba(255,255,255," + (.95*alpha) + ")";
-      ctx.beginPath(); ctx.arc(x - r*.32, y - r*.36, Math.max(.45, r*.26), 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, y, r, r*1.06, 0, 0, Math.PI*2); ctx.fill();
+
+    // delicate lower-right internal caustic bounce
+    if (r > 1.5) {
+      ctx.fillStyle = "rgba(210,242,255," + (.55 * alpha) + ")";
+      ctx.beginPath(); ctx.ellipse(x + r*.28, y + r*.34, r*.36, r*.20, -0.5, 0, Math.PI*2); ctx.fill();
     }
+    // crisp top-left pure-white specular highlight dot
+    ctx.fillStyle = "rgba(255,255,255," + (.96 * alpha) + ")";
+    ctx.beginPath(); ctx.arc(x - r*.32, y - r*.34, Math.max(.55, r*.28), 0, Math.PI*2); ctx.fill();
   }
 
   let last = performance.now(), t = 0, dripT = 0;

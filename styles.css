@@ -126,7 +126,7 @@ h2{font-size:clamp(32px,4.2vw,60px)}
 .w1{width:34px;height:44px;left:12%;top:6%}.w2{width:22px;height:29px;left:80%;top:14%}.w3{width:16px;height:21px;left:6%;top:60%}.w4{width:26px;height:34px;left:86%;top:62%}.w5{width:14px;height:18px;left:50%;top:0}
 .ripple{position:absolute;left:50%;bottom:6%;width:46%;aspect-ratio:4/1;border-radius:50%;border:1.5px solid rgba(63,138,166,.35);transform:translateX(-50%)}
 .r2{width:62%;opacity:.6}
-.fv-air svg,.fv-neck svg{position:absolute;inset:0;width:100%;height:100%}
+.fv-air > svg,.fv-neck > svg{position:absolute;inset:0;width:100%;height:100%}
 .flow{stroke:rgba(63,138,166,.6);stroke-width:3;stroke-linecap:round;stroke-dasharray:18 22;animation:airflow 2.6s linear infinite}
 .f2{animation-duration:3.2s}.f3{animation-duration:2.9s}
 .contour{stroke:var(--navy-2);stroke-width:3;stroke-linecap:round;fill:none;stroke-dasharray:600;stroke-dashoffset:600}
@@ -1437,7 +1437,7 @@ body.reduced .dh-pressure,body.reduced .dh-indent,body.reduced .dh-air{opacity:1
 .wp-card{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#fff;border:1px solid rgba(16,43,67,.07);box-shadow:0 30px 60px -46px rgba(16,43,67,.5);transition:transform .4s var(--ease)}
 .wp-card:hover{transform:translateY(-4px)}
 .wp-cover{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;background:#102B43}
-.wp-cover img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.wp-cover > img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
 .wp-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,43,67,.15),rgba(16,43,67,.55))}
 .wp-code{position:absolute;left:16px;top:14px;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(246,243,237,.92);color:#102B43;font-size:12px;font-weight:700;letter-spacing:.14em}
 .wp-diagram{position:absolute;left:8%;right:8%;bottom:8%;width:84%;height:40%;z-index:2;fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.6;stroke-linecap:round}
@@ -1852,7 +1852,7 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .fv-wash .b1,.fv-wash .b4{width:13px;height:14px}
 .pmark-mo-press{left:17%;top:66%;width:9%;transform:rotate(-16deg);opacity:.62}
 /* Req 32: restrained standardized mark on white-paper covers */
-.pmark-wp{left:5%;bottom:7%;width:11%;opacity:.78;mix-blend-mode:normal;filter:drop-shadow(0 1px 2px rgba(16,43,67,.45));z-index:2}
+.pmark-wp{left:5%;bottom:7%;width:17%;opacity:.95;mix-blend-mode:normal;filter:drop-shadow(0 1px 3px rgba(16,43,67,.55));z-index:2}
 
 /* ===== MULTI-PAGE ARCHITECTURE (requirement 34) ===== */
 .nav-links a.active{color:var(--ink)}
@@ -1951,3 +1951,9 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .wv figcaption{margin:14px 4px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5b6b7c;font-weight:600}
 .wv figcaption span{color:#107FA6;font-weight:650}
 @media (max-width:768px){.wv picture{border-radius:16px}}
+
+/* QA polish: hide artificial static oval ripple in Stage 02 + match promoted subpage h1 typography */
+.fv-wash .ripple{display:none}
+.subpage .specs-head h1,.subpage .wp-head h1,.subpage .who-head h1,.subpage .section-head h1{font-size:clamp(32px,4.2vw,60px)}
+.fit-head h1{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.035em;line-height:1.04;color:#102B43}
+.studio-head h1{font-size:clamp(34px,4.4vw,64px);letter-spacing:-.03em;color:#102B43;margin-top:10px;line-height:1.02}
