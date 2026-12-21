@@ -2152,3 +2152,5 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 
 /* Fit bypass bar */
 .fit-bypass-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-radius:14px;background:#fff;border:1px solid rgba(16,43,67,.1);margin-bottom:24px;font-size:14px;color:var(--ink-2)}
+
+.article-toc a.btn-dark{color:#fff}
