@@ -683,40 +683,50 @@ function setupScroll(){
     const x0 = s.x * W;
     const y0 = -0.005 * H;
     const y1 = s.end * H;
-    const w = Math.max(2.2, s.w * W * 0.34);
-    const steps = 40;
-    const pts = [];
+    const w = Math.max(3.6, s.w * W * 0.5);
+    const steps = 48;
+    const L = [], R = [], C = [];
     for (let i = 0; i <= steps; i++) {
       const u = i / steps;
       const y = y0 + (y1 - y0) * u;
-      const sway = Math.sin(u * 6 - time * 5 * s.sp + s.ph) * w * 0.9 * u;
-      pts.push([x0 + sway, y]);
+      const sway = Math.sin(u * 5 - time * 3.2 * s.sp + s.ph) * w * 0.55 * u;
+      // gentle breathing width so the column reads as flowing liquid, not a rod
+      const ww = w * (0.92 + 0.16 * Math.sin(u * 9 - time * 6 * s.sp + s.ph));
+      const cx = x0 + sway;
+      L.push([cx - ww / 2, y]); R.push([cx + ww / 2, y]); C.push([cx, y, ww]);
     }
-    const path = () => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); };
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    // soft outer glow of the falling stream
-    const gg = ctx.createLinearGradient(0, y0, 0, y1);
-    gg.addColorStop(0, "rgba(120,180,228,.22)");
-    gg.addColorStop(1, "rgba(100,165,220,.30)");
-    path(); ctx.strokeStyle = gg; ctx.lineWidth = w * 2.6; ctx.stroke();
-    // translucent water core
-    const g = ctx.createLinearGradient(0, y0, 0, y1);
-    g.addColorStop(0, "rgba(95,165,220,.55)");
-    g.addColorStop(1, "rgba(80,150,210,.72)");
-    path(); ctx.strokeStyle = g; ctx.lineWidth = w; ctx.stroke();
-    // thin bright highlight
-    ctx.save(); ctx.translate(-w * 0.22, 0);
-    path(); ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = Math.max(0.8, w * 0.28); ctx.stroke();
-    ctx.restore();
-    // beads of water travelling down the stream, which reads as flowing water
-    for (let k = 0; k < 5; k++) {
-      const u = ((time * 0.85 * s.sp + k / 5 + s.ph * 0.13) % 1);
-      const y = y0 + (y1 - y0) * u;
-      const sway = Math.sin(u * 6 - time * 5 * s.sp + s.ph) * w * 0.9 * u;
-      const al = Math.min(1, u * 6) * 0.85;
-      ctx.fillStyle = "rgba(235,246,255," + al + ")";
-      ctx.beginPath(); ctx.ellipse(x0 + sway, y, w * 0.62, w * 1.15, 0, 0, Math.PI * 2); ctx.fill();
+    const body = () => { ctx.beginPath(); L.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); for (let i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]); ctx.closePath(); };
+    // soft halo
+    ctx.save(); ctx.shadowColor = 'rgba(90,160,215,.35)'; ctx.shadowBlur = w * 1.4;
+    const halo = ctx.createLinearGradient(0, y0, 0, y1);
+    halo.addColorStop(0, 'rgba(120,180,228,.45)'); halo.addColorStop(1, 'rgba(90,160,215,.6)');
+    body(); ctx.fillStyle = halo; ctx.fill(); ctx.restore();
+    // crystalline translucent body, darker refractive edges
+    const g = ctx.createLinearGradient(x0 - w, 0, x0 + w, 0);
+    g.addColorStop(0, 'rgba(40,105,175,.88)');
+    g.addColorStop(.22, 'rgba(140,200,236,.8)');
+    g.addColorStop(.45, 'rgba(225,244,255,.85)');
+    g.addColorStop(.75, 'rgba(110,180,226,.82)');
+    g.addColorStop(1, 'rgba(30,90,160,.9)');
+    body(); ctx.fillStyle = g; ctx.fill();
+    // bright specular streak running down the stream
+    ctx.beginPath();
+    C.forEach((p, i) => { const x = p[0] - p[2] * 0.2; i ? ctx.lineTo(x, p[1]) : ctx.moveTo(x, p[1]); });
+    ctx.strokeStyle = 'rgba(255,255,255,.88)'; ctx.lineWidth = Math.max(1, w * 0.2); ctx.lineCap = 'round'; ctx.stroke();
+    // faint travelling shimmer bands
+    for (let k = 0; k < 4; k++) {
+      const u = ((time * 0.55 * s.sp + k / 4 + s.ph * 0.1) % 1);
+      const idx = Math.round(u * steps);
+      const p = C[idx];
+      const al = Math.min(1, u * 5) * 0.35;
+      const gg = ctx.createLinearGradient(0, p[1] - w * 1.6, 0, p[1] + w * 1.6);
+      gg.addColorStop(0, 'rgba(255,255,255,0)'); gg.addColorStop(.5, 'rgba(255,255,255,' + al + ')'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gg; ctx.fillRect(p[0] - p[2] / 2, p[1] - w * 1.6, p[2], w * 3.2);
     }
+    // rounded droplet tip at the impact end
+    const tip = C[steps];
+    ctx.fillStyle = 'rgba(150,205,238,.55)';
+    ctx.beginPath(); ctx.ellipse(tip[0], tip[1], tip[2] * .55, tip[2] * .8, 0, 0, Math.PI * 2); ctx.fill();
     return [x0, y1];
   }
 

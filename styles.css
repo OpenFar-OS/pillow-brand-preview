@@ -1838,3 +1838,16 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 #studio{scroll-margin-top:84px}
 .pmark-card-pillow{left:12%;top:70%;width:8%;transform:rotate(-6deg);opacity:.8}
 .pmark-card-insole{left:47%;top:27%;width:7.5%;transform:rotate(-14deg);opacity:.55}
+
+/* requirement 30 polish 4: desktop air bubbles larger and clearer; glistening drips */
+@media (min-width:981px){
+  .fv-bubbles .ab1,.fv-bubbles .ab4,.fv-bubbles .ab6,.fv-bubbles .ab12{width:38px;height:38px}
+  .fv-bubbles .ab2{width:48px;height:48px}
+  .fv-bubbles .ab3,.fv-bubbles .ab5,.fv-bubbles .ab9,.fv-bubbles .ab11,.fv-bubbles .ab14{width:29px;height:29px}
+  .fv-bubbles .ab7,.fv-bubbles .ab8,.fv-bubbles .ab10,.fv-bubbles .ab13,.fv-bubbles .ab15,.fv-bubbles .ab16{width:21px;height:21px}
+}
+.fv-bubbles .ab{border-color:rgba(12,100,150,.9)}
+.fv-wash .wdrop,.fv-wash .bead{background:radial-gradient(circle at 34% 28%,#fff 0 16%,rgba(226,243,252,.9) 34%,rgba(120,180,225,.78) 66%,rgba(45,105,165,.85) 100%);box-shadow:inset -3px -4px 7px rgba(30,80,140,.4),inset 2px 2px 3px #fff,0 3px 9px rgba(30,80,140,.35);border:1px solid rgba(60,120,180,.35)}
+.fv-wash .q1,.fv-wash .q2,.fv-wash .q3{width:16px;height:22px}
+.fv-wash .b1,.fv-wash .b4{width:13px;height:14px}
+.pmark-mo-press{left:17%;top:66%;width:9%;transform:rotate(-16deg);opacity:.62}
