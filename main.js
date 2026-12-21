@@ -16,7 +16,7 @@ const onScrollNav = () => { if (nav) nav.classList.toggle("scrolled", window.scr
 window.addEventListener("scroll", onScrollNav, { passive: true }); onScrollNav();
 
 const burger = document.getElementById("burger");
-const menu = document.getElementById("menu");
+const menu = document.getElementById("drawer") || document.getElementById("menu");
 function setMenu(open){
   if (!menu || !burger) return;
   menu.classList.toggle("open", open);
@@ -73,8 +73,8 @@ document.querySelectorAll("[data-note]").forEach(b => b.addEventListener("click"
 }));
 
 /* ---------- hero intro ---------- */
-const cards = gsap.utils ? gsap.utils.toArray("[data-card]") : [...document.querySelectorAll("[data-card]")];
-let introDone = false;
+const cards = (hasGsap && gsap.utils) ? gsap.utils.toArray("[data-card]") : [...document.querySelectorAll("[data-card]")];
+var introDone = false;
 function intro(){
   if (introDone) return; introDone = true;
   if (!document.querySelector(".hero")) {
