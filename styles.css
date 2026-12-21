@@ -1941,3 +1941,13 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .fv-wash .q1,.fv-wash .q2,.fv-wash .q3{width:9px;height:12px}
 .fv-wash .q4,.fv-wash .q5,.fv-wash .q6{width:7px;height:10px}
 .fv-wash .b1,.fv-wash .b2,.fv-wash .b3,.fv-wash .b4,.fv-wash .b5{width:5px;height:5px}
+
+/* requirement 39: about page brand visual showcases */
+.who-visuals{padding:clamp(20px,3vw,40px) clamp(20px,5vw,72px) clamp(60px,7vw,110px);background:#f6f3ed}
+.who-visuals-inner{max-width:1296px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(36px,4.5vw,72px)}
+.wv{margin:0}
+.wv picture{display:block;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(16,43,67,.45),0 0 0 1px rgba(16,43,67,.05);background:#eef3f7}
+.wv img{width:100%;height:auto;display:block}
+.wv figcaption{margin:14px 4px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5b6b7c;font-weight:600}
+.wv figcaption span{color:#107FA6;font-weight:650}
+@media (max-width:768px){.wv picture{border-radius:16px}}
