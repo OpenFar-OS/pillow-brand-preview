@@ -365,7 +365,7 @@ ${scriptsExtra}
     <p class="v2-sub">Breathable, washable, zoned-lattice support engineered for daily rest, movement, and sitting.</p>
     <div class="v2-grid-4">
       ${everyday.map(card).join("")}
-      <article class="v2-card" style="background:#FAF8F4;border-style:dashed">
+      <article class="v2-card" style="background:#FFFFFF;border-style:dashed">
         <div class="v2-card-media"><img src="${root}assets/lattice-macro.webp" alt="FarSoma Lumbar Support planned release lattice view" loading="lazy" decoding="async" width="800" height="500"></div>
         <span class="v2-badge v2-badge-muted">Planned Release</span>
         <h3>Lumbar Support</h3>
@@ -1506,7 +1506,7 @@ for (const [legacyFile, target] of legacyRedirects) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Redirecting to FarSoma…</title>
 <link rel="canonical" href="${targetUrl}">
 <meta http-equiv="refresh" content="0; url=${target}">

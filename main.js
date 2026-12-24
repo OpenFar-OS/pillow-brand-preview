@@ -938,7 +938,7 @@ function setupScroll(){
 (function(){
   if (!hasGsap || reduce) { document.body.classList.add("no-motion"); return; }
 
-  // philosophy: a measuring pulse travels from IQ to Cradle, then the ideas light up in turn
+  // philosophy: a measuring pulse travels across the signature, then the ideas light up in turn
   const philo = document.querySelector(".philo");
   if (philo && window.ScrollTrigger) {
     const dot = philo.querySelector(".mj-dot");

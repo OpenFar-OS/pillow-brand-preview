@@ -278,7 +278,7 @@ async function init(){
   function makeKnit(){
     const c = document.createElement('canvas'); c.width = c.height = 512;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#f7f4ee'; ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, 512, 512);
     const s = 16;
     for (let y = 0; y < 512 + s; y += s) for (let x = 0; x < 512 + s; x += s) {
       const ox = ((y / s) % 2) * s / 2;
