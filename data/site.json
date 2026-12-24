@@ -1,18 +1,18 @@
 {
-  "brand": "IQCradle",
+  "brand": "FarSoma",
   "positioning": "Personalized Ergonomics Technology",
   "slogans": {
     "hero": "Intelligent Support. Natural Comfort.",
     "philosophy": "The intelligence is in the fit.",
     "pillowAd": "Cradle Your Head. Rest Your Mind."
   },
-  "baseUrl": "https://openfar-os.github.io/pillow-brand-preview",
-  "productionUrl": "https://iqcradle.com",
+  "baseUrl": "https://www.farsoma.com",
+  "productionUrl": "https://www.farsoma.com",
   "hq": "Singapore",
   "emails": {
-    "general": "info@iqcradle.com",
-    "sales": "sales@iqcradle.com",
-    "support": "support@iqcradle.com"
+    "general": "info@farsoma.com",
+    "sales": "sales@farsoma.com",
+    "support": "support@farsoma.com"
   },
   "nav": [
     {

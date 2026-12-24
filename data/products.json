@@ -37,13 +37,13 @@
       "slug": "contour-pillow",
       "category": "everyday",
       "flagship": true,
-      "name": "IQCradle Contour Pillow",
+      "name": "FarSoma Contour Pillow",
       "shortName": "Contour Pillow",
       "slogan": "Cradle Your Head. Rest Your Mind.",
       "eyebrow": "Everyday Comfort · Sleep Biomechanics",
       "heroImage": "assets/pillow-open.webp",
       "altImage": "assets/pillow-closed.webp",
-      "heroAlt": "IQCradle 3D-printed zoned-lattice contour pillow with knitted cover partly unzipped showing the open lattice core",
+      "heroAlt": "FarSoma 3D-printed zoned-lattice contour pillow with knitted cover partly unzipped showing the open lattice core",
       "studioProduct": "pillow",
       "fitUrl": "fit/pillow/",
       "summary": "A continuous, glue-free 3D-printed spiral lattice pillow combining a softer occipital head cradle with a higher-density cervical bolster — breathable through every cell and fully rinsable under running water.",
@@ -132,47 +132,47 @@
         }
       ],
       "fitComparison": {
-        "tier1": "Tier 1 — Personalized Fit Matching: Complete our 5-factor online assessment (posture, shoulder frame, firmness preference, climate, daily neck strain) to match directly to one of 6 Precision-Matched Configurations (IQ-CP-S/F-LO/MD/HI). No 3D body scan required.",
+        "tier1": "Tier 1 — Personalized Fit Matching: Complete our 5-factor online assessment (posture, shoulder frame, firmness preference, climate, daily neck strain) to match directly to one of 6 Precision-Matched Configurations (FS-CP-S/F-LO/MD/HI). No 3D body scan required.",
         "tier2": "Tier 2 — Bespoke 1-to-1 3D Scan Customization: Available through our clinical and partner scanning network for sleepers requiring custom cervical geometry printed point-by-point from an individual 3D head-and-neck scan."
       },
       "configurations": [
         {
-          "sku": "IQ-CP-S-LO",
+          "sku": "FS-CP-S-LO",
           "feel": "Soft",
           "loft": "Low Loft",
           "bestFor": "Back sleepers & narrower shoulder frames seeking a gentler cradle",
           "dims": "600 × 400 × 150 mm (low contour profile)"
         },
         {
-          "sku": "IQ-CP-S-MD",
+          "sku": "FS-CP-S-MD",
           "feel": "Soft",
           "loft": "Medium Loft",
           "bestFor": "Combination back/side sleepers & average frames preferring softer feel",
           "dims": "600 × 400 × 150 mm (balanced contour profile)"
         },
         {
-          "sku": "IQ-CP-S-HI",
+          "sku": "FS-CP-S-HI",
           "feel": "Soft",
           "loft": "High Loft",
           "bestFor": "Side sleepers & broader frames wanting plush head cradling with elevated neck height",
           "dims": "600 × 400 × 150 mm (elevated contour profile)"
         },
         {
-          "sku": "IQ-CP-F-LO",
+          "sku": "FS-CP-F-LO",
           "feel": "Firm",
           "loft": "Low Loft",
           "bestFor": "Back sleepers preferring crisp, structured cervical support",
           "dims": "600 × 400 × 150 mm (low contour profile)"
         },
         {
-          "sku": "IQ-CP-F-MD",
+          "sku": "FS-CP-F-MD",
           "feel": "Firm",
           "loft": "Medium Loft",
           "bestFor": "Combination sleepers seeking structured neck hold and rapid rebound",
           "dims": "600 × 400 × 150 mm (balanced contour profile)"
         },
         {
-          "sku": "IQ-CP-F-HI",
+          "sku": "FS-CP-F-HI",
           "feel": "Firm",
           "loft": "High Loft",
           "bestFor": "Dedicated side sleepers & broader frames requiring maximum cervical height & stability",
@@ -226,12 +226,12 @@
       "shippingSummary": "Standard Precision-Matched Contour Pillows (Tier 1) are covered by our regional delivery, loft-exchange, and multi-year structural warranty framework. Bespoke 1-to-1 scanned pillows (Tier 2) follow custom manufacturing lead times with specialist fit-calibration coverage.",
       "faqs": [
         {
-          "q": "How do I choose between Soft and Firm on the IQCradle Contour Pillow?",
+          "q": "How do I choose between Soft and Firm on the FarSoma Contour Pillow?",
           "a": "Choose Soft if you prefer a gentler, more enveloping occipital cradle or are a light sleeper sensitive to surface firmness. Choose Firm if you prefer crisp cervical stabilization, carry daytime neck tension, or want higher structural hold under broader shoulders."
         },
         {
           "q": "Are the 6 configurations custom 3D-scanned for each person?",
-          "a": "No. The 6 Precision-Matched Configurations (IQ-CP-S/F-LO/MD/HI) are Tier 1 ready-to-order matched fits selected via our 5-factor online assessment. True Tier 2 bespoke 1-to-1 3D-scanned pillows are available separately through our clinical and partner scanning network."
+          "a": "No. The 6 Precision-Matched Configurations (FS-CP-S/F-LO/MD/HI) are Tier 1 ready-to-order matched fits selected via our 5-factor online assessment. True Tier 2 bespoke 1-to-1 3D-scanned pillows are available separately through our clinical and partner scanning network."
         },
         {
           "q": "Can I rinse the 3D-printed lattice core under water?",
@@ -261,13 +261,13 @@
       "slug": "insoles",
       "category": "everyday",
       "flagship": true,
-      "name": "IQCradle Custom 3D Insoles",
+      "name": "FarSoma Custom 3D Insoles",
       "shortName": "Custom 3D Insoles",
       "slogan": "Precision under every stride.",
       "eyebrow": "Everyday Comfort · Plantar & Gait Biomechanics",
       "heroImage": "assets/prod-insoles.webp",
       "altImage": "assets/insole-pair-top.webp",
-      "heroAlt": "IQCradle 3D-printed multi-density lattice insole with green structural underside and contoured white top layer",
+      "heroAlt": "FarSoma 3D-printed multi-density lattice insole with green structural underside and contoured white top layer",
       "studioProduct": "insole",
       "fitUrl": "fit/insoles/",
       "summary": "Multi-density 3D-printed TPU lattice insoles balancing structured midfoot arch support, impact-absorbing heel cushioning, and flexible forefoot propulsion — available in 6 Precision-Matched Configurations or true Bespoke 1-to-1 3D plantar scan editions.",
@@ -356,47 +356,47 @@
         }
       ],
       "fitComparison": {
-        "tier1": "Tier 1 — Personalized Fit Matching: Answer 5 foot-and-gait questions on /fit/insoles/ to match to one of 6 Precision-Matched Insole Configurations (IQ-IN-S/F-LO/MD/HI) in your shoe size. Ready-to-order — no 3D scan required.",
+        "tier1": "Tier 1 — Personalized Fit Matching: Answer 5 foot-and-gait questions on /fit/insoles/ to match to one of 6 Precision-Matched Insole Configurations (FS-IN-S/F-LO/MD/HI) in your shoe size. Ready-to-order — no 3D scan required.",
         "tier2": "Tier 2 — Bespoke 1-to-1 3D Scan Customization: Visit a partner clinic or scanning studio for contactless 3D plantar capture. Each left and right insole is parametrically generated point-by-point for your exact foot contour."
       },
       "configurations": [
         {
-          "sku": "IQ-IN-S-LO",
+          "sku": "FS-IN-S-LO",
           "feel": "Cushioned",
           "loft": "Low Arch",
           "bestFor": "Low/flat arches seeking gentle everyday walking comfort & shock absorption",
           "dims": "Sized by EU / US shoe sizing"
         },
         {
-          "sku": "IQ-IN-S-MD",
+          "sku": "FS-IN-S-MD",
           "feel": "Cushioned",
           "loft": "Neutral Arch",
           "bestFor": "Neutral arches prioritizing all-day standing softness & heel relief",
           "dims": "Sized by EU / US shoe sizing"
         },
         {
-          "sku": "IQ-IN-S-HI",
+          "sku": "FS-IN-S-HI",
           "feel": "Cushioned",
           "loft": "High Arch",
           "bestFor": "High arches needing fuller midfoot contact with plush forefoot decompression",
           "dims": "Sized by EU / US shoe sizing"
         },
         {
-          "sku": "IQ-IN-F-LO",
+          "sku": "FS-IN-F-LO",
           "feel": "Structured",
           "loft": "Low Arch",
           "bestFor": "Flat/overpronating feet needing firm medial arch stabilization",
           "dims": "Sized by EU / US shoe sizing"
         },
         {
-          "sku": "IQ-IN-F-MD",
+          "sku": "FS-IN-F-MD",
           "feel": "Structured",
           "loft": "Neutral Arch",
           "bestFor": "Runners and active wearers seeking responsive gait alignment & energy return",
           "dims": "Sized by EU / US shoe sizing"
         },
         {
-          "sku": "IQ-IN-F-HI",
+          "sku": "FS-IN-F-HI",
           "feel": "Structured",
           "loft": "High Arch",
           "bestFor": "High arches in athletic footwear needing crisp lateral stability and load sharing",
@@ -441,12 +441,12 @@
       "shippingSummary": "Tier 1 Precision-Matched Insoles qualify for standard regional delivery and size/configuration exchange. Tier 2 Bespoke 1-to-1 3D-Scanned Insoles are custom-printed per scan with dedicated clinic fit-verification support.",
       "faqs": [
         {
-          "q": "Do I need a 3D foot scan to order IQCradle insoles?",
+          "q": "Do I need a 3D foot scan to order FarSoma insoles?",
           "a": "No — you have two clear choices. Tier 1 Personalized Fit Matching pairs you to one of 6 Precision-Matched Insole Configurations using our 5-factor online assessment with no scan needed. Tier 2 Bespoke 1-to-1 3D Scan Customization is optional when you want left/right custom geometry from a partner 3D plantar scan."
         },
         {
           "q": "Will they fit inside my existing running or everyday shoes?",
-          "a": "Yes. Simply remove the factory flat liner from your athletic or casual shoes and insert the IQCradle insoles."
+          "a": "Yes. Simply remove the factory flat liner from your athletic or casual shoes and insert the FarSoma insoles."
         },
         {
           "q": "How are TPU lattice insoles different from standard foam inserts?",
@@ -470,13 +470,13 @@
       "slug": "seat-cushion",
       "category": "everyday",
       "flagship": false,
-      "name": "IQCradle Ergonomic Seat Cushion",
+      "name": "FarSoma Ergonomic Seat Cushion",
       "shortName": "Ergonomic Seat Cushion",
       "slogan": "Balanced pressure for every seated hour.",
       "eyebrow": "Everyday Comfort · Seating & Pressure Distribution",
       "heroImage": "assets/cushion-overhead-channel.webp",
       "altImage": "assets/cushion-side-profile.webp",
-      "heroAlt": "Overhead view of the IQCradle 3D-printed zoned-lattice ergonomic seat cushion showing the central pressure-relief channel",
+      "heroAlt": "Overhead view of the FarSoma 3D-printed zoned-lattice ergonomic seat cushion showing the central pressure-relief channel",
       "studioProduct": "seat-cushion",
       "fitUrl": "fit/pillow/",
       "summary": "An open-grid 3D-printed lattice seat cushion engineered to disperse sit-bone (ischial) peak pressure, relieve coccyx tension through a recessed central channel, and keep seated micro-climates cool.",
@@ -553,14 +553,14 @@
       },
       "configurations": [
         {
-          "sku": "IQ-SC-STD",
+          "sku": "FS-SC-STD",
           "feel": "Balanced",
           "loft": "Standard Profile",
           "bestFor": "Office chairs, home desks, and everyday seating",
           "dims": "Standard ergonomic seat footprint"
         },
         {
-          "sku": "IQ-SC-FRM",
+          "sku": "FS-SC-FRM",
           "feel": "Structured",
           "loft": "Firm Support Profile",
           "bestFor": "Extended driving, firmer pelvic stabilization, and higher seated loads",
@@ -608,13 +608,13 @@
       "slug": "spinal-braces",
       "category": "clinical",
       "flagship": false,
-      "name": "IQCradle Spinal & Scoliosis Braces",
+      "name": "FarSoma Spinal & Scoliosis Braces",
       "shortName": "Spinal Braces",
       "slogan": "Contactless 3D torso capture. Breathable clinical precision.",
       "eyebrow": "Clinical & Mobility · Tier 2 Bespoke Orthotics",
       "heroImage": "assets/prod-brace.webp",
       "altImage": "assets/brace-worn-front.webp",
-      "heroAlt": "IQCradle custom-contoured 3D-printed perforated spinal brace",
+      "heroAlt": "FarSoma custom-contoured 3D-printed perforated spinal brace",
       "studioProduct": "spinal-brace",
       "fitUrl": "partners/#clinics",
       "summary": "Patient-specific perforated spinal orthoses modeled point-by-point from contactless 0.5 mm 3D torso scans — replacing heavy, non-breathable plaster casts with lightweight ventilated shells calibrated at clinical try-on.",
@@ -691,7 +691,7 @@
       },
       "configurations": [
         {
-          "sku": "IQ-SB-1TO1",
+          "sku": "FS-SB-1TO1",
           "feel": "Clinician-Specified",
           "loft": "1-to-1 Torso Contour",
           "bestFor": "Prescribed thoracolumbar & scoliosis bracing via clinical partners",
@@ -739,13 +739,13 @@
       "slug": "external-fixation",
       "category": "clinical",
       "flagship": false,
-      "name": "IQCradle External Fixation Braces",
+      "name": "FarSoma External Fixation Braces",
       "shortName": "External Fixation",
       "slogan": "Breathable, water-tolerant limb stabilization.",
       "eyebrow": "Clinical & Mobility · Tier 2 Bespoke Orthotics",
       "heroImage": "assets/prod-fixation-v8.webp",
       "altImage": "assets/fixation-detail.webp",
-      "heroAlt": "IQCradle 3D-printed ventilated external fixation limb brace",
+      "heroAlt": "FarSoma 3D-printed ventilated external fixation limb brace",
       "studioProduct": "pillow",
       "fitUrl": "partners/#clinics",
       "summary": "Patient-specific 3D-printed external limb stabilization braces for wrist, elbow, ankle, and lower limb — engineered with open lattice ventilation so skin stays dry, visible, and hygienic throughout recovery.",
@@ -809,7 +809,7 @@
       },
       "configurations": [
         {
-          "sku": "IQ-EF-1TO1",
+          "sku": "FS-EF-1TO1",
           "feel": "Clinician-Specified",
           "loft": "1-to-1 Limb Contour",
           "bestFor": "Prescribed external limb stabilization",
@@ -832,7 +832,7 @@
       "shippingSummary": "Fulfilled via clinical and rehabilitation partner workflows.",
       "faqs": [
         {
-          "q": "Who fits IQCradle external fixation braces?",
+          "q": "Who fits FarSoma external fixation braces?",
           "a": "They are prescribed, scanned, and fitted exclusively by qualified orthopedic and rehabilitation professionals."
         }
       ],
@@ -850,13 +850,13 @@
       "slug": "prosthetics",
       "category": "clinical",
       "flagship": false,
-      "name": "IQCradle Prosthetic Sockets & Covers",
+      "name": "FarSoma Prosthetic Sockets & Covers",
       "shortName": "Prosthetics",
       "slogan": "Digitally sculpted comfort and protective aesthetic form.",
       "eyebrow": "Clinical & Mobility · Tier 2 Bespoke Mobility",
       "heroImage": "assets/prod-prosthetics.webp",
       "altImage": "assets/prosthetic-socket-interior.webp",
-      "heroAlt": "IQCradle 3D-printed custom prosthetic socket and protective cover",
+      "heroAlt": "FarSoma 3D-printed custom prosthetic socket and protective cover",
       "studioProduct": "pillow",
       "fitUrl": "partners/#clinics",
       "summary": "Digitally sculpted prosthetic sockets and lightweight protective fairing covers derived from residual-limb 3D scans — uniting repeatable fit precision with breathable, impact-resistant additive design.",
@@ -920,7 +920,7 @@
       },
       "configurations": [
         {
-          "sku": "IQ-PR-1TO1",
+          "sku": "FS-PR-1TO1",
           "feel": "Prosthetist-Specified",
           "loft": "1-to-1 Residual Limb Contour",
           "bestFor": "Custom prosthetic sockets & protective fairing covers",
@@ -943,7 +943,7 @@
       "shippingSummary": "Delivered directly to certified prosthetic clinics and partner fabrication centers.",
       "faqs": [
         {
-          "q": "How do prosthetic clinics partner with IQCradle?",
+          "q": "How do prosthetic clinics partner with FarSoma?",
           "a": "Clinics can request our digital workflow specifications and sample kit via the Global Partners portal."
         }
       ],

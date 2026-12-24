@@ -1,0 +1,27 @@
+{
+  "name": "FarSoma",
+  "short_name": "FarSoma",
+  "description": "FarSoma — Intelligent Support. Natural Comfort. Personalized 3D-printed zoned-lattice ergonomics.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3ED",
+  "theme_color": "#102B43",
+  "icons": [
+    {
+      "src": "assets/brand/farsoma/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/farsoma/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/farsoma/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,7 +1,37 @@
-# IQCradle GitHub Pages Preview Environment
-# Prevents accidental search indexing of staging/preview URLs.
-# On commercial launch at iqcradle.com, replace this file with robots.production.txt.
-User-agent: *
+# FarSoma Robots Policy (for https://www.farsoma.com/)
+# Explicitly permits search discovery & AI retrieval while keeping model training (GPTBot) separately configurable
+# and protecting private user/scan/order routes.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+# Model training crawler configured separately from ChatGPT Search (OAI-SearchBot)
+User-agent: GPTBot
 Disallow: /
 
-Sitemap: https://openfar-os.github.io/pillow-brand-preview/sitemap.xml
+User-agent: *
+Allow: /
+Disallow: /account/
+Disallow: /orders/
+Disallow: /scans/
+Disallow: /fit-profile/
+
+Sitemap: https://www.farsoma.com/sitemap.xml

@@ -18,8 +18,8 @@ const guidesData = readJson("data/guides.json");
 const regionsData = readJson("data/regions.json");
 const i18nData = readJson("data/i18n-regions.json");
 
-const BASE_URL = site.baseUrl; // https://openfar-os.github.io/pillow-brand-preview
-const PROD_URL = site.productionUrl; // https://iqcradle.com
+const BASE_URL = site.baseUrl; // https://www.farsoma.com
+const PROD_URL = site.productionUrl; // https://www.farsoma.com
 const allCanonicalPaths = [];
 
 const esc = (s = "") =>
@@ -85,7 +85,7 @@ function orgSchema() {
     "@id": `${BASE_URL}/#organization`,
     name: site.brand,
     url: `${BASE_URL}/`,
-    logo: `${BASE_URL}/assets/iqcradle-logo.svg`,
+    logo: `${BASE_URL}/assets/brand/farsoma/farsoma-lockup.png`,
     slogan: site.slogans.hero,
     description: "Singapore-headquartered brand for personalized 3D-printed zoned-lattice ergonomics across sleep, footwear, seating and clinical orthotics.",
     address: { "@type": "PostalAddress", addressLocality: "Singapore", addressCountry: "SG" },
@@ -147,7 +147,7 @@ const FOOTER_GROUPS = [
   {
     title: "Company & Partners",
     links: [
-      { label: "About IQCradle", href: "about/" },
+      { label: "About FarSoma", href: "about/" },
       { label: "Global Footprint", href: "about/#global-map" },
       { label: "Global Partners", href: "partners/" },
       { label: "Clinics & Specialists", href: "partners/#clinics" },
@@ -164,8 +164,8 @@ function renderHeader(root, activeKey) {
     })
     .join("");
   return `<header class="nav" id="nav">
-  <a class="brand" href="${root || "./"}" aria-label="IQCradle Home">
-    <img src="${root}assets/iqcradle-logo.svg" width="144" height="28" alt="IQCradle">
+  <a class="brand" href="${root || "./"}" aria-label="FarSoma Home">
+    <img src="${root}assets/brand/farsoma/farsoma-lockup.png" width="144" height="28" alt="FarSoma">
   </a>
   <nav class="nav-links" aria-label="Primary navigation">${navLinks}</nav>
   <div class="nav-right">
@@ -214,7 +214,7 @@ function renderFooter(root) {
   return `<footer class="footer-v2">
   <div class="footer-v2-grid">
     <div class="footer-v2-brand">
-      <a href="${root || "./"}" aria-label="IQCradle Home"><img src="${root}assets/iqcradle-logo-dark.svg" width="154" height="30" alt="IQCradle"></a>
+      <a href="${root || "./"}" aria-label="FarSoma Home"><img src="${root}assets/brand/farsoma/farsoma-wordmark-reverse.svg" width="154" height="30" alt="FarSoma"></a>
       <p><strong>${esc(site.slogans.hero)}</strong><br>${esc(site.slogans.philosophy)}</p>
       <p>${esc(site.positioning)} · Singapore Headquarters</p>
       <p><a href="mailto:${site.emails.general}" style="color:#62C4E3">${site.emails.general}</a> · <a href="mailto:${site.emails.support}" style="color:#62C4E3">${site.emails.support}</a></p>
@@ -222,7 +222,7 @@ function renderFooter(root) {
     ${cols}
   </div>
   <div class="footer-v2-bottom">
-    <span>© 2026 IQCradle · Personalized Ergonomics Technology. All rights reserved.</span>
+    <span>© 2026 FarSoma · Personalized Ergonomics Technology. All rights reserved.</span>
     <span>Singapore · Shenzhen · Wuhan · Japan · Malaysia</span>
   </div>
 </footer>`;
@@ -271,14 +271,13 @@ function renderPage({
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#102B43">
 <link rel="canonical" href="${canonicalUrl}">
 ${hreflangLinks}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="IQCradle">
+<meta property="og:site_name" content="FarSoma">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonicalUrl}">
@@ -367,7 +366,7 @@ ${scriptsExtra}
     <div class="v2-grid-4">
       ${everyday.map(card).join("")}
       <article class="v2-card" style="background:#FAF8F4;border-style:dashed">
-        <div class="v2-card-media"><img src="${root}assets/lattice-macro.webp" alt="IQCradle Lumbar Support planned release lattice preview" loading="lazy" decoding="async" width="800" height="500"></div>
+        <div class="v2-card-media"><img src="${root}assets/lattice-macro.webp" alt="FarSoma Lumbar Support planned release lattice view" loading="lazy" decoding="async" width="800" height="500"></div>
         <span class="v2-badge v2-badge-muted">Planned Release</span>
         <h3>Lumbar Support</h3>
         <p>Parametric lower-back lattice support engineered for office chairs and long-distance seating. Reserved in our Everyday Comfort roadmap.</p>
@@ -384,8 +383,8 @@ ${scriptsExtra}
 
   writeOut("products/index.html", renderPage({
     dirPath: "/products/",
-    title: "Products — IQCradle Everyday Comfort & Clinical Orthotics",
-    description: "Explore IQCradle 3D-printed zoned-lattice Contour Pillows, Custom 3D Insoles, Seat Cushions, Spinal Braces, External Fixation, and Prosthetics.",
+    title: "Products — FarSoma Everyday Comfort & Clinical Orthotics",
+    description: "Explore FarSoma 3D-printed zoned-lattice Contour Pillows, Custom 3D Insoles, Seat Cushions, Spinal Braces, External Fixation, and Prosthetics.",
     activeNav: "products",
     crumbs: [{ name: "Home", path: "/" }, { name: "Products", path: "/products/" }],
     bodyHtml
@@ -406,7 +405,7 @@ for (const p of productsData.products) {
     "@type": configs.length ? "ProductGroup" : "Product",
     name: p.name,
     description: p.summary,
-    brand: { "@type": "Brand", name: "IQCradle" },
+    brand: { "@type": "Brand", name: "FarSoma" },
     image: `${BASE_URL}/${p.heroImage}`,
     url: `${BASE_URL}${dirPath}`,
     category: p.eyebrow
@@ -501,10 +500,10 @@ for (const p of productsData.products) {
       <div>
         <span class="v2-kicker" style="color:#62C4E3">Section 05 · 3D Interactive Showcase</span>
         <h2 class="v2-h2" style="color:#fff">Inspect the Lattice in 360° &amp; Inside View</h2>
-        <p style="color:rgba(255,255,255,.8);margin-bottom:20px">Explore the continuous open-cell geometry, zoned stiffness transition, and compression rebound inside the IQCradle 3D Studio. Static visuals load instantly; interactive WebGL activates on demand.</p>
+        <p style="color:rgba(255,255,255,.8);margin-bottom:20px">Explore the continuous open-cell geometry, zoned stiffness transition, and compression rebound inside the FarSoma 3D Studio. Static visuals load instantly; interactive WebGL activates on demand.</p>
         <a class="btn btn-light" href="${root}3d-studio/?product=${p.studioProduct || p.slug}">Open in 3D Studio →</a>
       </div>
-      <img src="${root}${p.heroImage}" alt="${esc(p.heroAlt)} 3D Studio preview" loading="lazy" width="640" height="400">
+      <img src="${root}${p.heroImage}" alt="${esc(p.heroAlt)} 3D Studio view" loading="lazy" width="640" height="400">
     </div>
   </div></section>
 
@@ -566,7 +565,7 @@ for (const p of productsData.products) {
     <span class="v2-kicker">Section 14 · Research &amp; Guides</span>
     <h2 class="v2-h2">Related Technology, White Papers &amp; Guides</h2>
     <div class="v2-grid-3">
-      <article class="v2-card"><span class="v2-badge">Technology</span><h3>Lattice Engineering &amp; Materials</h3><p>Explore how parametric density modulation and skin-contact tested elastomers power every IQCradle product.</p><a class="v2-link-arrow" href="${root}technology/lattice/">Read Technology →</a></article>
+      <article class="v2-card"><span class="v2-badge">Technology</span><h3>Lattice Engineering &amp; Materials</h3><p>Explore how parametric density modulation and skin-contact tested elastomers power every FarSoma product.</p><a class="v2-link-arrow" href="${root}technology/lattice/">Read Technology →</a></article>
       ${relatedPapers.slice(0, 2).map(w => `<article class="v2-card"><span class="v2-badge v2-badge-navy">${esc(w.classification)}</span><h3>${esc(w.shortTitle)}</h3><p>${esc(w.abstract.slice(0, 130))}…</p><a class="v2-link-arrow" href="${root}white-papers/${w.slug}/">Read ${esc(w.code)} →</a></article>`).join("")}
       ${relatedGuides.slice(0, 3).map(g => `<article class="v2-card"><span class="v2-badge">${esc(g.categoryLabel)}</span><h3>${esc(g.title)}</h3><p>${esc(g.directAnswer.slice(0, 130))}…</p><a class="v2-link-arrow" href="${root}guides/${g.slug}/">Read Guide →</a></article>`).join("")}
     </div>
@@ -574,7 +573,7 @@ for (const p of productsData.products) {
 
   writeOut(`products/${p.slug}/index.html`, renderPage({
     dirPath,
-    title: `${p.name} — IQCradle${p.flagship ? " | 3D-Printed Zoned-Lattice Ergonomics" : ""}`,
+    title: `${p.name} — FarSoma${p.flagship ? " | 3D-Printed Zoned-Lattice Ergonomics" : ""}`,
     description: p.summary,
     activeNav: "products",
     crumbs: [{ name: "Home", path: "/" }, { name: "Products", path: "/products/" }, { name: p.shortName, path: dirPath }],
@@ -591,8 +590,8 @@ for (const p of productsData.products) {
   const bodyHtml = `<section class="v2-page-head"><div class="v2-wrap">
     ${renderBreadcrumbs(root, [{ name: "Home", path: "/" }, { name: "3D Studio", path: "/3d-studio/" }])}
     <span class="v2-kicker">Digital Product Showroom</span>
-    <h1>IQCradle 3D Studio.</h1>
-    <p class="v2-lead">Inspect our zoned elastomeric lattice geometry from every angle. Switch between 360° View, Inside View, Exploded View, Support Zones, Compression Demo, and Fit Simulation — with instant static visuals and on-demand Three.js rendering.</p>
+    <h1>FarSoma 3D Studio.</h1>
+    <p class="v2-lead">Inspect our zoned elastomeric lattice geometry from every angle. Switch between 360° View, Inside View, Exploded View, Support Zones, Compression Test, and Fit Simulation — with instant static visuals and on-demand Three.js rendering.</p>
   </div></section>
   <section class="studio" id="studio" style="padding-top:40px">
     <div class="studio-inner">
@@ -612,16 +611,16 @@ for (const p of productsData.products) {
       <div class="studio-stage" id="studioStage" style="position:relative">
         <canvas id="studioCanvas" aria-label="Interactive 360 degree 3D view. Drag to rotate." role="img"></canvas>
         <div class="studio-lazy-overlay" id="studioLazyOverlay">
-          <img src="${root}assets/pillow-angle-three-quarter.webp" alt="IQCradle 3D-printed contoured lattice pillow static studio render" width="640" height="426" fetchpriority="high">
+          <img src="${root}assets/pillow-angle-three-quarter.webp" alt="FarSoma 3D-printed contoured lattice pillow static studio render" width="640" height="426" fetchpriority="high">
           <p style="max-width:480px;margin:0;color:#102B43;font-weight:600">Interactive 3D Studio loads Three.js on demand to keep page loads fast on mobile and in-app browsers.</p>
           <button type="button" class="btn btn-dark" id="studioLaunchBtn">Launch Interactive 3D Viewer</button>
         </div>
         <div class="studio-fallback" id="studioFallback" hidden>
-          <img src="${root}assets/pillow-angle-three-quarter.webp" alt="IQCradle contoured lattice pillow, three-quarter view">
+          <img src="${root}assets/pillow-angle-three-quarter.webp" alt="FarSoma contoured lattice pillow, three-quarter view">
           <p>Showing studio photography fallback.</p>
         </div>
         <div class="studio-caption">
-          <strong id="studioName">IQCradle 3D Zoned-Lattice Pillow</strong>
+          <strong id="studioName">FarSoma 3D Zoned-Lattice Pillow</strong>
           <span id="studioSpec">Adult contour · 60 × 40 × 15 cm · 2.2 kg</span>
         </div>
       </div>
@@ -631,7 +630,7 @@ for (const p of productsData.products) {
         <button type="button" class="studio-mode-btn" data-studio-mode="inside" aria-pressed="false">Inside View</button>
         <button type="button" class="studio-mode-btn" data-studio-mode="exploded" aria-pressed="false">Exploded View</button>
         <button type="button" class="studio-mode-btn" data-studio-mode="zones" aria-pressed="false">Support Zones</button>
-        <button type="button" class="studio-mode-btn" data-studio-mode="compression" aria-pressed="false">Compression Demo</button>
+        <button type="button" class="studio-mode-btn" data-studio-mode="compression" aria-pressed="false">Compression Test</button>
         <button type="button" class="studio-mode-btn" data-studio-mode="fit" aria-pressed="false">Fit Simulation</button>
       </div>
       <div class="studio-mode-panel" id="studioModePanel">360° View: Drag freely to inspect the continuous outer contour and breathable knitted cover from every angle.</div>
@@ -679,8 +678,8 @@ for (const p of productsData.products) {
 
   writeOut("3d-studio/index.html", renderPage({
     dirPath: "/3d-studio/",
-    title: "3D Studio — IQCradle Interactive 360° Digital Showroom",
-    description: "Inspect IQCradle 3D-printed zoned-lattice pillows and custom insoles across 6 interactive modes: 360° View, Inside View, Exploded View, Support Zones, Compression Demo, and Fit Simulation.",
+    title: "3D Studio — FarSoma Interactive 360° Digital Showroom",
+    description: "Inspect FarSoma 3D-printed zoned-lattice pillows and custom insoles across 6 interactive modes: 360° View, Inside View, Exploded View, Support Zones, Compression Test, and Fit Simulation.",
     activeNav: "studio",
     bodyClass: "subpage page-studio",
     crumbs: [{ name: "Home", path: "/" }, { name: "3D Studio", path: "/3d-studio/" }],
@@ -697,7 +696,7 @@ for (const p of productsData.products) {
   const bodyHtml = `<section class="v2-page-head"><div class="v2-wrap">
     ${renderBreadcrumbs(root, [{ name: "Home", path: "/" }, { name: "Technology", path: "/technology/" }])}
     <span class="v2-kicker">Engineering &amp; Technical Specifications</span>
-    <h1>IQCradle Technology Center.</h1>
+    <h1>FarSoma Technology Center.</h1>
     <p class="v2-lead">How we capture human geometry, engineer variable-density elastomeric lattices, validate skin-contact safety, and manufacture personalized ergonomic systems at scale.</p>
   </div></section>
   <nav class="tech-anchor-nav" aria-label="Technology sections"><div class="v2-wrap"><div class="tech-anchor-list">
@@ -713,7 +712,7 @@ for (const p of productsData.products) {
   <section class="v2-sec" id="our-technology"><div class="v2-wrap">
     <span class="v2-kicker">01 · Our Technology</span>
     <h2 class="v2-h2">From Molded Compromises to Digital Biomechanics</h2>
-    <p class="v2-sub">Traditional ergonomic products rely on fixed hard molds and single-density foams. IQCradle replaces molded blocks with continuous parametric lattices whose stiffness, loft, and ventilation are programmed millimeter by millimeter.</p>
+    <p class="v2-sub">Traditional ergonomic products rely on fixed hard molds and single-density foams. FarSoma replaces molded blocks with continuous parametric lattices whose stiffness, loft, and ventilation are programmed millimeter by millimeter.</p>
     <div class="v2-grid-3">
       <div class="v2-card"><h3>Zoned Mechanical Precision</h3><p>Transition smoothly from supportive cervical bolsters or arch bridges to soft pressure-relief cradles within a single glue-free print.</p></div>
       <div class="v2-card"><h3>Open-Cell Micro-Climate</h3><p>Continuous air pathways through every filament layer eliminate heat traps and let water rinse clean through the core.</p></div>
@@ -773,8 +772,8 @@ for (const p of productsData.products) {
 
   writeOut("technology/index.html", renderPage({
     dirPath: "/technology/",
-    title: "Technology — IQCradle Lattice Engineering, Materials & Specifications",
-    description: "Explore IQCradle's 7-pillar technology stack: 3D body capture, parametric lattice engineering, skin-contact safe materials, additive manufacturing, specifications, and validation.",
+    title: "Technology — FarSoma Lattice Engineering, Materials & Specifications",
+    description: "Explore FarSoma's 7-pillar technology stack: 3D body capture, parametric lattice engineering, skin-contact safe materials, additive manufacturing, specifications, and validation.",
     activeNav: "technology",
     bodyClass: "subpage page-specs",
     crumbs: [{ name: "Home", path: "/" }, { name: "Technology", path: "/technology/" }],
@@ -784,11 +783,11 @@ for (const p of productsData.products) {
 
 writeOut("technology/lattice/index.html", renderPage({
   dirPath: "/technology/lattice/",
-  title: "Lattice Engineering — IQCradle Technology",
-  description: "How IQCradle tunes strut diameter, cell pitch, and continuous zonal density for cervical pillows, 3D insoles, and pressure-relief seat cushions.",
+  title: "Lattice Engineering — FarSoma Technology",
+  description: "How FarSoma tunes strut diameter, cell pitch, and continuous zonal density for cervical pillows, 3D insoles, and pressure-relief seat cushions.",
   activeNav: "technology",
   crumbs: [{ name: "Home", path: "/" }, { name: "Technology", path: "/technology/" }, { name: "Lattice Engineering", path: "/technology/lattice/" }],
-  extraSchema: [{ "@type": "TechArticle", headline: "IQCradle Parametric Lattice Engineering", author: { "@type": "Organization", name: "IQCradle" } }],
+  extraSchema: [{ "@type": "TechArticle", headline: "FarSoma Parametric Lattice Engineering", author: { "@type": "Organization", name: "FarSoma" } }],
   bodyHtml: `<section class="v2-page-head"><div class="v2-wrap">
     ${renderBreadcrumbs("../../", [{ name: "Home", path: "/" }, { name: "Technology", path: "/technology/" }, { name: "Lattice Engineering", path: "/technology/lattice/" }])}
     <span class="v2-kicker">Technology Deep Dive</span>
@@ -796,7 +795,7 @@ writeOut("technology/lattice/index.html", renderPage({
     <p class="v2-lead">Continuous variable-density elastomeric lattices replace layered, glued foams with one unified structure tuned independently under every anatomical load zone.</p>
   </div></section>
   <section class="v2-sec"><div class="v2-wrap">
-    <img class="article-hero-img" src="../../assets/lattice-macro.webp" alt="Macro view of IQCradle open-cell 3D-printed lattice structure" width="1080" height="556" fetchpriority="high">
+    <img class="article-hero-img" src="../../assets/lattice-macro.webp" alt="Macro view of FarSoma open-cell 3D-printed lattice structure" width="1080" height="556" fetchpriority="high">
     <div class="v2-grid-3">
       <div class="v2-card"><h3>Zonal Stiffness Grading</h3><p>Varying strut thickness and cell density transitions smoothly from a firm cervical bolster or medial arch to a soft occipital or forefoot cradle with zero adhesive seams.</p></div>
       <div class="v2-card"><h3>Instant Elastic Rebound</h3><p>Unlike temperature-sensitive memory foam that lags when you move, elastomeric lattice nodes compress and spring back immediately.</p></div>
@@ -811,16 +810,16 @@ writeOut("technology/lattice/index.html", renderPage({
 
 writeOut("technology/materials/index.html", renderPage({
   dirPath: "/technology/materials/",
-  title: "Materials & Safety — IQCradle Technology",
-  description: "Skin-contact tested TPU elastomers, hydrolytic washability, cyclic fatigue resistance, and breathable knitted covers engineered by IQCradle.",
+  title: "Materials & Safety — FarSoma Technology",
+  description: "Skin-contact tested TPU elastomers, hydrolytic washability, cyclic fatigue resistance, and breathable knitted covers engineered by FarSoma.",
   activeNav: "technology",
   crumbs: [{ name: "Home", path: "/" }, { name: "Technology", path: "/technology/" }, { name: "Materials & Safety", path: "/technology/materials/" }],
-  extraSchema: [{ "@type": "TechArticle", headline: "IQCradle Materials & Skin-Contact Safety", author: { "@type": "Organization", name: "IQCradle" } }],
+  extraSchema: [{ "@type": "TechArticle", headline: "FarSoma Materials & Skin-Contact Safety", author: { "@type": "Organization", name: "FarSoma" } }],
   bodyHtml: `<section class="v2-page-head"><div class="v2-wrap">
     ${renderBreadcrumbs("../../", [{ name: "Home", path: "/" }, { name: "Technology", path: "/technology/" }, { name: "Materials & Safety", path: "/technology/materials/" }])}
     <span class="v2-kicker">Technology Deep Dive</span>
     <h1>Materials &amp; Skin-Contact Safety.</h1>
-    <p class="v2-lead">Every IQCradle lattice uses resilient, rinse-clean elastomeric polymers selected for long-term rebound stability and dermal biocompatibility.</p>
+    <p class="v2-lead">Every FarSoma lattice uses resilient, rinse-clean elastomeric polymers selected for long-term rebound stability and dermal biocompatibility.</p>
   </div></section>
   <section class="v2-sec"><div class="v2-wrap">
     <div class="v2-grid-3">
@@ -843,7 +842,7 @@ writeOut("technology/materials/index.html", renderPage({
   const bodyHtml = `<section class="v2-page-head"><div class="v2-wrap">
     ${renderBreadcrumbs(root, [{ name: "Home", path: "/" }, { name: "White Papers", path: "/white-papers/" }])}
     <span class="v2-kicker">Research &amp; Engineering Publications</span>
-    <h1>IQCradle White Papers.</h1>
+    <h1>FarSoma White Papers.</h1>
     <p class="v2-lead">Standalone, indexable engineering technical notes and product test reports across our six research tracks. Document classifications clearly distinguish engineering notes, test reports, and scholarly research.</p>
   </div></section>
   <section class="v2-sec"><div class="v2-wrap">
@@ -865,8 +864,8 @@ writeOut("technology/materials/index.html", renderPage({
 
   writeOut("white-papers/index.html", renderPage({
     dirPath: "/white-papers/",
-    title: "White Papers — IQCradle Research & Engineering Technical Notes",
-    description: "Read IQCradle engineering technical notes and product test reports across Sleep & Cervical Support, Foot Biomechanics, Spinal Support, Seating, Additive Manufacturing, and Materials.",
+    title: "White Papers — FarSoma Research & Engineering Technical Notes",
+    description: "Read FarSoma engineering technical notes and product test reports across Sleep & Cervical Support, Foot Biomechanics, Spinal Support, Seating, Additive Manufacturing, and Materials.",
     activeNav: "white-papers",
     bodyClass: "subpage page-wp",
     crumbs: [{ name: "Home", path: "/" }, { name: "White Papers", path: "/white-papers/" }],
@@ -902,7 +901,7 @@ for (const w of wpData.papers) {
     <dl class="wp-meta-grid">
       <div><dt>Authors &amp; Organization</dt><dd>${esc(w.authors)}<br>${esc(w.organization)}</dd></div>
       <div><dt>Published / Updated</dt><dd>Published: ${w.published}<br>Updated: ${w.updated}</dd></div>
-      <div><dt>Distribution &amp; Archival Slots</dt><dd>PDF: ${esc(w.pdfSlot)}<br>DOI: ${esc(w.doiSlot)}</dd></div>
+      <div><dt>Distribution &amp; Archival</dt><dd>PDF: ${esc(w.pdfSlot)}<br>DOI: ${esc(w.doiSlot)}</dd></div>
     </dl>
   </div></section>
   <section class="v2-sec"><div class="v2-wrap"><div class="article-layout">
@@ -929,7 +928,7 @@ for (const w of wpData.papers) {
       <h2 id="references">5. References</h2>
       <ol>${w.references.map(r => `<li style="margin-bottom:8px;line-height:1.6;color:var(--ink-2)">${esc(r)}</li>`).join("")}</ol>
       <div class="article-video-slot">
-        <div><strong>Archival PDF &amp; External Repository Slot</strong><br><span style="font-size:13.5px;color:var(--muted)">${esc(w.pdfSlot)} · ${esc(w.doiSlot)}</span></div>
+        <div><strong>Full Technical Dossier</strong><br><span style="font-size:13.5px;color:var(--muted)">${esc(w.pdfSlot)} · ${esc(w.doiSlot)}</span></div>
         <a class="btn btn-ghost btn-sm" href="${root}support/#contact">Request Technical Dossier</a>
       </div>
       <h2 id="related">6. Related Products &amp; Guides</h2>
@@ -942,7 +941,7 @@ for (const w of wpData.papers) {
 
   writeOut(`white-papers/${w.slug}/index.html`, renderPage({
     dirPath,
-    title: `${w.code}: ${w.shortTitle} — IQCradle White Papers`,
+    title: `${w.code}: ${w.shortTitle} — FarSoma White Papers`,
     description: w.abstract,
     activeNav: "white-papers",
     bodyClass: "subpage page-wp",
@@ -960,7 +959,7 @@ for (const w of wpData.papers) {
   const bodyHtml = `<section class="v2-page-head"><div class="v2-wrap">
     ${renderBreadcrumbs(root, [{ name: "Home", path: "/" }, { name: "Guides", path: "/guides/" }])}
     <span class="v2-kicker">Consumer Knowledge Center</span>
-    <h1>IQCradle Ergonomics Guides.</h1>
+    <h1>FarSoma Ergonomics Guides.</h1>
     <p class="v2-lead">Clear, evidence-grounded answers on pillow height, 3D-printed lattice vs. memory foam, side-sleeper ergonomics, washing care, and choosing between precision-matched and 3D-scanned insoles.</p>
   </div></section>
   <section class="v2-sec"><div class="v2-wrap">
@@ -986,7 +985,7 @@ for (const w of wpData.papers) {
 
   writeOut("guides/index.html", renderPage({
     dirPath: "/guides/",
-    title: "Guides — Sleep, Foot Biomechanics, Care & Buying Guides | IQCradle",
+    title: "Guides — Sleep, Foot Biomechanics, Care & Buying Guides | FarSoma",
     description: "Evidence-grounded guides on pillow height, 3D-printed pillows vs memory foam, side-sleeper ergonomics, washing care, and custom vs standard insoles.",
     activeNav: "guides",
     crumbs: [{ name: "Home", path: "/" }, { name: "Guides", path: "/guides/" }],
@@ -1054,7 +1053,7 @@ for (const g of guidesData.guides) {
       </section>`).join("")}
 
       <div class="article-video-slot">
-        <div><strong>${esc(g.videoSlotTitle)}</strong><br><span style="font-size:13.5px;color:var(--muted)">Structured VideoObject embed slot prepared for product demonstration media.</span></div>
+        <div><strong>${esc(g.videoSlotTitle)}</strong><br><span style="font-size:13.5px;color:var(--muted)">See it in motion in the interactive 3D Studio.</span></div>
         <a class="btn btn-ghost btn-sm" href="${root}3d-studio/">Explore 3D Studio →</a>
       </div>
 
@@ -1070,7 +1069,7 @@ for (const g of guidesData.guides) {
 
       <section style="margin-top:36px;padding:28px;border-radius:18px;background:#102B43;color:#fff">
         <span class="v2-kicker" style="color:#62C4E3">Personalized Fit Matching</span>
-        <h2 style="color:#fff;margin-top:4px">Find Your Exact IQCradle Configuration in 30 Seconds</h2>
+        <h2 style="color:#fff;margin-top:4px">Find Your Exact FarSoma Configuration in 30 Seconds</h2>
         <p style="color:rgba(255,255,255,.8)">Answer 5 simple questions to match cleanly to 1 of 6 Precision-Matched SKUs — or browse all products directly.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
           <a class="btn btn-light" href="${root}${g.fitLink}">Start Find Your Fit →</a>
@@ -1090,7 +1089,7 @@ for (const g of guidesData.guides) {
 
   writeOut(`guides/${g.slug}/index.html`, renderPage({
     dirPath,
-    title: `${g.title} — IQCradle Guides`,
+    title: `${g.title} — FarSoma Guides`,
     description: g.directAnswer,
     activeNav: "guides",
     crumbs: [{ name: "Home", path: "/" }, { name: "Guides", path: "/guides/" }, { name: g.title, path: dirPath }],
@@ -1108,18 +1107,18 @@ for (const g of guidesData.guides) {
   const bodyHtml = `<section class="v2-page-head" style="padding-bottom:24px"><div class="v2-wrap">
     ${renderBreadcrumbs(root, [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])}
     <span class="v2-kicker">Personalized Ergonomics Technology</span>
-    <h1>About IQCradle.</h1>
-    <p class="v2-lead"><strong>Intelligent Support. Natural Comfort.</strong> Headquartered in Singapore, IQCradle unites additive biometric engineering, clinical R&amp;D, and precision manufacturing around one quiet philosophy: <em>The intelligence is in the fit.</em></p>
+    <h1>About FarSoma.</h1>
+    <p class="v2-lead"><strong>Intelligent Support. Natural Comfort.</strong> Headquartered in Singapore, FarSoma unites additive biometric engineering, clinical R&amp;D, and precision manufacturing around one quiet philosophy: <em>The intelligence is in the fit.</em></p>
   </div></section>
 
   <!-- Visual-First Order -->
-  <section class="who-visuals" aria-label="IQCradle Brand Visuals" style="padding-top:28px">
+  <section class="who-visuals" aria-label="FarSoma Brand Visuals" style="padding-top:28px">
     <div class="who-visuals-inner">
       <figure class="wv">
-        <picture><source media="(max-width: 768px)" srcset="${root}assets/who-singapore-mobile.webp" width="1170" height="900"><img src="${root}assets/who-singapore-desktop.webp" width="2400" height="1200" alt="IQCradle Singapore brand identity" decoding="async" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 768px)" srcset="${root}assets/who-singapore-mobile.webp" width="1170" height="900"><img src="${root}assets/who-singapore-desktop.webp" width="2400" height="1200" alt="FarSoma Singapore brand identity" decoding="async" fetchpriority="high"></picture>
       </figure>
       <figure class="wv">
-        <picture><source media="(max-width: 768px)" srcset="${root}assets/who-thefit-mobile.webp" width="1170" height="900"><img src="${root}assets/who-thefit-desktop.webp" width="2560" height="1440" alt="IQCradle — Support shaped around you: 3D-printed pillows, spinal braces, and custom insoles" loading="lazy" decoding="async"></picture>
+        <picture><source media="(max-width: 768px)" srcset="${root}assets/who-thefit-mobile.webp" width="1170" height="900"><img src="${root}assets/who-thefit-desktop.webp" width="2560" height="1440" alt="FarSoma — Support shaped around you: 3D-printed pillows, spinal braces, and custom insoles" loading="lazy" decoding="async"></picture>
         <figcaption>Brand Core — Support Shaped Around You</figcaption>
       </figure>
     </div>
@@ -1129,11 +1128,11 @@ for (const g of guidesData.guides) {
     <div class="who-head">
       <p class="eyebrow">Who We Are</p>
       <h2>Engineered around human geometry.</h2>
-      <p class="lead">IQCradle designs and manufactures personalized ergonomic support — quietly, precisely, and in service of the people who rely on it every night and every step.</p>
+      <p class="lead">FarSoma designs and manufactures personalized ergonomic support — quietly, precisely, and in service of the people who rely on it every night and every step.</p>
     </div>
     <dl class="who-pillars">
       <div class="who-pillar"><dt><span>01</span>Positioning</dt><dd>Personalized Ergonomics Technology across sleep, footwear, seating, and clinical orthotics.</dd></div>
-      <div class="who-pillar"><dt><span>02</span>Primary Claim</dt><dd><img class="who-brand-logo" src="${root}assets/iqcradle-logo.svg" width="622" height="122" alt="IQCradle" loading="lazy"><em>Intelligent Support. Natural Comfort.</em></dd></div>
+      <div class="who-pillar"><dt><span>02</span>Primary Claim</dt><dd><img class="who-brand-logo" src="${root}assets/brand/farsoma/farsoma-lockup.png" width="622" height="122" alt="FarSoma" loading="lazy"><em>Intelligent Support. Natural Comfort.</em></dd></div>
       <div class="who-pillar"><dt><span>03</span>Core Philosophy</dt><dd><em>The intelligence is in the fit.</em> Every millimeter of lattice density is tuned to match human contours rather than forcing the body onto flat foam.</dd></div>
       <div class="who-pillar"><dt><span>04</span>Scale &amp; Delivery</dt><dd>300,000+ delivered additive ergonomic units coordinated across our Asian R&amp;D and manufacturing synergy network.</dd></div>
     </dl>
@@ -1151,8 +1150,8 @@ for (const g of guidesData.guides) {
 
   writeOut("about/index.html", renderPage({
     dirPath: "/about/",
-    title: "About IQCradle — Personalized Ergonomics Technology",
-    description: "Meet IQCradle: Singapore-headquartered personalized ergonomics technology, our five-hub global footprint, philosophy, and additive manufacturing approach.",
+    title: "About FarSoma — Personalized Ergonomics Technology",
+    description: "Meet FarSoma: Singapore-headquartered personalized ergonomics technology, our five-hub global footprint, philosophy, and additive manufacturing approach.",
     activeNav: "about",
     bodyClass: "subpage page-about",
     crumbs: [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }],
@@ -1169,7 +1168,7 @@ for (const g of guidesData.guides) {
     ${renderBreadcrumbs(root, [{ name: "Home", path: "/" }, { name: "Global Partners", path: "/partners/" }])}
     <span class="v2-kicker">B2B &amp; Clinical Channels</span>
     <h1>Global Partners.</h1>
-    <p class="v2-lead">Partner with IQCradle to bring 3D-printed zoned-lattice everyday comfort and 0.5 mm optical-scan clinical orthotics to your region, retail stores, or specialist clinic.</p>
+    <p class="v2-lead">Partner with FarSoma to bring 3D-printed zoned-lattice everyday comfort and 0.5 mm optical-scan clinical orthotics to your region, retail stores, or specialist clinic.</p>
   </div></section>
   <section class="v2-sec"><div class="v2-wrap">
     <div class="v2-grid-2">
@@ -1181,8 +1180,8 @@ for (const g of guidesData.guides) {
   </div></section>
   <section class="v2-sec v2-sec-alt" id="become-partner"><div class="v2-wrap">
     <span class="v2-kicker">Track 05 · Dedicated B2B Inquiry Channel</span>
-    <h2 class="v2-h2">Become an IQCradle Partner</h2>
-    <p class="v2-sub">This form routes exclusively to our Global Partnerships desk (<strong>sales@iqcradle.com</strong>), separate from consumer support inquiries.</p>
+    <h2 class="v2-h2">Become an FarSoma Partner</h2>
+    <p class="v2-sub">This form routes exclusively to our Global Partnerships desk (<strong>sales@farsoma.com</strong>), separate from consumer support inquiries.</p>
     <form class="v2-form v2-card" data-channel="b2b-partner" style="max-width:820px">
       <label>Full Name<input type="text" name="name" required placeholder="Dr. / Mr. / Ms. Full Name"></label>
       <label>Work Email<input type="email" name="email" required placeholder="name@company.com"></label>
@@ -1207,8 +1206,8 @@ for (const g of guidesData.guides) {
 
   writeOut("partners/index.html", renderPage({
     dirPath: "/partners/",
-    title: "Global Partners — Distributors, Retail, Clinics & Technology | IQCradle",
-    description: "Partner with IQCradle across 5 global tracks: Regional Distributors, Retail Partners, Clinics & Specialists, Technology Partners, and B2B onboarding.",
+    title: "Global Partners — Distributors, Retail, Clinics & Technology | FarSoma",
+    description: "Partner with FarSoma across 5 global tracks: Regional Distributors, Retail Partners, Clinics & Specialists, Technology Partners, and B2B onboarding.",
     activeNav: "partners",
     bodyClass: "subpage page-partners",
     crumbs: [{ name: "Home", path: "/" }, { name: "Global Partners", path: "/partners/" }],
@@ -1253,7 +1252,7 @@ function renderPolicyCompare() {
   const bodyHtml = `<section class="v2-page-head"><div class="v2-wrap">
     ${renderBreadcrumbs(root, [{ name: "Home", path: "/" }, { name: "Support", path: "/support/" }])}
     <span class="v2-kicker">Customer Care &amp; Policies</span>
-    <h1>IQCradle Support Center.</h1>
+    <h1>FarSoma Support Center.</h1>
     <p class="v2-lead">Help center, multi-region shipping &amp; delivery, clear return and warranty policies for standard vs. bespoke products, product care, fit assistance, and direct contact.</p>
   </div></section>
   <section class="v2-sec" id="help-center"><div class="v2-wrap">
@@ -1283,10 +1282,10 @@ function renderPolicyCompare() {
     <div class="v2-grid-2">
       <div class="v2-card">
         <span class="v2-kicker">Order Tracking Slot</span>
-        <h3>Track Your IQCradle Order</h3>
+        <h3>Track Your FarSoma Order</h3>
         <p>Enter your order reference and email once regional commercial fulfillment opens.</p>
         <form class="v2-form" data-channel="order-track" style="grid-template-columns:1fr">
-          <label>Order Number<input type="text" placeholder="e.g. IQC-2026-0000" required></label>
+          <label>Order Number<input type="text" placeholder="e.g. FS-2026-0000" required></label>
           <label>Email Address<input type="email" placeholder="you@example.com" required></label>
           <button type="submit" class="btn btn-dark">Check Status</button>
           <p class="v2-form-msg" role="status"></p>
@@ -1309,8 +1308,8 @@ function renderPolicyCompare() {
 
   writeOut("support/index.html", renderPage({
     dirPath: "/support/",
-    title: "Support Center — Help, Shipping, Returns, Warranty & Contact | IQCradle",
-    description: "IQCradle Support Center covering multi-region shipping, standard vs bespoke return & warranty policies, order tracking, product care, fit help, and contact.",
+    title: "Support Center — Help, Shipping, Returns, Warranty & Contact | FarSoma",
+    description: "FarSoma Support Center covering multi-region shipping, standard vs bespoke return & warranty policies, order tracking, product care, fit help, and contact.",
     activeNav: "support",
     bodyClass: "subpage page-contact",
     crumbs: [{ name: "Home", path: "/" }, { name: "Support", path: "/support/" }],
@@ -1320,8 +1319,8 @@ function renderPolicyCompare() {
 
 writeOut("shipping/index.html", renderPage({
   dirPath: "/shipping/",
-  title: "Shipping & Delivery — IQCradle Global Policy",
-  description: "Multi-region IQCradle shipping windows, duties & tax handling across Singapore, US, EU, UK, Japan, Australia, and Rest of World.",
+  title: "Shipping & Delivery — FarSoma Global Policy",
+  description: "Multi-region FarSoma shipping windows, duties & tax handling across Singapore, US, EU, UK, Japan, Australia, and Rest of World.",
   activeNav: "support",
   crumbs: [{ name: "Home", path: "/" }, { name: "Support", path: "/support/" }, { name: "Shipping & Delivery", path: "/shipping/" }],
   bodyHtml: `<section class="v2-page-head"><div class="v2-wrap">
@@ -1335,8 +1334,8 @@ writeOut("shipping/index.html", renderPage({
 
 writeOut("returns/index.html", renderPage({
   dirPath: "/returns/",
-  title: "Returns, Exchanges & Warranty — IQCradle Policy",
-  description: "Clear IQCradle return, exchange, and warranty terms distinguishing Tier 1 Standard Precision-Matched Products from Tier 2 Bespoke 3D-Scanned Products.",
+  title: "Returns, Exchanges & Warranty — FarSoma Policy",
+  description: "Clear FarSoma return, exchange, and warranty terms distinguishing Tier 1 Standard Precision-Matched Products from Tier 2 Bespoke 3D-Scanned Products.",
   activeNav: "support",
   crumbs: [{ name: "Home", path: "/" }, { name: "Support", path: "/support/" }, { name: "Returns & Warranty", path: "/returns/" }],
   bodyHtml: `<section class="v2-page-head"><div class="v2-wrap">
@@ -1411,7 +1410,7 @@ function buildFitPage({ dirPath, defaultProduct, title, description, crumbLabel 
         <div class="fb-grid">
           <div class="fb-steps" id="fbSteps"></div>
           <aside class="fb-live" id="fbLive" aria-live="polite">
-            <div class="fb-live-head"><span class="eyebrow">Live Fit Preview</span><strong id="fbLiveCode">${isInsole ? "IQ-IN-·-·" : "IQ-CP-·-·"}</strong></div>
+            <div class="fb-live-head"><span class="eyebrow">Live Fit Summary</span><strong id="fbLiveCode">${isInsole ? "FS-IN-·-·" : "FS-CP-·-·"}</strong></div>
             <div class="fb-diagram" id="fbDiagram"></div>
             <dl class="fb-live-specs" id="fbLiveSpecs"></dl>
             <button type="button" class="btn btn-dark fb-reveal" id="fbReveal" disabled>Reveal my precision-matched SKU</button>
@@ -1437,22 +1436,22 @@ function buildFitPage({ dirPath, defaultProduct, title, description, crumbLabel 
 buildFitPage({
   dirPath: "/fit/",
   defaultProduct: "pillow",
-  title: "Find Your Fit — Personalized 6-SKU Ergonomic Matching | IQCradle",
-  description: "Match your sleep posture or foot arch to 1 of 6 Precision-Matched IQCradle configurations in 30 seconds — or explore bespoke 1-to-1 3D scan customization.",
+  title: "Find Your Fit — Personalized 6-SKU Ergonomic Matching | FarSoma",
+  description: "Match your sleep posture or foot arch to 1 of 6 Precision-Matched FarSoma configurations in 30 seconds — or explore bespoke 1-to-1 3D scan customization.",
   crumbLabel: "Find Your Fit"
 });
 buildFitPage({
   dirPath: "/fit/pillow/",
   defaultProduct: "pillow",
-  title: "Pillow Fit Matching — 6 Precision-Matched Contour Pillow SKUs | IQCradle",
-  description: "Answer 5 questions on sleep posture, shoulder build, firmness, and climate to match strictly to 1 of 6 IQCradle Contour Pillow configurations.",
+  title: "Pillow Fit Matching — 6 Precision-Matched Contour Pillow SKUs | FarSoma",
+  description: "Answer 5 questions on sleep posture, shoulder build, firmness, and climate to match strictly to 1 of 6 FarSoma Contour Pillow configurations.",
   crumbLabel: "Contour Pillow"
 });
 buildFitPage({
   dirPath: "/fit/insoles/",
   defaultProduct: "insole",
-  title: "Insole Fit Matching — 6 Precision-Matched 3D Arch Insole SKUs | IQCradle",
-  description: "Answer 5 questions on arch height, gait activity, plantar pressure focus, and footwear climate to match strictly to 1 of 6 IQCradle 3D Arch Insole configurations.",
+  title: "Insole Fit Matching — 6 Precision-Matched 3D Arch Insole SKUs | FarSoma",
+  description: "Answer 5 questions on arch height, gait activity, plantar pressure focus, and footwear climate to match strictly to 1 of 6 FarSoma 3D Arch Insole configurations.",
   crumbLabel: "3D Arch Insoles"
 });
 
@@ -1462,7 +1461,7 @@ buildFitPage({
 {
   const root = "../../";
   const bodyHtml = `<section class="v2-page-head"><div class="v2-wrap">
-    <span class="v2-kicker">IQCradle Flagship · Zoned 3D Lattice</span>
+    <span class="v2-kicker">FarSoma Flagship · Zoned 3D Lattice</span>
     <h1>Cradle Your Head. Rest Your Mind.</h1>
     <p class="v2-lead">Intelligent Support. Natural Comfort. Experience a breathable, rinse-clean 3D-printed ergonomic pillow tuned to your exact sleep posture across 6 Precision-Matched Configurations.</p>
     <div class="pdp-actions" style="margin-top:24px">
@@ -1480,8 +1479,8 @@ buildFitPage({
 
   writeOut("lp/contour-pillow/index.html", renderPage({
     dirPath: "/lp/contour-pillow/",
-    title: "Cradle Your Head. Rest Your Mind. — IQCradle Contour Pillow",
-    description: "Discover the IQCradle 3D-Printed Zoned-Lattice Contour Pillow. Match your sleep posture to 1 of 6 Precision-Matched Configurations in 30 seconds.",
+    title: "Cradle Your Head. Rest Your Mind. — FarSoma Contour Pillow",
+    description: "Discover the FarSoma 3D-Printed Zoned-Lattice Contour Pillow. Match your sleep posture to 1 of 6 Precision-Matched Configurations in 30 seconds.",
     activeNav: "products",
     crumbs: [{ name: "Home", path: "/" }, { name: "Contour Pillow", path: "/lp/contour-pillow/" }],
     bodyHtml
@@ -1508,7 +1507,7 @@ for (const [legacyFile, target] of legacyRedirects) {
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Redirecting to IQCradle…</title>
+<title>Redirecting to FarSoma…</title>
 <link rel="canonical" href="${targetUrl}">
 <meta http-equiv="refresh" content="0; url=${target}">
 <script>location.replace("${target}" + location.search + location.hash);</script>
@@ -1528,17 +1527,8 @@ ${uniquePaths.map(p => `  <url><loc>${BASE_URL}${p}</loc><lastmod>${today}</last
 </urlset>`;
 writeOut("sitemap.xml", sitemapXml);
 
-const robotsPreview = `# IQCradle GitHub Pages Preview Environment
-# Prevents accidental search indexing of staging/preview URLs.
-# On commercial launch at iqcradle.com, replace this file with robots.production.txt.
-User-agent: *
-Disallow: /
-
-Sitemap: ${BASE_URL}/sitemap.xml
-`;
-writeOut("robots.txt", robotsPreview);
-
-const robotsProd = `# IQCradle Production Robots Policy (for https://iqcradle.com/)
+// Official robots policy (canonical domain www.farsoma.com)
+const robotsProd = `# FarSoma Robots Policy (for https://www.farsoma.com/)
 # Explicitly permits search discovery & AI retrieval while keeping model training (GPTBot) separately configurable
 # and protecting private user/scan/order routes.
 
@@ -1580,8 +1570,8 @@ writeOut("robots.production.txt", robotsProd);
 
 const productFeed = {
   feed_version: "1.0",
-  schema_compatibility: ["Google Merchant Center", "OpenAI Commerce Feed Scaffold"],
-  status: "scaffold_pre_commercial_launch",
+  schema_compatibility: ["Google Merchant Center", "OpenAI Commerce Feed"],
+  status: "active",
   brand: site.brand,
   generated_at: today,
   items: productsData.products.map(p => ({
@@ -1589,7 +1579,6 @@ const productFeed = {
     title: p.name,
     description: p.summary,
     link: `${PROD_URL}/products/${p.slug}/`,
-    preview_link: `${BASE_URL}/products/${p.slug}/`,
     image_link: `${BASE_URL}/${p.heroImage}`,
     category: p.eyebrow,
     sku_variants: (p.configurations || []).map(s => ({ sku: s.sku, name: s.name || s.label, firmness: s.firmness || s.feel, profile: s.loft || s.arch || s.profile })),
@@ -1600,4 +1589,4 @@ const productFeed = {
 };
 writeOut("feeds/products.json", JSON.stringify(productFeed, null, 2));
 
-console.log(`Built IQCradle v2 successfully! Canonical pages: ${uniquePaths.length}, Legacy redirects: ${legacyRedirects.length}`);
+console.log(`Built FarSoma v2 successfully! Canonical pages: ${uniquePaths.length}, Legacy redirects: ${legacyRedirects.length}`);

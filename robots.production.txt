@@ -1,4 +1,4 @@
-# IQCradle Production Robots Policy (for https://iqcradle.com/)
+# FarSoma Robots Policy (for https://www.farsoma.com/)
 # Explicitly permits search discovery & AI retrieval while keeping model training (GPTBot) separately configurable
 # and protecting private user/scan/order routes.
 
@@ -34,4 +34,4 @@ Disallow: /orders/
 Disallow: /scans/
 Disallow: /fit-profile/
 
-Sitemap: https://iqcradle.com/sitemap.xml
+Sitemap: https://www.farsoma.com/sitemap.xml

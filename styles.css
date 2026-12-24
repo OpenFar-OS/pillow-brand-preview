@@ -444,7 +444,7 @@ body.reduced .feat{grid-area:auto;opacity:1;transform:none}
 body.reduced .feat-progress{display:none}
 body.reduced .fv-badge{display:none}
 
-/* ===== IQCradle brand update ===== */
+/* ===== FarSoma brand update ===== */
 .brand{display:inline-flex;align-items:center;letter-spacing:0;text-transform:none;line-height:0}
 .brand-logo{display:block;height:27px;width:auto}
 .footer .brand-logo{height:30px}
@@ -589,7 +589,7 @@ body.reduced .fv-badge{display:none}
 .cat-photo .cat-media.pm{position:relative}
 
 
-/* ===== IQCradle Expanded Ecosystem, 6-Product Motion & Clinical Section ===== */
+/* ===== FarSoma Expanded Ecosystem, 6-Product Motion & Clinical Section ===== */
 
 .iq-lab{margin-top:52px;padding:34px;border-radius:30px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 26px 56px -38px rgba(16,43,67,.38);display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
 .iq-lab h3{margin-top:6px;font-size:clamp(24px,2.4vw,34px);font-weight:650;letter-spacing:-.028em;color:var(--navy)}
@@ -1988,7 +1988,7 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .nav{padding:14px clamp(16px,3.2vw,52px);gap:16px}
 .nav.scrolled{padding-top:10px;padding-bottom:10px}
 .brand{flex-shrink:0;display:inline-flex;align-items:center}
-.brand img{height:28px;width:auto;display:block}
+.brand img{height:32px;width:auto;display:block}
 .nav-links{display:flex;align-items:center;gap:clamp(12px,1.45vw,24px);font-size:13.5px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;flex-wrap:nowrap}
 .nav-links a{white-space:nowrap;padding:6px 0;color:var(--ink-2)}
 .nav-links a.active{color:#102B43;font-weight:650}
@@ -2154,3 +2154,10 @@ body.reduced .airbubbles .ab,body.reduced .airbubbles .ap,.no-motion .airbubbles
 .fit-bypass-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-radius:14px;background:#fff;border:1px solid rgba(16,43,67,.1);margin-bottom:24px;font-size:14px;color:var(--ink-2)}
 
 .article-toc a.btn-dark{color:#fff}
+
+/* FarSoma brand lockup (philosophy signature) */
+.philo-signature .philo-lockup{display:block;width:clamp(250px,32vw,380px);height:auto}
+
+/* FarSoma: mobile header wordmark 115-145px wide */
+@media (max-width:640px){.brand img{height:25px}}
+@media (max-width:370px){.brand img{height:23px}}

@@ -41,12 +41,12 @@
       "directAnswer": "The right pillow height fills the exact vertical gap between your mattress and the natural curve of your neck so your head neither tilts upward nor drops downward. Back sleepers generally need a Low to Medium cervical loft (roughly 8–11 cm compressed height), while side sleepers with average to broad shoulders typically need a Medium to High loft (roughly 11–14 cm) to bridge shoulder width.",
       "heroImage": "assets/pil-sleep.webp",
       "heroAlt": "Sleeper resting comfortably on a contoured 3D-printed lattice pillow",
-      "author": "IQCradle Sleep Ergonomics Team",
+      "author": "FarSoma Sleep Ergonomics Team",
       "reviewer": "Biomechanical Engineering Review · Singapore",
       "published": "2026-12-01",
       "updated": "2026-12-21",
       "readTime": "5 min read",
-      "videoSlotTitle": "Visual Guide Slot: Measuring Your Shoulder-to-Neck Gap at Home",
+      "videoSlotTitle": "Visual Guide: Measuring Your Shoulder-to-Neck Gap at Home",
       "sections": [
         {
           "id": "why-height-matters",
@@ -73,26 +73,26 @@
               "Sleep Posture",
               "Shoulder Frame",
               "Recommended Loft",
-              "IQCradle Tier 1 SKUs"
+              "FarSoma Tier 1 SKUs"
             ],
             "rows": [
               [
                 "Back Sleeper",
                 "Narrow to Average",
                 "Low Loft",
-                "IQ-CP-S-LO (Soft) / IQ-CP-F-LO (Firm)"
+                "FS-CP-S-LO (Soft) / FS-CP-F-LO (Firm)"
               ],
               [
                 "Back / Side Combo",
                 "Average",
                 "Medium Loft",
-                "IQ-CP-S-MD (Soft) / IQ-CP-F-MD (Firm)"
+                "FS-CP-S-MD (Soft) / FS-CP-F-MD (Firm)"
               ],
               [
                 "Side Sleeper",
                 "Average to Broad",
                 "High Loft",
-                "IQ-CP-S-HI (Soft) / IQ-CP-F-HI (Firm)"
+                "FS-CP-S-HI (Soft) / FS-CP-F-HI (Firm)"
               ]
             ]
           }
@@ -109,7 +109,7 @@
         }
       ],
       "references": [
-        "IQCradle WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow in 3D-Printed Ergonomic Pillows.",
+        "FarSoma WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow in 3D-Printed Ergonomic Pillows.",
         "Cervical Spine Alignment Principles in Supine and Side-Lying Sleep Postures."
       ],
       "relatedProducts": [
@@ -131,13 +131,13 @@
       "question": "How does a 3D-printed zoned-lattice pillow compare with traditional memory foam?",
       "directAnswer": "A 3D-printed zoned-lattice pillow replaces solid viscoelastic foam with thousands of open elastomeric cells printed in varying densities. Compared with memory foam, it delivers noticeably faster airflow and cooler sleep, instant elastic rebound when you turn, true zone-by-zone neck vs. head stiffness without glue seams, and full water washability of the core.",
       "heroImage": "assets/pil-lattice-core.webp",
-      "heroAlt": "Side-by-side view of the IQCradle knitted cover and open 3D-printed lattice core",
-      "author": "IQCradle Materials & Product Team",
+      "heroAlt": "Side-by-side view of the FarSoma knitted cover and open 3D-printed lattice core",
+      "author": "FarSoma Materials & Product Team",
       "reviewer": "Biomechanical Engineering Review · Singapore",
       "published": "2026-12-03",
       "updated": "2026-12-21",
       "readTime": "6 min read",
-      "videoSlotTitle": "Visual Guide Slot: Airflow & Compression Rebound Comparison",
+      "videoSlotTitle": "Visual Guide: Airflow & Compression Rebound Comparison",
       "sections": [
         {
           "id": "core-difference",
@@ -153,7 +153,7 @@
           "table": {
             "headers": [
               "Performance Factor",
-              "3D-Printed Zoned Lattice (IQCradle)",
+              "3D-Printed Zoned Lattice (FarSoma)",
               "Traditional Memory Foam"
             ],
             "rows": [
@@ -200,12 +200,12 @@
         },
         {
           "q": "Is a 3D-printed pillow heavier than foam?",
-          "a": "The IQCradle Contour Pillow weighs 2.2 kg, which gives it a grounded, non-shifting presence on the mattress without feeling bulky."
+          "a": "The FarSoma Contour Pillow weighs 2.2 kg, which gives it a grounded, non-shifting presence on the mattress without feeling bulky."
         }
       ],
       "references": [
-        "IQCradle WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow.",
-        "IQCradle WP-06: Cyclic Compression Fatigue & Washability of Elastomeric Lattices."
+        "FarSoma WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow.",
+        "FarSoma WP-06: Cyclic Compression Fatigue & Washability of Elastomeric Lattices."
       ],
       "relatedProducts": [
         "contour-pillow",
@@ -229,13 +229,13 @@
       "question": "What makes a pillow genuinely supportive for side sleepers?",
       "directAnswer": "Side sleepers need a pillow with sufficient cervical height (typically Medium or High loft) and a resilient, non-collapsing neck bolster to fill the full width of the shoulder. A raised contour edge paired with stable lateral wings keeps the ears, shoulders, and spine aligned horizontally while taking pressure off the lower shoulder.",
       "heroImage": "assets/pillow-angle-three-quarter.webp",
-      "heroAlt": "Three-quarter contour view of the IQCradle zoned-lattice pillow",
-      "author": "IQCradle Sleep Ergonomics Team",
+      "heroAlt": "Three-quarter contour view of the FarSoma zoned-lattice pillow",
+      "author": "FarSoma Sleep Ergonomics Team",
       "reviewer": "Biomechanical Engineering Review · Singapore",
       "published": "2026-12-05",
       "updated": "2026-12-21",
       "readTime": "5 min read",
-      "videoSlotTitle": "Visual Guide Slot: Checking Side-Sleeping Cervical Alignment",
+      "videoSlotTitle": "Visual Guide: Checking Side-Sleeping Cervical Alignment",
       "sections": [
         {
           "id": "side-sleeper-challenge",
@@ -259,11 +259,11 @@
       "faqs": [
         {
           "q": "Should side sleepers choose Soft or Firm lattice?",
-          "a": "Choose Firm (IQ-CP-F-MD or IQ-CP-F-HI) if you have broad shoulders or want maximum non-yielding height. Choose Soft (IQ-CP-S-MD or IQ-CP-S-HI) if you have sensitive ears or prefer a gentler surface feel with the same contoured geometry."
+          "a": "Choose Firm (FS-CP-F-MD or FS-CP-F-HI) if you have broad shoulders or want maximum non-yielding height. Choose Soft (FS-CP-S-MD or FS-CP-S-HI) if you have sensitive ears or prefer a gentler surface feel with the same contoured geometry."
         }
       ],
       "references": [
-        "IQCradle WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow."
+        "FarSoma WP-01: Zoned-Lattice Biomechanics & Micro-Climate Airflow."
       ],
       "relatedProducts": [
         "contour-pillow"
@@ -282,15 +282,15 @@
       "categoryLabel": "Care Guides",
       "title": "Can You Wash a 3D Printed Pillow?",
       "question": "Can you wash a 3D-printed lattice pillow safely at home?",
-      "directAnswer": "Yes. Unlike memory foam pillows whose cores must never be submerged, an IQCradle 3D-printed elastomeric lattice pillow is designed to be fully washable: unzip and machine-wash the knitted cover on a gentle cold cycle, and rinse the open-cell lattice core directly under cool or lukewarm running water, then shake dry and air-dry in the shade.",
+      "directAnswer": "Yes. Unlike memory foam pillows whose cores must never be submerged, an FarSoma 3D-printed elastomeric lattice pillow is designed to be fully washable: unzip and machine-wash the knitted cover on a gentle cold cycle, and rinse the open-cell lattice core directly under cool or lukewarm running water, then shake dry and air-dry in the shade.",
       "heroImage": "assets/pillow-open.webp",
-      "heroAlt": "IQCradle pillow with knitted cover unzipped to show the washable lattice core",
-      "author": "IQCradle Product Care Team",
+      "heroAlt": "FarSoma pillow with knitted cover unzipped to show the washable lattice core",
+      "author": "FarSoma Product Care Team",
       "reviewer": "Materials Engineering Review · Singapore",
       "published": "2026-12-07",
       "updated": "2026-12-21",
       "readTime": "4 min read",
-      "videoSlotTitle": "Visual Guide Slot: 60-Second Rinse & Dry Care Routine",
+      "videoSlotTitle": "Visual Guide: 60-Second Rinse & Dry Care Routine",
       "sections": [
         {
           "id": "step-by-step",
@@ -316,7 +316,7 @@
         }
       ],
       "references": [
-        "IQCradle WP-06: Cyclic Compression Fatigue, Washability & Skin-Contact Safety."
+        "FarSoma WP-06: Cyclic Compression Fatigue, Washability & Skin-Contact Safety."
       ],
       "relatedProducts": [
         "contour-pillow"
@@ -335,15 +335,15 @@
       "categoryLabel": "Product Comparisons",
       "title": "Custom Insoles vs Standard Insoles",
       "question": "What is the real difference between standard foam inserts, precision-matched 3D insoles, and bespoke 1-to-1 scanned insoles?",
-      "directAnswer": "Standard drugstore inserts use uniform flat foam that cushions briefly before flattening. Precision-matched 3D lattice insoles (IQCradle Tier 1) deliver multi-density arch, heel, and forefoot zoning across 6 ready-to-order configurations without needing a scan. Bespoke 1-to-1 3D-scanned insoles (Tier 2) map each foot individually when you have asymmetric arches, persistent gait discomfort, or clinical orthotic requirements.",
+      "directAnswer": "Standard drugstore inserts use uniform flat foam that cushions briefly before flattening. Precision-matched 3D lattice insoles (FarSoma Tier 1) deliver multi-density arch, heel, and forefoot zoning across 6 ready-to-order configurations without needing a scan. Bespoke 1-to-1 3D-scanned insoles (Tier 2) map each foot individually when you have asymmetric arches, persistent gait discomfort, or clinical orthotic requirements.",
       "heroImage": "assets/insole-pair-top.webp",
-      "heroAlt": "Pair of IQCradle 3D-printed multi-density custom insoles",
-      "author": "IQCradle Foot & Gait Team",
+      "heroAlt": "Pair of FarSoma 3D-printed multi-density custom insoles",
+      "author": "FarSoma Foot & Gait Team",
       "reviewer": "Biomechanical Engineering Review · Singapore",
       "published": "2026-12-09",
       "updated": "2026-12-21",
       "readTime": "6 min read",
-      "videoSlotTitle": "Visual Guide Slot: 4-Zone Plantar Lattice Breakdown",
+      "videoSlotTitle": "Visual Guide: 4-Zone Plantar Lattice Breakdown",
       "sections": [
         {
           "id": "three-levels",
@@ -399,7 +399,7 @@
         }
       ],
       "references": [
-        "IQCradle WP-02: 3D Foot Contouring and Multi-Density Lattice Modulation."
+        "FarSoma WP-02: 3D Foot Contouring and Multi-Density Lattice Modulation."
       ],
       "relatedProducts": [
         "insoles"
@@ -422,12 +422,12 @@
       "directAnswer": "You do not always need a 3D foot scan for everyday walking, standing, or general athletic comfort: our 5-factor Personalized Fit Matching (/fit/insoles/) matches most symmetrical feet accurately to one of 6 Precision-Matched Insole Configurations. A 3D plantar scan (Tier 2 Bespoke Customization) becomes worthwhile when you have noticeable left-right asymmetry, severe flat or cavus arches, recurring plantar strain, or a clinician's orthotic recommendation.",
       "heroImage": "assets/ins-scan-detail.webp",
       "heroAlt": "3D plantar foot scanning digital capture for bespoke insole modeling",
-      "author": "IQCradle Foot & Gait Team",
+      "author": "FarSoma Foot & Gait Team",
       "reviewer": "Biomechanical Engineering Review · Singapore",
       "published": "2026-12-12",
       "updated": "2026-12-21",
       "readTime": "5 min read",
-      "videoSlotTitle": "Visual Guide Slot: Inside a 60-Second Contactless 3D Plantar Scan",
+      "videoSlotTitle": "Visual Guide: Inside a 60-Second Contactless 3D Plantar Scan",
       "sections": [
         {
           "id": "what-scan-captures",
@@ -453,8 +453,8 @@
         }
       ],
       "references": [
-        "IQCradle WP-02: 3D Foot Contouring and Multi-Density Lattice Modulation.",
-        "IQCradle WP-05: End-to-End Digital Scan-to-Print Manufacturing Architecture."
+        "FarSoma WP-02: 3D Foot Contouring and Multi-Density Lattice Modulation.",
+        "FarSoma WP-05: End-to-End Digital Scan-to-Print Manufacturing Architecture."
       ],
       "relatedProducts": [
         "insoles",

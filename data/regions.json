@@ -32,7 +32,7 @@
       "currency": "USD",
       "shippingSlot": "Regional carrier dispatch · transit window configured at launch",
       "dutiesSlot": "DDP / import tax calculation configured at launch",
-      "supportHours": "Global support via support@iqcradle.com"
+      "supportHours": "Global support via support@farsoma.com"
     },
     {
       "code": "EU",
@@ -40,7 +40,7 @@
       "currency": "EUR",
       "shippingSlot": "Tracked air & regional partner dispatch · configured at launch",
       "dutiesSlot": "VAT / IOSS handling configured at launch",
-      "supportHours": "Global support via support@iqcradle.com"
+      "supportHours": "Global support via support@farsoma.com"
     },
     {
       "code": "UK",
@@ -48,7 +48,7 @@
       "currency": "GBP",
       "shippingSlot": "Tracked international delivery · configured at launch",
       "dutiesSlot": "UK VAT handling configured at launch",
-      "supportHours": "Global support via support@iqcradle.com"
+      "supportHours": "Global support via support@farsoma.com"
     },
     {
       "code": "JP",
@@ -56,7 +56,7 @@
       "currency": "JPY",
       "shippingSlot": "East Asia fulfillment corridor · configured at launch",
       "dutiesSlot": "Consumption tax handling configured at launch",
-      "supportHours": "Global support via support@iqcradle.com"
+      "supportHours": "Global support via support@farsoma.com"
     },
     {
       "code": "AU",
@@ -64,7 +64,7 @@
       "currency": "AUD",
       "shippingSlot": "Asia-Pacific express corridor · configured at launch",
       "dutiesSlot": "GST import handling configured at launch",
-      "supportHours": "Global support via support@iqcradle.com"
+      "supportHours": "Global support via support@farsoma.com"
     },
     {
       "code": "ROW",
@@ -72,7 +72,7 @@
       "currency": "USD",
       "shippingSlot": "International courier availability confirmed by destination",
       "dutiesSlot": "Destination customs & duties shown prior to checkout",
-      "supportHours": "Global support via support@iqcradle.com"
+      "supportHours": "Global support via support@farsoma.com"
     }
   ]
 }

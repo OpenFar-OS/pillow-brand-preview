@@ -36,9 +36,9 @@
       "title": "Zoned-Lattice Biomechanics & Micro-Climate Airflow in 3D-Printed Ergonomic Pillows",
       "shortTitle": "Zoned-Lattice Cervical Sleep Architecture",
       "coverImage": "assets/pillow-angle-front-low.webp",
-      "coverAlt": "Low front three-quarter view of the IQCradle 3D-printed lattice pillow core",
-      "authors": "IQCradle Sleep Biomechanics & Lattice Engineering Group",
-      "organization": "IQCradle Research · Singapore",
+      "coverAlt": "Low front three-quarter view of the FarSoma 3D-printed lattice pillow core",
+      "authors": "FarSoma Sleep Biomechanics & Lattice Engineering Group",
+      "organization": "FarSoma Research · Singapore",
       "published": "2026-10-15",
       "updated": "2026-12-21",
       "doiSlot": "Reserved for open-access Zenodo deposit (DOI pending assignment)",
@@ -51,9 +51,9 @@
         "Open-cell spiral geometry preserves uninterrupted air channels through the full 150 mm depth, preventing the localized heat trap typical of viscoelastic foam.",
         "Direct rinsing under running water clears surface dust and skin oils from the elastomeric lattice without core delamination or structural swelling."
       ],
-      "conclusions": "Parametric zoned-lattice printing provides a reproducible mechanical architecture for tuning cervical loft and cranial cradling simultaneously. Limitations: This document summarizes IQCradle engineering and material design principles; it is not a randomized clinical trial and makes no medical treatment claims.",
+      "conclusions": "Parametric zoned-lattice printing provides a reproducible mechanical architecture for tuning cervical loft and cranial cradling simultaneously. Limitations: This document summarizes FarSoma engineering and material design principles; it is not a randomized clinical trial and makes no medical treatment claims.",
       "references": [
-        "IQCradle Parametric Lattice Engineering Dossier — Cervical Zone Stiffness Mapping (Internal Technical Reference).",
+        "FarSoma Parametric Lattice Engineering Dossier — Cervical Zone Stiffness Mapping (Internal Technical Reference).",
         "ISO 2439 / ASTM D3574 Reference Concepts for Flexible Cellular Polymeric Material Indentation Force Deflection.",
         "Sleep Ergonomics Literature Review on Cervical Lordosis Alignment in Supine and Lateral Decubitus Postures."
       ],
@@ -77,8 +77,8 @@
       "shortTitle": "Plantar Pressure Redistribution in 3D Lattice Insoles",
       "coverImage": "assets/ins-inspect-detail.webp",
       "coverAlt": "Close-up inspection of a 3D-printed multi-density lattice insole underside",
-      "authors": "IQCradle Plantar & Gait Engineering Group",
-      "organization": "IQCradle Research · Singapore",
+      "authors": "FarSoma Plantar & Gait Engineering Group",
+      "organization": "FarSoma Research · Singapore",
       "published": "2026-10-22",
       "updated": "2026-12-21",
       "doiSlot": "Reserved for open-access Zenodo deposit (DOI pending assignment)",
@@ -93,7 +93,7 @@
       ],
       "conclusions": "Multi-density additive manufacturing bridges the gap between overly soft generic foam and rigid traditional plastic orthotics. Limitations: Engineering technical summary; individuals with diabetic neuropathy or acute plantar pathology should consult a qualified podiatrist.",
       "references": [
-        "IQCradle Plantar Biomechanics & TPU Shore Hardness Calibration Dossier.",
+        "FarSoma Plantar Biomechanics & TPU Shore Hardness Calibration Dossier.",
         "ISO 10993 Biological Evaluation Reference Framework for Surface-Contacting Elastomers."
       ],
       "relatedProducts": [
@@ -114,9 +114,9 @@
       "title": "Digital Torso Scanning, Biocompatible Elastomers, and Traceable Custom Spinal & Fixation Bracing",
       "shortTitle": "Parametric 3D-Scanned Spinal & Fixation Bracing",
       "coverImage": "assets/brace-wing-detail.webp",
-      "coverAlt": "Detail of an IQCradle custom 3D-printed perforated spinal brace shell",
-      "authors": "IQCradle Clinical Additive Orthotics Group",
-      "organization": "IQCradle Research · Singapore",
+      "coverAlt": "Detail of an FarSoma custom 3D-printed perforated spinal brace shell",
+      "authors": "FarSoma Clinical Additive Orthotics Group",
+      "organization": "FarSoma Research · Singapore",
       "published": "2026-11-02",
       "updated": "2026-12-21",
       "doiSlot": "Reserved for open-access Zenodo deposit (DOI pending assignment)",
@@ -131,7 +131,7 @@
       ],
       "conclusions": "Digital scan-to-print workflows modernize custom orthotic fabrication for clinics and rehabilitation specialists. Limitations: Appearance and engineering workflow summary; does not represent clinical outcome results. Professional clinical assessment and fitting are always required.",
       "references": [
-        "IQCradle Clinical Scan-to-Print Orthotic Workflow Specification.",
+        "FarSoma Clinical Scan-to-Print Orthotic Workflow Specification.",
         "Additive Manufacturing Tolerances for Patient-Specific Ventilated Orthotic Shells."
       ],
       "relatedProducts": [
@@ -153,9 +153,9 @@
       "title": "Ischial Pressure Dispersion and Coccyx Unloading in Open-Grid 3D Lattice Seat Cushions",
       "shortTitle": "Seating Pressure Dispersion in Open-Grid Lattice",
       "coverImage": "assets/cushion-overhead-channel.webp",
-      "coverAlt": "Overhead view of IQCradle open-grid lattice seat cushion",
-      "authors": "IQCradle Seating & Posture Engineering Group",
-      "organization": "IQCradle Research · Singapore",
+      "coverAlt": "Overhead view of FarSoma open-grid lattice seat cushion",
+      "authors": "FarSoma Seating & Posture Engineering Group",
+      "organization": "FarSoma Research · Singapore",
       "published": "2026-11-18",
       "updated": "2026-12-21",
       "doiSlot": "Reserved for open-access deposit (DOI pending assignment)",
@@ -170,7 +170,7 @@
       ],
       "conclusions": "Open-grid elastomeric lattices offer a durable, breathable alternative to dense seating foam. Limitations: Engineering design and bench evaluation summary; institutional medical seating requires specialist assessment.",
       "references": [
-        "IQCradle Seating Lattice Load-Distribution Engineering Reference."
+        "FarSoma Seating Lattice Load-Distribution Engineering Reference."
       ],
       "relatedProducts": [
         "seat-cushion"
@@ -189,14 +189,14 @@
       "title": "End-to-End Digital Scan-to-Print Manufacturing Architecture for Scalable Personalized Ergonomics",
       "shortTitle": "Scalable Scan-to-Print Additive Manufacturing",
       "coverImage": "assets/pil-step-print.webp",
-      "coverAlt": "Industrial 3D printing of an IQCradle elastomeric lattice core",
-      "authors": "IQCradle Digital Manufacturing & Operations Group",
-      "organization": "IQCradle Research · Singapore & Shenzhen Hub",
+      "coverAlt": "Industrial 3D printing of an FarSoma elastomeric lattice core",
+      "authors": "FarSoma Digital Manufacturing & Operations Group",
+      "organization": "FarSoma Research · Singapore & Shenzhen Hub",
       "published": "2026-12-01",
       "updated": "2026-12-21",
       "doiSlot": "Reserved for open-access deposit (DOI pending assignment)",
       "pdfSlot": "PDF engineering note download slot",
-      "abstract": "Delivering personalized ergonomics at scale requires unifying biometric input, automated parametric lattice generation, repeatable industrial additive production, and traceable quality inspection. This note describes IQCradle's 4-step digital pipeline across Singapore governance and Asian precision manufacturing hubs.",
+      "abstract": "Delivering personalized ergonomics at scale requires unifying biometric input, automated parametric lattice generation, repeatable industrial additive production, and traceable quality inspection. This note describes FarSoma's 4-step digital pipeline across Singapore governance and Asian precision manufacturing hubs.",
       "background": "Traditional molding requires expensive hard tooling that locks products into one-size-fits-all shapes. Additive manufacturing removes tooling barriers, enabling both 6-SKU precision-matched production and 1-to-1 scan-custom runs on the same digital backbone.",
       "methodology": "The pipeline links (1) structured 5-factor fit data or 0.5 mm 3D optical scan capture, (2) rule-based parametric lattice slicing, (3) controlled elastomeric industrial 3D printing, and (4) post-processing, textile finishing, and digital profile archiving.",
       "findings": [
@@ -205,7 +205,7 @@
       ],
       "conclusions": "A unified digital pipeline turns additive ergonomics from one-off lab prototypes into repeatable global production. Limitations: Operational architecture overview.",
       "references": [
-        "IQCradle Singapore–Shenzhen Quality Governance & Digital Traceability Standard."
+        "FarSoma Singapore–Shenzhen Quality Governance & Digital Traceability Standard."
       ],
       "relatedProducts": [
         "contour-pillow",
@@ -227,14 +227,14 @@
       "title": "Cyclic Compression Fatigue, Washability & Skin-Contact Safety of 3D-Printed Elastomeric Lattices",
       "shortTitle": "Elastomeric Lattice Durability & Safety",
       "coverImage": "assets/lattice-macro.webp",
-      "coverAlt": "Macro photograph of IQCradle 3D-printed open-cell elastomeric lattice filaments",
-      "authors": "IQCradle Materials & Validation Group",
-      "organization": "IQCradle Research · Singapore",
+      "coverAlt": "Macro photograph of FarSoma 3D-printed open-cell elastomeric lattice filaments",
+      "authors": "FarSoma Materials & Validation Group",
+      "organization": "FarSoma Research · Singapore",
       "published": "2026-12-10",
       "updated": "2026-12-21",
       "doiSlot": "Reserved for open-access deposit (DOI pending assignment)",
       "pdfSlot": "PDF validation report download slot",
-      "abstract": "Long-term ergonomic performance depends on how well lattice polymers resist permanent compression set, repeated washing, and prolonged skin contact. This report outlines IQCradle's material selection criteria, cyclic rebound behavior, and biocompatibility screening.",
+      "abstract": "Long-term ergonomic performance depends on how well lattice polymers resist permanent compression set, repeated washing, and prolonged skin contact. This report outlines FarSoma's material selection criteria, cyclic rebound behavior, and biocompatibility screening.",
       "background": "Conventional polyurethane foam oxidizes, traps moisture, and loses loft under repeated nightly compression. Thermoplastic polyurethane (TPU) and elastomeric lattice polymers provide superior tear resistance, hydrolytic stability, and elastic recovery.",
       "methodology": "Elastomeric lattice specimens were evaluated across cyclic compression loading, water-rinse drainage cycles, and dermal safety screening parameters (irritation, sensitization, and cytotoxicity).",
       "findings": [
@@ -244,7 +244,7 @@
       ],
       "conclusions": "Properly calibrated TPU elastomeric lattices combine washability, breathability, and long-term mechanical resilience. Limitations: Material engineering summary; formal regional compliance certificates are published per commercial market at launch.",
       "references": [
-        "IQCradle Materials & Skin-Contact Safety Engineering Protocol."
+        "FarSoma Materials & Skin-Contact Safety Engineering Protocol."
       ],
       "relatedProducts": [
         "contour-pillow",

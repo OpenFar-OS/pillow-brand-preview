@@ -1,4 +1,4 @@
-// IQCradle 3D Studio — interactive 360° product viewer (Three.js bundled locally)
+// FarSoma 3D Studio — interactive 360° product viewer (Three.js bundled locally)
 const stage = document.getElementById('studioStage');
 if (stage) init();
 
@@ -43,7 +43,7 @@ async function init(){
   const loader = new THREE.TextureLoader();
   const load = (u, srgb = true) => new Promise((res, rej) => loader.load(u, t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, rej));
   let latTex, logoTex;
-  try { [latTex, logoTex] = await Promise.all([load(ROOT + 'assets/lattice-macro.webp'), load(ROOT + 'assets/iqcradle-logo.svg')]); }
+  try { [latTex, logoTex] = await Promise.all([load(ROOT + 'assets/lattice-macro.webp'), load(ROOT + 'assets/brand/farsoma/farsoma-wordmark.svg')]); }
   catch (e) { showFallback(); return; }
 
   // --- textures: knit cover + lattice from the real macro photo ---
@@ -61,11 +61,11 @@ async function init(){
 
   // standardized v1.1 mark decal
   const logoImg = logoTex.image;
-  const lc = document.createElement('canvas'); lc.width = 1244; lc.height = 244;
-  lc.getContext('2d').drawImage(logoImg, 0, 0, 1244, 244);
+  const lc = document.createElement('canvas'); lc.width = 1148; lc.height = 224;
+  lc.getContext('2d').drawImage(logoImg, 0, 0, 1148, 224);
   const ltex = new THREE.CanvasTexture(lc); ltex.colorSpace = THREE.SRGBColorSpace;
   function decal(w){
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 244 / 1244), new THREE.MeshStandardMaterial({ map: ltex, transparent: true, opacity: 0.85, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 224 / 1148), new THREE.MeshStandardMaterial({ map: ltex, transparent: true, opacity: 0.85, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
     m.renderOrder = 2; return m;
   }
 
@@ -408,8 +408,8 @@ async function init(){
     setState(); requestRender();
   }));
   const caps = {
-    pillow: ['IQCradle 3D Zoned-Lattice Pillow', 'Adult contour · 60 × 40 × 15 cm · 2.2 kg', 'Covered in a breathable knitted cover; the unzipped lattice core shows the open-cell structure.'],
-    insole: ['IQCradle Custom 3D Arch Insole', 'Adult anatomical contour · sized to the individual 3D plantar scan', 'Forefoot flex zone, sculpted midfoot arch bolster and cushioned heel cup in multi-density lattice.']
+    pillow: ['FarSoma 3D Zoned-Lattice Pillow', 'Adult contour · 60 × 40 × 15 cm · 2.2 kg', 'Covered in a breathable knitted cover; the unzipped lattice core shows the open-cell structure.'],
+    insole: ['FarSoma Custom 3D Arch Insole', 'Adult anatomical contour · sized to the individual 3D plantar scan', 'Forefoot flex zone, sculpted midfoot arch bolster and cushioned heel cup in multi-density lattice.']
   };
   document.querySelectorAll('[data-studio-product]').forEach(b => b.addEventListener('click', () => {
     current = b.dataset.studioProduct;
@@ -442,8 +442,8 @@ async function init(){
     inside: "Inside View: Cover peeled away to inspect the continuous, glue-free open-cell 3D-printed spiral lattice core.",
     exploded: "Exploded View: Layer breakdown — breathable knitted outer cover, zoned elastomeric lattice core, and stable base foundation.",
     zones: "Support Zones: Highlighting regional stiffness calibration — firmer cervical bolster / medial arch, gentler cranial cradle / forefoot flex.",
-    compression: "Compression Demo: Visualizing elastic lattice buckling under load with immediate rebound and zero viscoelastic lag.",
-    fit: "Fit Simulation: Previewing Soft vs. Firm and Low / Medium / High profiles matched via Find Your Fit."
+    compression: "Compression Test: Visualizing elastic lattice buckling under load with immediate rebound and zero viscoelastic lag.",
+    fit: "Fit Simulation: Comparing Soft vs. Firm and Low / Medium / High profiles matched via Find Your Fit."
   };
   let compressionAnim = false;
   let explodedOn = false;

@@ -1,5 +1,5 @@
 /**
- * IQCradle Analytics, Attribution & Conversion Scaffold (v2)
+ * FarSoma Analytics, Attribution & Conversion (v2)
  * Status: DISABLED by default (enabled: false). Activate only after formal account setup and consent governance.
  * Privacy Guardrail: Biometric measurements, health conditions, 3D scan files, and raw fit questionnaire
  * answers are strictly stripped and MUST NEVER be transmitted to advertising platforms.
@@ -32,9 +32,9 @@
       if (any) {
         found.landing_path = window.location.pathname;
         found.captured_at = new Date().toISOString();
-        sessionStorage.setItem("iqcradle_utm", JSON.stringify(found));
+        sessionStorage.setItem("farsoma_utm", JSON.stringify(found));
       }
-      return JSON.parse(sessionStorage.getItem("iqcradle_utm") || "{}");
+      return JSON.parse(sessionStorage.getItem("farsoma_utm") || "{}");
     } catch (_) { return {}; }
   }
 
@@ -63,16 +63,16 @@
   };
 
   // Reserved user fit profile & future mobile 3D capture interface
-  window.IQCradleFitProfile = window.IQCradleFitProfile || {
-    version: "2.0-scaffold",
+  window.FarSomaFitProfile = window.FarSomaFitProfile || {
+    version: "2.0",
     storageMode: "local-session-only",
     getSavedMatch() {
-      try { return JSON.parse(localStorage.getItem("iqcradle_fit_match") || "null"); } catch (_) { return null; }
+      try { return JSON.parse(localStorage.getItem("farsoma_fit_match") || "null"); } catch (_) { return null; }
     },
     saveMatch(summary) {
       try {
         const record = { sku: summary.sku, product: summary.product, tier: summary.tier || "tier1", savedAt: new Date().toISOString() };
-        localStorage.setItem("iqcradle_fit_match", JSON.stringify(record));
+        localStorage.setItem("farsoma_fit_match", JSON.stringify(record));
         return record;
       } catch (_) { return null; }
     },
@@ -80,5 +80,5 @@
     mobile3DCaptureAdapter: null
   };
 
-  window.IQCradleAnalytics = config;
+  window.FarSomaAnalytics = config;
 })();

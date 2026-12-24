@@ -1,4 +1,4 @@
-/* Brand: IQCradle wordmark is inline SVG in index.html (header and footer). */
+/* Brand: FarSoma wordmark is inline SVG in index.html (header and footer). */
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasGsap = typeof window.gsap !== "undefined";
@@ -66,10 +66,10 @@ function showToast(msg){
   clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 document.querySelectorAll("[data-note]").forEach(b => b.addEventListener("click", () => {
-  if (b.dataset.note === "shop") showToast("To order, our team is happy to help — email sales@iqcradle.com.");
-  else if (b.dataset.note === "guide") showToast("For a personal insole measurement, email support@iqcradle.com.");
-  else if (b.dataset.note === "fitting") showToast("To book a professional fitting, email support@iqcradle.com.");
-  else showToast("For details on " + (b.dataset.catName || "this product") + ", email info@iqcradle.com.");
+  if (b.dataset.note === "shop") showToast("To order, our team is happy to help — email sales@farsoma.com.");
+  else if (b.dataset.note === "guide") showToast("For a personal insole measurement, email support@farsoma.com.");
+  else if (b.dataset.note === "fitting") showToast("To book a professional fitting, email support@farsoma.com.");
+  else showToast("For details on " + (b.dataset.catName || "this product") + ", email info@farsoma.com.");
 }));
 
 /* ---------- hero intro ---------- */
@@ -323,7 +323,7 @@ function setupScroll(){
 }
 
 
-/* ---------- IQCradle Biometric Fit Builder ---------- */
+/* ---------- FarSoma Biometric Fit Builder ---------- */
 (function(){
   const root = document.getElementById("fitBuilder");
   if (!root) return;
@@ -509,22 +509,22 @@ function setupScroll(){
 
   // Strict 6-SKU Pillow Configuration Matrix (Soft/Firm x Low/Medium/High Loft)
   const PILLOW_SKUS = {
-    "IQ-CP-S-LO": { sku: "IQ-CP-S-LO", label: "Soft · Low Loft", loft: "Low Loft", feel: "Soft", summary: "Gentle cranial cradle with lower cervical contour for back sleepers or narrower frames." },
-    "IQ-CP-S-MD": { sku: "IQ-CP-S-MD", label: "Soft · Medium Loft", loft: "Medium Loft", feel: "Soft", summary: "Balanced medium contour with plush upper lattice for combination sleepers." },
-    "IQ-CP-S-HI": { sku: "IQ-CP-S-HI", label: "Soft · High Loft", loft: "High Loft", feel: "Soft", summary: "Elevated shoulder-gap height with gentler ear and cheek contact for side sleepers." },
-    "IQ-CP-F-LO": { sku: "IQ-CP-F-LO", label: "Firm · Low Loft", loft: "Low Loft", feel: "Firm", summary: "Crisp, steady low cervical bolster for back sleepers preferring decisive support." },
-    "IQ-CP-F-MD": { sku: "IQ-CP-F-MD", label: "Firm · Medium Loft", loft: "Medium Loft", feel: "Firm", summary: "Structured mid-height cervical bolster with zero mid-night collapse." },
-    "IQ-CP-F-HI": { sku: "IQ-CP-F-HI", label: "Firm · High Loft", loft: "High Loft", feel: "Firm", summary: "Maximum lateral clearance and firm cervical stability for broad-shouldered side sleepers." }
+    "FS-CP-S-LO": { sku: "FS-CP-S-LO", label: "Soft · Low Loft", loft: "Low Loft", feel: "Soft", summary: "Gentle cranial cradle with lower cervical contour for back sleepers or narrower frames." },
+    "FS-CP-S-MD": { sku: "FS-CP-S-MD", label: "Soft · Medium Loft", loft: "Medium Loft", feel: "Soft", summary: "Balanced medium contour with plush upper lattice for combination sleepers." },
+    "FS-CP-S-HI": { sku: "FS-CP-S-HI", label: "Soft · High Loft", loft: "High Loft", feel: "Soft", summary: "Elevated shoulder-gap height with gentler ear and cheek contact for side sleepers." },
+    "FS-CP-F-LO": { sku: "FS-CP-F-LO", label: "Firm · Low Loft", loft: "Low Loft", feel: "Firm", summary: "Crisp, steady low cervical bolster for back sleepers preferring decisive support." },
+    "FS-CP-F-MD": { sku: "FS-CP-F-MD", label: "Firm · Medium Loft", loft: "Medium Loft", feel: "Firm", summary: "Structured mid-height cervical bolster with zero mid-night collapse." },
+    "FS-CP-F-HI": { sku: "FS-CP-F-HI", label: "Firm · High Loft", loft: "High Loft", feel: "Firm", summary: "Maximum lateral clearance and firm cervical stability for broad-shouldered side sleepers." }
   };
 
   // Strict 6-SKU Insole Configuration Matrix (Cushioned/Structured x Low/Neutral/High Arch)
   const INSOLE_SKUS = {
-    "IQ-IN-S-LO": { sku: "IQ-IN-S-LO", label: "Cushioned · Low Arch", arch: "Low Arch", feel: "Cushioned", summary: "Gentle medial lift with plush heel rebound for everyday walking on flat arches." },
-    "IQ-IN-S-MD": { sku: "IQ-IN-S-MD", label: "Cushioned · Neutral Arch", arch: "Neutral Arch", feel: "Cushioned", summary: "Balanced all-day cushioning and breathable underfoot ventilation for neutral feet." },
-    "IQ-IN-S-HI": { sku: "IQ-IN-S-HI", label: "Cushioned · High Arch", arch: "High Arch", feel: "Cushioned", summary: "Elevated arch contact with softer forefoot & heel relief for high-arched feet." },
-    "IQ-IN-F-LO": { sku: "IQ-IN-F-LO", label: "Structured · Low Arch", arch: "Low Arch", feel: "Structured", summary: "Reinforced medial lattice stabilization for flat arches under standing or sport loads." },
-    "IQ-IN-F-MD": { sku: "IQ-IN-F-MD", label: "Structured · Neutral Arch", arch: "Neutral Arch", feel: "Structured", summary: "Crisp midfoot control and responsive heel-to-toe energy return for active gait." },
-    "IQ-IN-F-HI": { sku: "IQ-IN-F-HI", label: "Structured · High Arch", arch: "High Arch", feel: "Structured", summary: "Firm structural cradle supporting elevated arches during athletic impact." }
+    "FS-IN-S-LO": { sku: "FS-IN-S-LO", label: "Cushioned · Low Arch", arch: "Low Arch", feel: "Cushioned", summary: "Gentle medial lift with plush heel rebound for everyday walking on flat arches." },
+    "FS-IN-S-MD": { sku: "FS-IN-S-MD", label: "Cushioned · Neutral Arch", arch: "Neutral Arch", feel: "Cushioned", summary: "Balanced all-day cushioning and breathable underfoot ventilation for neutral feet." },
+    "FS-IN-S-HI": { sku: "FS-IN-S-HI", label: "Cushioned · High Arch", arch: "High Arch", feel: "Cushioned", summary: "Elevated arch contact with softer forefoot & heel relief for high-arched feet." },
+    "FS-IN-F-LO": { sku: "FS-IN-F-LO", label: "Structured · Low Arch", arch: "Low Arch", feel: "Structured", summary: "Reinforced medial lattice stabilization for flat arches under standing or sport loads." },
+    "FS-IN-F-MD": { sku: "FS-IN-F-MD", label: "Structured · Neutral Arch", arch: "Neutral Arch", feel: "Structured", summary: "Crisp midfoot control and responsive heel-to-toe energy return for active gait." },
+    "FS-IN-F-HI": { sku: "FS-IN-F-HI", label: "Structured · High Arch", arch: "High Arch", feel: "Structured", summary: "Firm structural cradle supporting elevated arches during athletic impact." }
   };
 
   function pillowProfile(){
@@ -532,7 +532,7 @@ function setupScroll(){
     const score = (A.posture ? { side: 1, back: -1, mix: 0 }[A.posture] : 0) + (A.build ? { narrow: -1, average: 0, broad: 1 }[A.build] : 0);
     const loftKey = score <= -1 ? "LO" : score >= 1 ? "HI" : "MD";
     const feelKey = A.feel === "firm" ? "F" : "S";
-    const skuCode = (A.posture || A.build || A.feel) ? ("IQ-CP-" + feelKey + "-" + loftKey) : "IQ-CP-·-·";
+    const skuCode = (A.posture || A.build || A.feel) ? ("FS-CP-" + feelKey + "-" + loftKey) : "FS-CP-·-·";
     const skuObj = PILLOW_SKUS[skuCode] || { sku: skuCode, label: "—", loft: loftKey === "LO" ? "Low Loft" : loftKey === "HI" ? "High Loft" : "Medium Loft", feel: A.feel ? (A.feel === "firm" ? "Firm" : "Soft") : "—", summary: "" };
     const mode = { side: "Side-sleep", back: "Back-sleep", mix: "Dual back & side" }[A.posture] || "—";
     return { loft: skuObj.loft, feel: A.feel ? skuObj.feel : "—", mode, code: skuCode, skuObj, l: score };
@@ -543,7 +543,7 @@ function setupScroll(){
     const archKey = { low: "LO", neutral: "MD", high: "HI" }[A.arch] || "MD";
     const isStructured = (A.activity === "sport" || A.focus === "arch");
     const feelKey = isStructured ? "F" : "S";
-    const skuCode = (A.arch || A.activity || A.focus) ? ("IQ-IN-" + feelKey + "-" + archKey) : "IQ-IN-·-·";
+    const skuCode = (A.arch || A.activity || A.focus) ? ("FS-IN-" + feelKey + "-" + archKey) : "FS-IN-·-·";
     const skuObj = INSOLE_SKUS[skuCode] || { sku: skuCode, label: "—", arch: "—", feel: "—", summary: "" };
     const arch = { low: "Firm structural low-arch support", neutral: "Balanced neutral arch support", high: "Cradled high-arch support" }[A.arch] || "—";
     const heel = { sport: "Maximum heel shock absorption", stand: "Sustained heel cushioning", walk: "Everyday heel cushioning" }[A.activity] || "—";
@@ -668,17 +668,17 @@ function setupScroll(){
         '<form class="bp-form" novalidate><label class="sr-only" for="bpEmail">Email</label><input id="bpEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email for pricing &amp; availability" required>' +
         '<div class="bp-actions"><button type="submit" class="btn btn-dark" data-intent="reserve">Request pricing &amp; reserve ' + matchedSku + '</button><button type="button" class="btn btn-ghost" data-intent="save">Save my matched SKU</button><a class="btn btn-ghost" href="' + pdpUrl + '">View product details</a></div>' +
         '<p class="bp-msg" role="status"></p></form></div>' +
-      '<div class="bp-path bp-path-b2b"><span class="bp-k">Clinic · Retail · Brand Partner</span><h4>Bring IQCradle fitting to your clients.</h4>' +
+      '<div class="bp-path bp-path-b2b"><span class="bp-k">Clinic · Retail · Brand Partner</span><h4>Bring FarSoma fitting to your clients.</h4>' +
         '<div class="bp-actions"><a class="btn btn-light" href="' + ROOT_PREFIX + 'partners/#become-partner">Request clinic scanner &amp; sample kit</a><a class="btn btn-outline-light" href="' + ROOT_PREFIX + 'partners/#distributors">Global partner inquiry</a></div></div>' +
       '</div>' +
       '<div class="bp-tier2"><span class="bp-k">Tier 2 · Optional Bespoke Upgrade</span><h4>Need Bespoke 1-to-1 3D Scan Customization?</h4><p>' + tier2Text + '</p><a class="btn btn-dark btn-sm" href="' + ROOT_PREFIX + 'partners/#clinics">Book a 3D scan consultation <span aria-hidden="true">→</span></a></div>' +
-      '<div class="bp-foot"><button type="button" class="bp-retake" id="bpRetake">↺ Re-assess fit</button><span>Questions? Visit <a href="' + ROOT_PREFIX + 'support/">Support</a> or email support@iqcradle.com.</span></div>' +
+      '<div class="bp-foot"><button type="button" class="bp-retake" id="bpRetake">↺ Re-assess fit</button><span>Questions? Visit <a href="' + ROOT_PREFIX + 'support/">Support</a> or email support@farsoma.com.</span></div>' +
       '</div>';
     resultEl.innerHTML = html;
     resultEl.hidden = false;
     bindResult();
-    if (window.IQCradleFitProfile && typeof window.IQCradleFitProfile.saveLocalSummary === "function") {
-      window.IQCradleFitProfile.saveLocalSummary(product, matchedSku);
+    if (window.FarSomaFitProfile && typeof window.FarSomaFitProfile.saveLocalSummary === "function") {
+      window.FarSomaFitProfile.saveLocalSummary(product, matchedSku);
     }
     if (scroll !== false) setTimeout(() => resultEl.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}), 60);
   }
@@ -697,13 +697,13 @@ function setupScroll(){
       msg.innerHTML = "✓ Availability &amp; pricing request logged for <b>" + code + "</b>. We'll contact " + input.value.trim().replace(/[<>&]/g, "") + " with regional delivery details.";
     });
     form.querySelector('[data-intent="save"]').addEventListener("click", () => {
-      const lines = ["IQCradle Personalized Fit Matching (Tier 1)", "Product: " + DATA[product].label, "Matched SKU: " + code];
+      const lines = ["FarSoma Personalized Fit Matching (Tier 1)", "Product: " + DATA[product].label, "Matched SKU: " + code];
       resultEl.querySelectorAll(".bp-specs div").forEach(d => lines.push(d.querySelector("dt").textContent + ": " + d.querySelector("dd").textContent));
       lines.push("", "The intelligence is in the fit.");
       try {
         const blob = new Blob([lines.join("\n")], { type: "text/plain" });
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = "IQCradle-Matched-SKU-" + code + ".txt";
+        a.href = URL.createObjectURL(blob); a.download = "FarSoma-Matched-SKU-" + code + ".txt";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       } catch (e) {}
@@ -934,7 +934,7 @@ function setupScroll(){
 })();
 
 
-/* ---------- IQCradle: philosophy and product-line motion ---------- */
+/* ---------- FarSoma: philosophy and product-line motion ---------- */
 (function(){
   if (!hasGsap || reduce) { document.body.classList.add("no-motion"); return; }
 
@@ -994,7 +994,7 @@ function setupScroll(){
 
 
 
-/* ---------- IQCradle Expanded Ecosystem, IQ Lab, Filters & Clinical Motion ---------- */
+/* ---------- FarSoma Expanded Ecosystem, IQ Lab, Filters & Clinical Motion ---------- */
 (function(){
   const grid = document.getElementById("iqLattice");
   const macro = document.getElementById("latticeMacro");
@@ -1170,10 +1170,10 @@ function setupScroll(){
   }
 
   const extraMsgs = {
-    "insole-guide": "For a personal plantar measurement, email support@iqcradle.com.",
-    "cushion-guide": "For an ergonomic seating fit guide, email support@iqcradle.com.",
-    "cushions": "For IQCradle Zoned Lattice Seat Cushion details, email info@iqcradle.com.",
-    "clinical": "For institutional clinical dossier requests, email sales@iqcradle.com."
+    "insole-guide": "For a personal plantar measurement, email support@farsoma.com.",
+    "cushion-guide": "For an ergonomic seating fit guide, email support@farsoma.com.",
+    "cushions": "For FarSoma Zoned Lattice Seat Cushion details, email info@farsoma.com.",
+    "clinical": "For institutional clinical dossier requests, email sales@farsoma.com."
   };
   document.querySelectorAll("[data-note]").forEach(btn => {
     const k = btn.dataset.note;
@@ -1269,7 +1269,7 @@ function setupScroll(){
     const kind = typeSel.value;
     document.getElementById("inqDoneName").textContent = ", " + name.replace(/[<>&]/g, "");
     document.getElementById("inqDoneText").textContent = (titles[kind] ? titles[kind][1] : "Inquiry") + " received. Our partnerships team will follow up at " + email.replace(/[<>&]/g, "") + ".";
-    document.getElementById("inqRef").textContent = "IQC-P-" + String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById("inqRef").textContent = "FS-P-" + String(Math.floor(1000 + Math.random() * 9000));
     form.hidden = true; done.hidden = false;
   });
 })();
@@ -1338,13 +1338,13 @@ function setupScroll(){
 (function(){
   const dlg = document.getElementById("wpDialog");
   if (!dlg) return;
-  const fine = '<p class="wpd-fine">IQCradle Research · Singapore. “Zenodo DOI Ready” means this summary is prepared for open-access deposit; no DOI has been assigned yet. Content summarizes engineering documented in IQCradle product literature and is not clinical evidence.</p>';
+  const fine = '<p class="wpd-fine">FarSoma Research · Singapore. “Zenodo DOI Ready” means this summary is prepared for open-access deposit; no DOI has been assigned yet. Content summarizes engineering documented in FarSoma product literature and is not clinical evidence.</p>';
   const WP = {
     wp01: {
       meta: "WP-01 · Cervical Sleep Architecture",
       title: "Zoned-Lattice Biomechanics & Micro-Climate Airflow in 3D-Printed Ergonomic Pillows",
       html: `
-        <section><h4>Abstract</h4><p>The IQCradle Cervical Lattice Pillow combines a softer head-cradle zone with a raised, higher-density cervical zone. Both are printed as one continuous open-cell lattice, so the pillow follows the curve of the neck for side and back sleepers while air moves through the structure.</p></section>
+        <section><h4>Abstract</h4><p>The FarSoma Cervical Lattice Pillow combines a softer head-cradle zone with a raised, higher-density cervical zone. Both are printed as one continuous open-cell lattice, so the pillow follows the curve of the neck for side and back sleepers while air moves through the structure.</p></section>
         <section><h4>Biomechanical methodology</h4><ul><li>Head, neck and shoulder geometry is captured by optical 3D scanning or guided ergonomic measurement.</li><li>Parametric design translates that geometry into contour heights and zone-specific lattice density.</li><li>The lattice is produced by additive manufacturing, then covered, with the profile stored for refinement.</li></ul></section>
         <section><h4>Key parameters</h4><dl>
           <div><dt>Dimensions</dt><dd>600 × 400 × 150 mm (L × W × H)</dd></div>
@@ -1484,11 +1484,11 @@ function setupScroll(){
       const msg = form.querySelector(".v2-form-msg");
       if (!msg) return;
       if (ch === "b2b-partner") {
-        msg.textContent = "✓ B2B partner inquiry received. Our Global Partnerships team (sales@iqcradle.com) will respond within 2 business days.";
+        msg.textContent = "✓ B2B partner inquiry received. Our Global Partnerships team (sales@farsoma.com) will respond within 2 business days.";
       } else if (ch === "order-track") {
-        msg.textContent = "Order tracking portal activates at regional commercial launch. For existing dispatch inquiries, email support@iqcradle.com.";
+        msg.textContent = "Order tracking portal activates at regional commercial launch. For existing dispatch inquiries, email support@farsoma.com.";
       } else {
-        msg.textContent = "✓ Support inquiry received. Our Customer Care team (support@iqcradle.com) will reply shortly.";
+        msg.textContent = "✓ Support inquiry received. Our Customer Care team (support@farsoma.com) will reply shortly.";
       }
     });
   });
