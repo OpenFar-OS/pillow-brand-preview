@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#102B43",
+  "theme_color": "#01488D",
   "icons": [
     {
       "src": "assets/brand/farsoma/icon-192.png",

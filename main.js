@@ -347,9 +347,9 @@ function setupScroll(){
     side:'<svg viewBox="0 0 48 32"><path d="M4 26h40"/><circle cx="11" cy="17" r="4"/><path d="M15 19c6 1 9-3 15-2 5 1 8 4 14 4"/><path d="M20 22c3 3 8 3 11 0"/></svg>',
     back:'<svg viewBox="0 0 48 32"><path d="M4 26h40"/><circle cx="10" cy="18" r="4"/><path d="M14 21h24l6-3"/></svg>',
     mix:'<svg viewBox="0 0 48 32"><path d="M14 9a12 12 0 0 1 20 0"/><path d="M34 4v5h-5"/><path d="M34 23a12 12 0 0 1-20 0"/><path d="M14 28v-5h5"/></svg>',
-    narrow:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M19 29v-9c0-4 2-6.5 5-6.5s5 2.5 5 6.5v9"/><path d="M13 18h22M13 15.5v5M35 15.5v5" stroke="#107FA6"/></svg>',
-    avg:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M15.5 29v-9c0-4 3.8-6.5 8.5-6.5s8.5 2.5 8.5 6.5v9"/><path d="M8 18h32M8 15.5v5M40 15.5v5" stroke="#107FA6"/></svg>',
-    broad:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M12 29v-9c0-4 5.4-6.5 12-6.5s12 2.5 12 6.5v9"/><path d="M3 18h42M3 15.5v5M45 15.5v5" stroke="#107FA6"/></svg>',
+    narrow:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M19 29v-9c0-4 2-6.5 5-6.5s5 2.5 5 6.5v9"/><path d="M13 18h22M13 15.5v5M35 15.5v5" stroke="#01488D"/></svg>',
+    avg:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M15.5 29v-9c0-4 3.8-6.5 8.5-6.5s8.5 2.5 8.5 6.5v9"/><path d="M8 18h32M8 15.5v5M40 15.5v5" stroke="#01488D"/></svg>',
+    broad:'<svg viewBox="0 0 48 32"><circle cx="24" cy="7" r="4"/><path d="M12 29v-9c0-4 5.4-6.5 12-6.5s12 2.5 12 6.5v9"/><path d="M3 18h42M3 15.5v5M45 15.5v5" stroke="#01488D"/></svg>',
     soft:'<svg viewBox="0 0 48 32"><path d="M6 22c6-12 12-12 18 0s12 12 18 0"/></svg>',
     firm:'<svg viewBox="0 0 48 32"><path d="M6 20c6-5 12-5 18 0s12 5 18 0"/><path d="M6 26h36"/></svg>',
     low:'<svg viewBox="0 0 48 32"><path d="M4 22c10 0 14-2 22-2s12 2 18 2"/><path d="M4 27h40" stroke-dasharray="2 3"/></svg>',
@@ -472,11 +472,11 @@ function setupScroll(){
     const dens = (u) => { const neckZone = u < .38 ? 1 - u / .38 : 0; return Math.min(1, neckZone * .8 + firm * .35); };
     return '<svg viewBox="0 0 400 230" class="dg">' +
       '<defs><clipPath id="pilClip"><path d="' + path + '"/></clipPath></defs>' +
-      '<line x1="20" y1="178" x2="380" y2="178" stroke="#102B43" stroke-opacity=".18"/>' +
-      '<path d="' + path + '" fill="#fff" stroke="#102B43" stroke-width="2"/>' +
-      '<g clip-path="url(#pilClip)">' + lattice(30, 40, 342, 138, 22, 8, dens, "#107FA6") + '</g>' +
-      '<path d="' + path + '" fill="none" stroke="#102B43" stroke-width="2" class="dg-contour"/>' +
-      (A.posture ? '<g class="dg-body" fill="none" stroke="#102B43" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">' +
+      '<line x1="20" y1="178" x2="380" y2="178" stroke="#17283A" stroke-opacity=".18"/>' +
+      '<path d="' + path + '" fill="#fff" stroke="#17283A" stroke-width="2"/>' +
+      '<g clip-path="url(#pilClip)">' + lattice(30, 40, 342, 138, 22, 8, dens, "#01488D") + '</g>' +
+      '<path d="' + path + '" fill="none" stroke="#17283A" stroke-width="2" class="dg-contour"/>' +
+      (A.posture ? '<g class="dg-body" fill="none" stroke="#17283A" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">' +
         (sideMode ? '<circle cx="206" cy="' + (headDip - 30) + '" r="20"/><path d="M186 ' + (headDip - 22) + ' C 170 ' + (neck + 10) + ', 150 ' + (neck - 2) + ', 134 ' + (neck + 10) + ' L 60 ' + (neck + 34) + '"/>'
                   : '<circle cx="206" cy="' + (headDip - 26) + '" r="20"/><path d="M186 ' + (headDip - 22) + ' C 160 ' + (neck + 16) + ', 140 ' + (neck + 4) + ', 120 ' + (neck + 8) + ' L 40 ' + (neck + 22) + '" transform="translate(0,-6)"/>') + '</g>' : '') +
       '<g class="dg-lbl"><text x="92" y="206">Neck zone · ' + (loft > 0 ? "higher" : loft < 0 ? "lower" : "balanced") + '</text><text x="262" y="206">Head cradle · ' + (A.feel ? A.feel : "—") + '</text></g>' +
@@ -493,15 +493,15 @@ function setupScroll(){
     const zone = (cx, cy, rx, ry, on, col) => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + col + '" fill-opacity="' + (on ? .55 : .16) + '" class="dg-zone"/>';
     return '<svg viewBox="0 0 250 300" class="dg dg-insole">' +
       '<defs><clipPath id="insClip"><path d="' + outline + '"/></clipPath></defs>' +
-      '<path d="' + outline + '" fill="#fff" stroke="#102B43" stroke-width="2"/>' +
+      '<path d="' + outline + '" fill="#fff" stroke="#17283A" stroke-width="2"/>' +
       '<g clip-path="url(#insClip)">' + lattice(66, 16, 122, 262, 9, 18, (u, v) => (v > .3 && v < .62 && u < .5 ? .9 : .35), "#2f9a55") +
-      zone(126, 62, 50, 34, focus === "fore" || focus === "all", "#107FA6") +
-      zone(98, 128 + archShift / 2, 26, 52, focus === "arch" || focus === "all" || A.arch === "low", "#107FA6") +
-      zone(120, 236, 40, 32, focus === "heel" || focus === "all" || impact === 1, "#107FA6") + '</g>' +
-      '<path d="' + archEdge + '" fill="none" stroke="#102B43" stroke-width="3" stroke-linecap="round" class="dg-contour"/>' +
-      '<path d="' + outline + '" fill="none" stroke="#102B43" stroke-width="2"/>' +
+      zone(126, 62, 50, 34, focus === "fore" || focus === "all", "#01488D") +
+      zone(98, 128 + archShift / 2, 26, 52, focus === "arch" || focus === "all" || A.arch === "low", "#01488D") +
+      zone(120, 236, 40, 32, focus === "heel" || focus === "all" || impact === 1, "#01488D") + '</g>' +
+      '<path d="' + archEdge + '" fill="none" stroke="#17283A" stroke-width="3" stroke-linecap="round" class="dg-contour"/>' +
+      '<path d="' + outline + '" fill="none" stroke="#17283A" stroke-width="2"/>' +
       '<g class="dg-lbl"><text x="196" y="66">Forefoot</text><text x="4" y="132">Arch</text><text x="176" y="244">Heel</text></g>' +
-      '<g stroke="#102B43" stroke-opacity=".3"><line x1="192" y1="62" x2="172" y2="62"/><line x1="30" y1="128" x2="84" y2="128"/><line x1="172" y1="240" x2="156" y2="238"/></g>' +
+      '<g stroke="#17283A" stroke-opacity=".3"><line x1="192" y1="62" x2="172" y2="62"/><line x1="30" y1="128" x2="84" y2="128"/><line x1="172" y1="240" x2="156" y2="238"/></g>' +
       '</svg>';
   }
 
@@ -1067,7 +1067,7 @@ function setupScroll(){
         const br = Math.round(10 - d * 6) + "px";
         el.style.transform = "scale(" + scale.toFixed(2) + ")";
         el.style.background = "rgba(16,127,166," + alpha + ")";
-        el.style.borderColor = d > 0.68 ? "#102B43" : "rgba(16,127,166,.55)";
+        el.style.borderColor = d > 0.68 ? "#17283A" : "rgba(16,127,166,.55)";
         el.style.borderRadius = br;
       });
     }

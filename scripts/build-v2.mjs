@@ -169,7 +169,7 @@ function renderHeader(root, activeKey) {
   </a>
   <nav class="nav-links" aria-label="Primary navigation">${navLinks}</nav>
   <div class="nav-right">
-    <a class="btn btn-sm" href="${root}${site.cta.href}">${esc(site.cta.label)}</a>
+    <a class="btn btn-sm" href="${root}${site.cta.href}">${esc(site.cta.label)} →</a>
     <button class="hamburger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
 </header>`;
@@ -214,10 +214,10 @@ function renderFooter(root) {
   return `<footer class="footer-v2">
   <div class="footer-v2-grid">
     <div class="footer-v2-brand">
-      <a href="${root || "./"}" aria-label="FarSoma Home"><img src="${root}assets/brand/farsoma/farsoma-wordmark-reverse.svg" width="154" height="30" alt="FarSoma"></a>
+      <a href="${root || "./"}" aria-label="FarSoma Home"><img class="footer-logo-desktop" src="${root}assets/brand/farsoma/farsoma-lockup.svg" width="1148" height="294" alt="FarSoma — Personalized Ergonomics Technology"><img class="footer-logo-mobile" src="${root}assets/brand/farsoma/farsoma-wordmark.svg" width="1148" height="224" alt="FarSoma"></a>
       <p><strong>${esc(site.slogans.hero)}</strong><br>${esc(site.slogans.philosophy)}</p>
       <p>${esc(site.positioning)} · Singapore Headquarters</p>
-      <p><a href="mailto:${site.emails.general}" style="color:#62C4E3">${site.emails.general}</a> · <a href="mailto:${site.emails.support}" style="color:#62C4E3">${site.emails.support}</a></p>
+      <p><a href="mailto:${site.emails.general}" style="color:#01488D">${site.emails.general}</a> · <a href="mailto:${site.emails.support}" style="color:#01488D">${site.emails.support}</a> · <a href="mailto:${site.emails.sales}" style="color:#01488D">${site.emails.sales}</a></p>
     </div>
     ${cols}
   </div>
@@ -273,7 +273,7 @@ function renderPage({
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#102B43">
+<meta name="theme-color" content="#01488D">
 <link rel="canonical" href="${canonicalUrl}">
 ${hreflangLinks}
 <meta property="og:type" content="website">
@@ -342,8 +342,8 @@ ${scriptsExtra}
 // -----------------------------------------------------------------------------
 {
   const root = "../";
-  const everyday = productsData.products.filter(p => p.category === "everyday-comfort");
-  const clinical = productsData.products.filter(p => p.category === "clinical-mobility");
+  const everyday = productsData.products.filter(p => p.category === "everyday" || p.category === "everyday-comfort");
+  const clinical = productsData.products.filter(p => p.category === "clinical" || p.category === "clinical-mobility");
 
   const card = (p) => `<article class="v2-card">
     <div class="v2-card-media"><img src="${root}${p.heroImage}" alt="${esc(p.heroAlt)}" loading="lazy" decoding="async" width="800" height="500"></div>
@@ -498,7 +498,7 @@ for (const p of productsData.products) {
   <section class="v2-sec" id="studio-showcase"><div class="v2-wrap">
     <div class="pdp-3d-banner">
       <div>
-        <span class="v2-kicker" style="color:#62C4E3">Section 05 · 3D Interactive Showcase</span>
+        <span class="v2-kicker" style="color:#00B9FA">Section 05 · 3D Interactive Showcase</span>
         <h2 class="v2-h2" style="color:#fff">Inspect the Lattice in 360° &amp; Inside View</h2>
         <p style="color:rgba(255,255,255,.8);margin-bottom:20px">Explore the continuous open-cell geometry, zoned stiffness transition, and compression rebound inside the FarSoma 3D Studio. Static visuals load instantly; interactive WebGL activates on demand.</p>
         <a class="btn btn-light" href="${root}3d-studio/?product=${p.studioProduct || p.slug}">Open in 3D Studio →</a>
@@ -550,7 +550,7 @@ for (const p of productsData.products) {
 
   <!-- Section 13: Order Inquiry / Find Your Fit / Clinical Entry -->
   <section class="v2-sec v2-sec-dark" id="order-entry"><div class="v2-wrap">
-    <span class="v2-kicker" style="color:#62C4E3">Section 13 · Next Step</span>
+    <span class="v2-kicker" style="color:#00B9FA">Section 13 · Next Step</span>
     <h2 class="v2-h2">Ready to Find Your Exact Fit?</h2>
     <p class="v2-sub" style="color:rgba(255,255,255,.8)">Complete our 30-second 5-factor fit assessment, request regional pricing and availability, or connect with our clinical partner network.</p>
     <div class="pdp-actions">
@@ -612,7 +612,7 @@ for (const p of productsData.products) {
         <canvas id="studioCanvas" aria-label="Interactive 360 degree 3D view. Drag to rotate." role="img"></canvas>
         <div class="studio-lazy-overlay" id="studioLazyOverlay">
           <img src="${root}assets/pillow-angle-three-quarter.webp" alt="FarSoma 3D-printed contoured lattice pillow static studio render" width="640" height="426" fetchpriority="high">
-          <p style="max-width:480px;margin:0;color:#102B43;font-weight:600">Interactive 3D Studio loads Three.js on demand to keep page loads fast on mobile and in-app browsers.</p>
+          <p style="max-width:480px;margin:0;color:#17283A;font-weight:600">Interactive 3D Studio loads Three.js on demand to keep page loads fast on mobile and in-app browsers.</p>
           <button type="button" class="btn btn-dark" id="studioLaunchBtn">Launch Interactive 3D Viewer</button>
         </div>
         <div class="studio-fallback" id="studioFallback" hidden>
@@ -1067,8 +1067,8 @@ for (const g of guidesData.guides) {
         <ol>${(g.references || []).map(r => `<li style="margin-bottom:8px;color:var(--ink-2)">${esc(r)}</li>`).join("")}</ol>
       </section>
 
-      <section style="margin-top:36px;padding:28px;border-radius:18px;background:#102B43;color:#fff">
-        <span class="v2-kicker" style="color:#62C4E3">Personalized Fit Matching</span>
+      <section style="margin-top:36px;padding:28px;border-radius:18px;background:#01488D;color:#fff">
+        <span class="v2-kicker" style="color:#00B9FA">Personalized Fit Matching</span>
         <h2 style="color:#fff;margin-top:4px">Find Your Exact FarSoma Configuration in 30 Seconds</h2>
         <p style="color:rgba(255,255,255,.8)">Answer 5 simple questions to match cleanly to 1 of 6 Precision-Matched SKUs — or browse all products directly.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
